@@ -35,7 +35,7 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 |---|---|
 | `index.html` | The page behind the GitHub Pages address: it opens the latest build |
 | `WBCA_1-8_ver2_20261214.html` | **The tool** (latest build, Sections 1–8) |
-| `WBCA Demo corpus 2.zip` | Demo corpus (two tagged corpora of lecture transcripts) |
+| `WBCA Demo corpus 2.zip` | Synthetic demo corpus (two tagged sets of fictional lecture-style texts) |
 | `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx` | Tag lists and comparison tables (English) |
 | `WBCA_タグ一覧と比較表_1-8_20261214.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
 | `README.md` | This guide |
@@ -54,7 +54,9 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 7. **Copy** any table to the clipboard, or **export** it to Excel / CSV (APA 7th or MLA 9th formatting can be chosen under *Formatting Tables* in Section 1).
 8. To repeat the analysis later, click **Save** (*Settings profile*, at the top of the page) and keep the JSON file.
 
-**Try it with the demo corpus**: download `WBCA Demo corpus 2.zip` (link above), unzip it, and choose the folder `WBCA Demo corpus` in step 2. It holds two tagged corpora of lecture transcripts — `Harvard-psychology` (22 files) and `The Ethics of Technological Disruption` (6 files) — so lemma and POS features work as well. For example, set `Harvard-psychology` as Target and `The Ethics of Technological Disruption` as Reference.
+**Try it with the demo corpus**: download `WBCA Demo corpus 2.zip` (link above), unzip it, and choose the folder `WBCA Demo corpus` in step 2. It holds two tagged synthetic corpora — `Synthetic Psychology Lectures` (22 files) and `Synthetic Technology Ethics Lectures` (6 files) — so lemma and POS features can be demonstrated. For example, set `Synthetic Psychology Lectures` as Target and `Synthetic Technology Ethics Lectures` as Reference.
+
+**Synthetic data notice:** The 28 fictional lecture-style texts (7,053 words, excluding punctuation) were generated solely for demonstrating WBCA, without copying or adapting third-party transcripts. They are controlled, template-based texts with illustrative manually specified/rule-based tags, not authentic lectures or independently validated linguistic data. Do not use them to draw empirical conclusions about academic speech. The ZIP includes `DATASET.md` with provenance and licensing details.
 
 For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook (**POS Tagger**), which outputs `word_POSd_POSs_lemma` tagged text for English and `word_POS` tagged text for Japanese. The tags it gives are listed and compared in the **tag lists** (Excel, link above).
 
@@ -355,7 +357,7 @@ Bug reports, feature requests, and pull requests are welcome via [GitHub Issues]
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the LICENSE file for details.
+WBCA software is licensed under the MIT License — see the LICENSE file for details. The newly generated demonstration texts and annotations are separately made available under CC0 1.0 Universal, to the extent rights are held (see `DATASET.md` in the ZIP).
 
 ## 🙏 Acknowledgments
 

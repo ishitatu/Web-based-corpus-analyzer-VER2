@@ -15,18 +15,32 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 | | Link |
 |---|---|
 | **▶ Run WBCA in your browser** (always opens the latest build) | <https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/> |
-| **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20261117.html> |
+| **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20261214.html> |
 | **Demo corpus** (two tagged corpora, ZIP) | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA%20Demo%20corpus%202.zip> |
+| **Tag lists and comparison tables** (Excel: the POS tags used in WBCA and how they correspond) | English: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx><br>Japanese (日本語): <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_%E3%82%BF%E3%82%B0%E4%B8%80%E8%A6%A7%E3%81%A8%E6%AF%94%E8%BC%83%E8%A1%A8_1-8_20261214.xlsx> |
 | **Google Site (documentation + embedded tool)** | <https://sites.google.com/view/web-basedcorpusanalyzerver2/> |
 | **This repository** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2> |
 | **Version 1** | <https://github.com/ishitatu/Web-based-corpus-analyzer-> |
-| **Companion Google Colab notebook (POS tagging / lemmatisation)** | <https://colab.research.google.com/drive/1W62nqzdKbIIPpUYXsvE2ReLU3vccMzwx?usp=sharing> |
+| **Companion Google Colab notebook — POS Tagger** (POS tagging and lemmatisation; English and Japanese) | <https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing> |
 
-**Latest build:** `WBCA_1-8_ver2_20261117.html`. To open exactly this build (for example, in a citation), use <https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/WBCA_1-8_ver2_20261117.html>.
+**Latest build:** `WBCA_1-8_ver2_20261214.html`. The address of the previous build, `WBCA_1-8_ver2_20261117.html`, is kept as a small page that opens the latest build, so existing links and embedded pages keep working.
 
 **Offline use**: open the HTML file page above, click **Download raw file** (the ⬇ icon at the top right of the file view), and open the downloaded `WBCA_1-8_ver2_YYYYMMDD.html` in any modern browser (double-click). The GitHub file page itself only shows the file (it is too large to preview), so use the GitHub Pages link to run the tool online. Everything, including the built-in reference corpora, is embedded in the file, so it works without an internet connection (the one exception is the optional kuromoji analyser for Japanese; see [Privacy & Security](#-privacy--security)).
 
-> The file name carries the build date (e.g. `20261117`). The repository holds the latest build; earlier builds remain in the [commit history](https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/commits/main) for reproducibility (open a commit and choose **Browse files**).
+> The file name carries the build date (e.g. `20261214`). The repository holds the latest build; earlier builds remain in the [commit history](https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/commits/main) for reproducibility (open a commit and choose **Browse files**). To keep exactly the build used in a study, download the file and archive it with your data.
+
+### 📁 Files in this repository
+
+| File | What it is |
+|---|---|
+| `index.html` | The page behind the GitHub Pages address: it opens the latest build |
+| `WBCA_1-8_ver2_20261214.html` | **The tool** (latest build, Sections 1–8) |
+| `WBCA_1-8_ver2_20261117.html` | The address of the previous build, kept so that existing links work: it opens the latest build |
+| `WBCA Demo corpus 2.zip` | Demo corpus (two tagged corpora of lecture transcripts) |
+| `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx` | Tag lists and comparison tables (English) |
+| `WBCA_タグ一覧と比較表_1-8_20261214.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
+| `README.md` | This guide |
+| `LICENSE` | The MIT License |
 
 ---
 
@@ -34,15 +48,16 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 
 1. **Open** WBCA (the link above, or the downloaded file).
 2. **Section 1**: leave *Data Type* on **Auto-detect** (default) and choose a **folder** under *Folder upload* whose sub-folders are your corpora (e.g. `Move1/`, `Move2/`, `Intro/`, `Discussion/`). Plain `.txt` files are enough to start. Then click **Load & Parse Corpus**. (Some browsers ask whether to "upload" the folder; the files are only read inside your browser.)
-3. **Section 2** shows the mode (Plain text / Tagged corpus) and the file and token counts — a quick sanity check that the corpus parsed as expected.
-4. **Section 3a**: tick which folders are **Target** and which are **Reference**.
+3. **Section 2** shows the mode (Plain text / Tagged corpus) and the numbers of files, tokens, types, and source tokens, with a per-file table — a quick sanity check that the corpus parsed as expected.
+4. **Section 3a**: tick which folders are **Target** and which are **Reference** (a folder may be ticked on both sides). Optionally drag rows by their ⋮⋮ handle to reorder the folders, or give them shorter names with **✎ Rename folders**.
 5. **Section 8a**: choose a feature type (word / lemma / n-gram / p-frame / POS-gram, …), tick one or more keyness measures, and click **Compute Keyness / Frequency**.
 6. Click any row to see its concordance lines in **KWIC (Section 4)**; click a KWIC line to read the whole text in **Original Text (Section 5a)**.
-7. **Copy** any table to the clipboard, or **export** it to Excel / CSV (APA 7th or MLA 9th formatting available).
+7. **Copy** any table to the clipboard, or **export** it to Excel / CSV (APA 7th or MLA 9th formatting can be chosen under *Formatting Tables* in Section 1).
+8. To repeat the analysis later, click **Save** (*Settings profile*, at the top of the page) and keep the JSON file.
 
 **Try it with the demo corpus**: download `WBCA Demo corpus 2.zip` (link above), unzip it, and choose the folder `WBCA Demo corpus` in step 2. It holds two tagged corpora of lecture transcripts — `Harvard-psychology` (22 files) and `The Ethics of Technological Disruption` (6 files) — so lemma and POS features work as well. For example, set `Harvard-psychology` as Target and `The Ethics of Technological Disruption` as Reference.
 
-For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook, which outputs `word_POSd_POSs_lemma` tagged text.
+For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook (**POS Tagger**), which outputs `word_POSd_POSs_lemma` tagged text for English and `word_POS` tagged text for Japanese. The tags it gives are listed and compared in the **tag lists** (Excel, link above).
 
 ---
 
@@ -50,7 +65,7 @@ For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first
 
 | Area | Version 1 | Version 2 |
 |---|---|---|
-| Feature types | Word-centred (with basic n-gram/p-frame support) | **Word (surface / lemma), n-gram, p-frame, cluster, POS and POS-gram (simple / detailed), and Word / n-gram + POS combinations** for frequency lists and keyness; KWIC, concordance plots, and collocation search words, lemmas, n-grams, p-frames, POS tags, and POS-grams |
+| Feature types | Word-centred (with basic n-gram/p-frame support) | **Word (surface / lemma), n-gram, p-frame, cluster, POS and POS-gram (simple / detailed), and Word / n-gram + POS combinations** for frequency lists and keyness; KWIC, concordance plots, and collocation search words, lemmas, n-grams, p-frames, POS tags, POS-grams, and regular expressions |
 | Keyness measures | Freq-LL, Text-LL, MTK | **20+ measures**: Freq-LL(2)/(4), Text-LL(2)/(4), BH q (FDR), χ² (± Yates), BIF(2)/(4), LogRatio, FreqDiff(%), Odds/Risk Ratio, MTK, ELL, Dice, Cosine, MI, CSM, McNemar, Fightin' Words z, Wilcoxon (p / BH q), rank-biserial r |
 | Dispersion | Range, Juilland's D, Gries's DP | + **DP_norm, Carroll's D₂, Rosengren's S, KL divergence, DispRatio, DispBIF, DispLogR**, computed separately for the Target and Reference side |
 | Reference corpus | Uploaded Reference only | + **Built-in general corpora**: BNC1994 (whole / written / spoken), BNC2014, AmE06, BE06, Brown (lower-case and mixed-case) — word/surface level |
@@ -58,8 +73,8 @@ For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first
 | Measure comparison | — | **8c) Multi-Measure Analysis** (Chujo & Utiyama 2006-style): overlap matrix, Kendall's τ correlations, top-N lists per measure, frequency-band profile |
 | Lexical diversity | Token / Type / TTR | + **Guiraud's R, CTTR, Herdan's C, Maas a², Dugast's U, Brunet's W, STTR, MATTR, MTLD, HD-D, vocd-D, Yule's K / I**, lexical density |
 | Collocation statistics | ~10 measures | **26 statistics** incl. MU, MS, Cohen's d, Log Ratio, log odds ratio, Fisher's Exact, Poisson-Stirling, Tanimoto (numeric Jaccard), Cosine, Simpson, DKL — with **CPN (Collocation Parameters Notation)** support |
-| Preprocessing | Basic tokenisation | + **Three word-definition modes, number handling (4 modes), apostrophe and hyphen unification, British ↔ American spelling normalisation, editable stopword lists (English and Japanese), Japanese corpus mode, APA 7th / MLA 9th export formatting** |
-| Reproducibility | — | Every Excel export includes a **settings sheet**; **settings profiles** (JSON) can be saved and loaded; **CPN** strings for collocations; **p-value columns** with UCREL critical values; a **Statistics reference** documenting every formula inside the tool |
+| Preprocessing | Basic tokenisation | + **Three word-definition modes, editable abbreviation lists, number handling (4 modes), apostrophe and hyphen unification, British ↔ American spelling normalisation, editable stopword lists (English and Japanese), Japanese corpus mode, APA 7th / MLA 9th export formatting** |
+| Reproducibility | — | Every Excel export includes a **settings sheet** (CSV files carry the same record as `#` lines); **settings profiles** (JSON) can be saved and loaded; **CPN** strings for collocations; **p-value columns** with UCREL critical values; a **Statistics reference** documenting every formula inside the tool |
 
 ---
 
@@ -76,16 +91,22 @@ For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first
 
 | Section | Feature | Description |
 |---|---|---|
-| 1 | **Data Type & Upload** | Plain / Tagged modes with auto-detect; folder or multi-file upload; word definition and tokenisation, number handling, apostrophe and hyphen unification, spelling normalisation, stopword customisation, Japanese corpus mode |
-| 2 | **Corpus Summary** | Mode badge, file, token, and type counts, sortable per-file table — an instant sanity check before analysis |
-| 3 | **Corpus Overview** | 3a) Target/Reference selection per folder with descriptive statistics, lexical-diversity metrics, and charts; 3b) POS-tag distribution (Tagged mode) |
-| 4 | **KWIC** | Exact / Wildcard / Regex search on words, lemmas, n-grams, p-frames, POS tags, and POS-grams; Advanced `surface_POSd_POSs_lemma` patterns; positional filters (L1–L5 / node / R1–R5); colour-coded context |
+| 1 | **Data Type & Upload** | Plain / Tagged modes with auto-detect; folder or multi-file upload; sentence-ending marks and abbreviation lists; word definition and tokenisation, number handling, apostrophe and hyphen unification, spelling normalisation, table formatting for exports, stopword customisation, Japanese corpus mode |
+| 2 | **Corpus Summary** | Mode, file, token, type, and source-token counts, sortable per-file table — an instant sanity check before analysis |
+| 3 | **Corpus Overview** | 3a) Target/Reference selection per folder (reordering, renaming, merged Target groups) with descriptive statistics, lexical-diversity metrics, and charts; 3b) POS-tag distribution (Tagged mode) with charts |
+| 4 | **KWIC** | Exact / Wildcard / Regex search on words, lemmas, n-grams, p-frames, POS tags, and POS-grams; Advanced `surface_POSd_POSs_lemma` patterns; positional filters (L1–L5 / node / R1–R5); sorting; colour-coded context |
 | 5 | **Text Data** | 5a) full original text of any hit; 5b) concordance (dispersion) plot grouped by file or folder |
 | 6 | **Collocation Analysis** | Target vs Reference collocate profiles; 26 statistics; window, window boundary, exposure correction (a/b), and C/NC thresholds mapped to CPN |
-| 7 | **High-Frequency Features** | Frequency lists for any feature type; ties handling; general-corpus comparison; filters; bar charts |
+| 7 | **High-Frequency Features** | Frequency lists for any feature type; ties handling; general-corpus comparison; feature and POS filters; bar charts |
 | 8 | **Keyness Analysis** | 8a) standard Target-vs-Reference keyness with 20+ measures; 8b) Multi-Corpus Keyness; 8c) Multi-Measure Analysis |
 
 This public release contains Sections 1–8. An extended research build (Sections 9 and above: frequency-table import/export, visualisation, TSV/Stanza-Biber input, multi-dimensional analysis, and other experimental analyses) exists separately; please contact the author if you are interested.
+
+### Tools on every page
+
+- **🧭 jump to…** — each section heading has a menu that jumps to any other section; the round **↑** button (bottom right) returns to the top.
+- **Settings profile (JSON)** — **Save** / **Load** at the top of the page (see [Section 1](#-section-1-data-input)).
+- **↺ Reset** (bottom left) — clears every computed result in Sections 4–8 to free memory before the next run, and stops the computations that are still running. The loaded corpus, folder selections, and settings are kept.
 
 ---
 
@@ -96,10 +117,10 @@ This public release contains Sections 1–8. An extended research build (Section
 | Mode | Format | Enables |
 |---|---|---|
 | **Plain text** | untagged `.txt` | word / n-gram / p-frame / cluster (surface forms) |
-| **Tagged** | `word_POSd_POSs_lemma` (produced by the companion [Google Colab notebook](https://colab.research.google.com/drive/1W62nqzdKbIIPpUYXsvE2ReLU3vccMzwx?usp=sharing)) | + lemma, POS, POS-gram, Word+POS, and n-gram+POS features; Advanced KWIC; 3b) tag distribution |
+| **Tagged** | `word_POSd_POSs_lemma` (produced by the companion [POS Tagger notebook](https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing)) | + lemma, POS, POS-gram, Word+POS, and n-gram+POS features; Advanced KWIC; 3b) tag distribution |
 | **Japanese** | plain Japanese text with **Japanese corpus** ticked, or tagged Japanese `word_POS` | word boundaries from spaces (already segmented text), the browser's own word segmenter, or kuromoji (which also adds POS and base forms) |
 
-`POSd` is the detailed (Penn Treebank-style) tag and `POSs` the simple (Universal POS) tag, e.g. `analysed_VBD_VERB_analyse`. **Auto-detect** (default) samples the first file and selects the mode automatically.
+`POSd` is the detailed (Penn Treebank-style) tag and `POSs` the simple (Universal POS) tag, e.g. `analysed_VBD_VERB_analyse`. A tagged token is read from the right, so a multi-word unit such as `chronic_kidney_disease_NN_NOUN_disease` keeps its underscores. **Auto-detect** (default) samples the first file and selects the mode automatically. The tags that each tagger gives (spaCy for English; kuromoji with the IPA dictionary, and MeCab + UniDic or SudachiPy for Japanese) and how the detailed tags map to the simple ones are listed in the **tag lists** (Excel, English and Japanese).
 
 ### Upload options
 
@@ -111,59 +132,86 @@ This public release contains Sections 1–8. An extended research build (Section
 
 ### Preprocessing settings
 
-- **P-frame settings**: whether the `*` slot may stand at the first / last position, with a live pattern preview
-- **Merge short lines**: joins subtitle- or lyrics-style fragments into paragraphs before sentence splitting
-- **Sentences and abbreviations**: editable sentence-ending marks; an editable list of abbreviations (`Fig.`, `U.S.`, `et al.`) kept as one word; n-grams, p-frames, and POS-grams can respect sentence boundaries
-- **Word definition**: three modes (Default, Word-character based, Custom regex); hyphen joining (`state-of-the-art` = 1 word), apostrophe joining (`can't`, `we'll` = 1 word), user-defined symbols
-- **Unify apostrophes / hyphens**: converts typographic apostrophes (’ ‘ ʼ ＇) to `'` so that `don't` and `don’t` are counted as one type, and hyphen variants (‐ ‑ －) to `-`; dashes and minus signs optionally too
-- **Number handling**: keep as-is / replace pure-number tokens with `#` / replace every digit with `#` / ignore pure-number tokens
-- **Spelling**: optional British → American or American → British normalisation (surface forms only; lemmas are untouched)
-- **Japanese corpus**: word boundaries Auto / Spaces / Browser segmenter / kuromoji; the segmented (or kuromoji-tagged) text can be downloaded as `.txt` files and loaded again later
-- **Formatting Tables**: APA 7th, MLA 9th, or plain (User edition) styling for Excel/CSV exports, with an optional title and note; formatted tables can also be saved as HTML
-- **Customize Stopwords**: editable lists for English (Integrated ★, Gensim, spaCy, scikit-learn, Function words (short contexts), Elasticsearch-default) and Japanese (Integrated, Function words, spaCy-ja, stopwords-iso-ja), selected separately for surface forms and lemmas, plus function-word lists used by the *Word class* filter
+- **P-frame settings**: whether the `*` slot may stand at the first / last position, with a live table of the generated patterns (e.g. for 4-word frames: `1 * 3 4`, `1 2 * 4`, `1 2 3 *`). Frames with several `*` slots are made with the *Stars (\*)* setting in 7) and 8).
+- **Merge short lines into paragraphs**: joins subtitle- or transcript-style fragments into continuous text (improves the KWIC display; n-grams still respect sentence boundaries)
+- **Sentence-ending marks**: an editable list of the marks that end a sentence (**Default** restores it); it applies to plain and tagged text, English and Japanese
+- **⚙ Customize Abbreviations**: two editable lists — abbreviations that **never end a sentence** (e.g. `Fig.`, `U.S.`, `et al.`) and abbreviations that do not end a sentence **only before a number** (`p. 5`, `No. 3`, `Vol. 2`). Each list has **Apply**, **Default**, **Load** (a `.txt` or `.csv` file), and downloads as CSV / txt. *Keep listed abbreviations as one word* treats `Fig.`, `U.S.`, `et al.` as single words.
+- **Respect sentence boundaries** for n-grams, p-frames, and POS-grams (on by default): n-grams do not cross the sentence-ending marks
+- **Word definition** (all modes, plain and tagged), three modes:
+  - **Default** (loosest): letter/number runs, with decimal numbers, thousands separators (`1,000`), and dotted abbreviations (`U.S.`, `e.g.`, `Ph.D.`) kept together; options to treat hyphenated forms (`state-of-the-art`) and apostrophe forms (`can't`, `we'll`, `patient's`) as one word, and to merge listed symbols into a word (`A/B`)
+  - **Word-character based**: symbols are word boundaries (`U.S.` → `u` + `s`); `-`, `'`, or listed symbols can be kept inside a word
+  - **Custom regex** (strictest): only word units that fully match your own pattern are kept (case-insensitive option)
+- **Unify apostrophes / hyphens**: converts typographic apostrophes (’ ‘ ʼ ＇) to `'` so that `don't` and `don’t` are counted as one type, and hyphen variants (‐ ‑ －) to `-`; dashes and minus signs (‒ – — −) optionally too. **Apply word settings** rebuilds the word units in place (no re-upload) and clears earlier results in 4)–8).
+- **Number handling**: keep as-is / replace pure-number tokens with `#` / replace every digit with `#` / ignore pure-number tokens. A "pure number" consists only of digits and `.` `,` `-` separators (`2014`, `3.5`, `1,000`, `-12`). The setting also decides whether numbers count as words in Tokens / Types / TTR, and the KWIC lines show it.
+- **Spelling**: no change, British → American, or American → British normalisation (2,936 built-in word-form pairs, downloadable; surface forms only — lemmas are untouched)
+- **Japanese corpus**: word boundaries Auto / Spaces (already segmented) / Browser segmenter (`Intl.Segmenter`) / kuromoji (words, POS, and base forms); the segmented or kuromoji-tagged text can be downloaded as `.txt` files and loaded again later
+- **Formatting Tables**: APA 7th, MLA 9th, or plain (User edition) styling for Excel/CSV exports, with an optional title and note; formatted tables can also be saved as HTML. The formatting applies to exports only: on-screen tables and Copy Table always show the raw computed values.
+- **⚙ Customize Stopwords**: built-in lists that can be edited, loaded from a `.txt` / `.csv` file, and downloaded (CSV / txt), chosen separately for surface forms and lemmas:
+
+  | Language | Surface lists (entries) | Lemma lists (entries) |
+  |---|---|---|
+  | English | Integrated ★ (359), Gensim (337), spaCy (326), scikit-learn (318), Function words (short contexts) (286), Elasticsearch-default (33) | Integrated ★ (361), Gensim (339), spaCy (328), scikit-learn (320), Function words (short contexts) (286), Elasticsearch-default (33) |
+  | Japanese | Integrated ★ (201), Function words (short contexts) (213), spaCy-ja (154), stopwords-iso-ja (134) | Integrated ★ (208), Function words (short contexts) (213), spaCy-ja (160), stopwords-iso-ja (137) |
+
+  ★ = recommended (all sources combined). A separate **Function words** list (English 231, Japanese 93) tells function words from content words for the *Word class* filter; it can optionally be added to *Exclude stopwords* as well. The stopword lists filter Word (surface) and Word (lemma) features; n-grams are filtered by *Word class* instead.
 
 > ✅ Each setting states when it takes effect — when the corpus is loaded (**Load & Parse Corpus**), with **Apply**, or at the next **Compute** — and Apply rebuilds the word units in place, so large corpora do not have to be re-uploaded.
 
-> 💾 **Settings profile**: **Save** / **Load** at the top of the page store every on-screen setting (including Target/Reference choices and stopword lists) as a JSON file, so an analysis can be set up again exactly. The corpus itself is not stored.
+> 💾 **Settings profile**: **Save** / **Load** at the top of the page store every on-screen setting (including Target/Reference choices, folder names, abbreviation lists, and stopword lists) as a JSON file, so an analysis can be set up again exactly. The corpus itself is not stored; after loading a profile, load the corpus and the folder selections are applied to it.
 
 ---
 
 ## 🎯 Sections 2–3: Corpus Summary & Overview
 
-- Mode / file count / token and type counts with a sortable per-file table (Section 2)
-- Per-folder Target/Reference checkboxes (a folder may serve on both sides), "All" toggles, and drag-and-drop reordering (Section 3a); the folder order is shared with 8a–8c
-- Descriptive statistics per folder: files, sentences, paragraphs, min / max / median / mean tokens per file, Tokens, Types, TTR, sentence and word length (min / max / median / mean / SD); in Tagged mode also lemma tokens / types / TTR and lexical density
-- **Compute lexical-diversity stats** or **⚙ Compute all metrics** (with adjustable STTR / MATTR windows) adds: Guiraud's R, CTTR, Herdan's C, Maas a², Dugast's U, Brunet's W, STTR, MATTR, MTLD, HD-D, vocd-D, Yule's K / I
-- **Normalized frequency**: per 100 … 10,000,000 words (default: per million), used by 3b, 7, 8a, and 8b
-- **Merge targets**: combine several folders into one Target corpus without re-uploading
+### Section 2: Corpus Summary
+
+- Mode (Plain text / Tagged corpus), number of files, Tokens, Types, and **Source tokens** (the original loaded units, including punctuation and SPACE, before word grouping)
+- Per-file table (Folder, File, Tokens, Types, Source tokens), sortable by folder, file, or tokens
+
+### Section 3a: Corpus Information
+
+- Per-folder Target/Reference checkboxes (a folder may serve on both sides), "All" toggles, and drag-and-drop reordering (⋮⋮); the folder order is shared with 8a–8c
 - Synchronisation: Target selections are synchronised in two independent pairs (3a ↔ 8a, and 8b ↔ 8c); Reference selections are shared by all four sections
-- 📊 Charts for 3a: bar chart, TTR growth curve, box plot, radar, heatmap, pie chart
-- 3b) per-folder POS-tag distribution (Tagged mode): raw / normalised / percentage of folder tokens, in either orientation, with stacked-bar, heatmap, and pie charts
+- **Merge targets**: combine several folders into one Target corpus without re-uploading (**+ Add group**, **Auto pair**, **Initialize**); groups are made in 3a and used by the linked sections
+- **✎ Rename folders**: give folders new names (e.g. shorter labels for tables and figures); the names are used in every section, table, figure, and file, are kept in the settings profile, and **Reset** gives back the names of the folders on disk (renaming reloads the corpus from the chosen files, so press Compute again; Target / Reference choices and the folder order stay as they were)
+- Descriptive statistics per folder: files, sentences, paragraphs, min / max / median / mean tokens per file, Tokens, Types, TTR, sentence and word length (min / max / median / mean / SD); in Tagged mode also lemma tokens / types / TTR and lexical density
+- **Compute lexical-diversity stats** (off by default, for speed) or **⚙ Compute all metrics** adds Guiraud's R, CTTR, Herdan's C, Maas a², Dugast's U, Brunet's W, STTR, MATTR, MTLD, HD-D, vocd-D, Yule's K / I; the STTR and MATTR windows (default 1,000 and 500 words) can be changed and the metrics recomputed. 📖 **Metric definitions** explains every index.
+- **Normalized frequency**: per 100 … 10,000,000 words (default: per million), used by 3b, 7, 8a, and 8b
+- Copy Table / Export to Excel / Export to CSV
+- 📊 **Charts**: bar chart (folder values), pie chart (folder shares), TTR growth curve, radar (lexical-diversity profile), heatmap (folders × metrics), and box plots of sentence length and word length; the folders and metrics to plot can be chosen
+
+### Section 3b: Tag Distribution (Tagged mode)
+
+- Two tables: **POS (simple)** — Universal POS tags — and **POS (detailed)** — Penn Treebank tags
+- Values as raw frequency, normalised frequency, or percentage of folder tokens; either orientation (folders × tags or tags × folders); Top 10 / 20 / 50 or all tags; optionally tags outside the standard set; **Exclude punctuation**; ⚙ **Tag visibility** to hide tags from the table and charts
+- Charts: stacked bar (all folders), pie (all folders as a grid, or a single folder), and heatmap (folders × tags), optionally with values
 
 ---
 
 ## 🔍 Sections 4–5: KWIC & Text Data
 
 - **Search modes**: Exact (`cell|cells`), Wildcard (`*ing`, `b?t`), Regex (`stud(y|ies|ied)`), with a case-insensitive toggle; feature types word / lemma / n-gram / p-frame / POS / POS-gram / Regex
-- **Advanced mode** (Tagged): `surface_POSd_POSs_lemma` patterns, e.g. `as_IN_ADP_*`, `*_NN|NNS_NOUN_*`, `*_*_*_analyse`
-- **Display**: max lines, left / right window size, scope (Target / Reference / All / specific folders), surface vs tagged view, colour scheme for L1–L5 / node / R1–R5
-- **Positional filters**: Left / Node / Right; Exact / Partial / Wildcard / POS / POS-gram matching; single positions, ranges, and exclusions (e.g. "`the` at L1 and no noun at R1")
-- **Sorting**: by the N-th word on the left, the node, or the right (A→Z / Z→A), or by the Folder / File columns
+- **Advanced mode** (Tagged): `surface_POSd_POSs_lemma` patterns, e.g. `as_IN_ADP_*`, `*_NN|NNS_NOUN_*`, `*_*_*_analyse`, with one input per token (**Hide Token Inputs** folds them away)
+- **Display**: max lines in the table (Export to Excel always outputs every line), left / right context size, scope (Target only / Reference only / All folders / specific folders), surface or tagged view, and three highlight colours (blue / red / green), each assigned to a position (L5…L1, node, R1…R5); **Range** colours every word from L1 / R1 up to the chosen position
+- **Positional filters**: Left / Node / Right; Exact / Partial / Wildcard / POS (simple / detailed) / POS-gram (simple / detailed) matching; any position, a single position (L1–L5, R1–R5), or every position from L1 / R1 up to it (**Range**); **Exclude** to keep only lines that do *not* match (e.g. "`the` at L1 and no noun at R1")
+- **Sorting**: by the N-th word on the left, the node, or the right (A→Z / Z→A), with a list of the most frequent sort keys, or by clicking the Folder / File column headers
 - **Export**: copy lines or nodes; Excel / CSV with all hits
-- **5a) Original Text**: click any KWIC line to open the full source text, colour-coded, with the hit highlighted
-- **5b) Concordance Plot**: barcode-style dispersion plot grouped by file or folder; click a bar to open its KWIC lines; copy, or save as JPEG / SVG (optionally black & white)
+- Clicking a row in 7) or 8) fills in the search and shows its KWIC lines; clicking a collocate in 6) narrows the lines to that collocate
+- **5a) Original Text**: click any KWIC line to open the full source text, colour-coded in the same way, with the hit highlighted
+- **5b) Concordance Plot**: barcode-style dispersion plot of any feature type (or an Advanced-mode pattern, synced with KWIC) in the Target and/or Reference, grouped by file or folder, optionally hiding files with no hits; click a bar to open its KWIC lines; copy, or save as JPEG / SVG (optionally black & white)
 
 ---
 
 ## 🔗 Section 6: Collocation Analysis (Target vs Reference)
 
-- Node = a word, lemma, n-gram, p-frame (e.g. `in the *`), POS tag / POS-gram, or regex, or an Advanced-mode pattern synced with KWIC; collocates counted as surface / lemma / POS (simple / detailed); window L1–5 / R1–5
-- **Window boundary**: whole file / line breaks / sentence-ending marks / sentence-ending marks plus `;` `:` / any punctuation
+- Node = a word, lemma, n-gram, p-frame (e.g. `in the *`), POS tag / POS-gram, or regex, or an Advanced-mode pattern (Tagged); collocates counted as surface / lemma / POS (simple / detailed); window L1–5 / R1–5
+- **Window boundary**: whole file / line breaks / sentence-ending marks (`.` `!` `?`) and line breaks / those plus `;` `:` / any punctuation
 - **Statistics (26)**: Frequency, MU, t-score, z-score, MI, MI², MI³, LL(G²)-2 / -4, LogDice, Dice, MS, Delta P (both directions), Cohen's d, Log Ratio, Log Odds Ratio, χ², Fisher's Exact, Poisson-Stirling, Log-Log, Tanimoto (numeric Jaccard), Cosine, Simpson, DKL / Reverse DKL contribution
-- **Exposure correction**: Uncorrected (*a*: node frequency) vs Corrected (*b*: the context slots that remain within the window boundary)
+- **Exposure correction**: Corrected (*b*, default: the context slots that remain within the window boundary) vs Uncorrected (*a*: node frequency)
 - **Thresholds**: Min score / Min C (collocate frequency) / Min NC (co-occurrence frequency); **Collocate POS filter** (UD or Penn Treebank tags)
 - Settings map directly to **CPN**, shown under the results — e.g. `4b–MI2(3), L5–R5, C5–NC1; POS simple: NOUN/VERB/ADJ` (Brezina et al., 2015) — so that analyses can be reported and replicated exactly
-- Target and Reference collocate lists are shown side by side (all positions and each of L5…R5), making it easy to see which collocates are specific to the Target; click a collocate to narrow the KWIC lines
+- Target and Reference collocate lists are shown side by side (all positions and each of L5…R5), making it easy to see which collocates are specific to the Target; click a collocate to narrow the KWIC lines to that position (highlighted in purple)
+- Copy Table / Export to Excel / Export to CSV (the CPN string is included)
 - 📖 The in-tool **Statistics reference** documents every formula
 
 ---
@@ -171,10 +219,15 @@ This public release contains Sections 1–8. An extended research build (Section
 ## 📈 Section 7: High-Frequency Features
 
 - Feature types: word / lemma / n-gram / p-frame / cluster / POS / POS-gram, and Word or n-gram + POS combinations; `n`, number of Stars (`*`) with *exactly* / *up to* modes
-- Minimum frequency per side, minimum range (files), Top N with **ties handling** (include / exclude / strict) and tie order (alphabetical / generation)
+- For p-frames, the words filling each `*` (`Fillers_T` / `Fillers_R`) are listed per frame, shown as the full n-gram or as the filler words only, all or the top *k*; each filler opens its KWIC lines
+- **Cluster**: n-grams that contain a search word (`*`, `?`, `|` allowed) at any position, at the start, or at the end
+- Minimum frequency per side, minimum range (files), Top N with **ties handling** (include / exclude / strict) and tie order (alphabetical / generation order)
 - **General reference corpora** (built in): BNC1994 (whole 90M / written 85M / spoken 4.4M), BNC2014 (102M), AmE06 (1M), BE06 (1M), Brown (1M; lower-case or mixed-case) — word/surface level
-- Stopword exclusion, word-class (function / content) filter, POS columns and POS filter, feature filter, search-word filter with position (Any / Left / Right)
-- Output columns per side: `freq`, `freq%`, `cum%`, `norm` (per million by default), `range`, `range%`; delete / restore rows; bar charts; Excel / CSV export
+- Stopword exclusion; **Word class** filter (all / content only / function only / mixed only); POS columns
+- **Feature filter** (exact or partial match, applied to all folders, the Target only, or the Reference only) and **POS filter** (simple and/or detailed tags combined with OR / AND, exact or partial; counting tagged occurrences only or all occurrences; *main* ignores a word's rare tags, those under a set percentage of its occurrences, as likely tagging errors)
+- Output columns per side: `freq`, `freq%`, `cum%`, `norm` (per million by default), `range`, `range%`; delete selected rows / restore them; Stop a long computation
+- 📊 **Bar charts** for the Target and Reference lists: Top N, raw or normalised frequency, either axis orientation, optional cumulative % line
+- Copy Table / Export to Excel / Export to CSV
 
 ---
 
@@ -182,31 +235,35 @@ This public release contains Sections 1–8. An extended research build (Section
 
 ### 8a) Standard (Target vs Reference)
 
-Any combination of measures can be selected:
+Any combination of measures can be selected (**All** / **None**):
 
 | Category | Measures |
 |---|---|
 | Significance (token-based) | Freq-LL(2) / (4), χ² (± Yates), **BH q** (Benjamini–Hochberg FDR-corrected) |
-| Significance (text-based) | Text-LL(2) / (4), Wilcoxon p / BH q, rank-biserial r, McNemar |
-| Bayesian | BIF(2) / (4) — BIC-approximated log Bayes factor (Wilson 2013) |
-| Effect size | LogRatio (Hardie 2014), FreqDiff (%), Odds Ratio, Risk Ratio, ELL (Effect size for LL) |
-| Association / similarity | Dice, Cosine, MI, CSM, **Fightin' Words z** (Dirichlet prior; Monroe et al. 2008) |
-| Dispersion-aware | **MTK** (mean text keyness; Egbert & Biber 2019); Range, Juilland's D, DP, DP_norm, Carroll's D₂, Rosengren's S, KL; DispRatio, DispBIF, DispLogR |
+| Significance (text-based) | Text-LL(2) / (4), Wilcoxon p / BH q, rank-biserial r |
+| Bayesian | BIF(2) / (4) — BIC approximation to twice the log Bayes factor (Wilson 2013) |
+| Effect size | LogRatio (Hardie 2014), FreqDiff (%), Odds Ratio, Risk Ratio, ELL |
+| Association / similarity | Dice, Cosine, MI, CSM, McNemar (Chujo & Utiyama 2006), **Fightin' Words z** (informative Dirichlet prior; Monroe et al. 2008) |
+| Dispersion-aware | **MTK** (Mean Text Frequency Keyness; Larsson, Kim & Egbert 2025); Range, Juilland's D, DP, DP_norm, Carroll's D₂, Rosengren's S, KL; DispRatio, DispBIF, DispLogR |
 
 - The "(2)" and "(4)" suffixes indicate whether the measure is computed from a 2-cell (Target vs Reference frequencies) or a 4-cell (full contingency) table.
 - **Show p-values** adds p columns (UCREL critical values: 3.84 / 6.63 / 10.83 / 15.13 for *p* < .05 / .01 / .001 / .0001, df = 1)
+- **Use MTK** (with an optional *Weighted pooled SD*; the unweighted default follows Larsson, Kim & Egbert 2025), **Advanced Statistics (Dispersion)** for the dispersion measures of both sides, and the **Dirichlet prior mass** of Fightin' Words (default 1,000)
+- Feature type, `n`, Stars (*exactly* / *up to*), Min freq (fT), Top N (0 = all) with ties handling, case-insensitive matching, and a built-in **general corpus as the Reference** (word/surface level)
 - Click a row to open its lines in **KWIC (4)**, and a KWIC line to open the **Original Text (5a)**, for immediate qualitative verification
 - For p-frames, filler distributions (`Fillers_T` / `Fillers_R`) are listed per frame, each filler clickable through to KWIC
-- Results can be sorted by any measure, limited by the Target frequency (Min freq (fT)), and narrowed with stopword, word-class, feature, and POS filters; rows can be deleted from the table and its exports
+- Results can be sorted by any column, limited by the Target frequency (Min freq (fT)), and narrowed with stopword, word-class, cluster (search word and position), feature, and POS filters; rows can be deleted from the table and its exports
+- Long computations show a progress bar and can be stopped (**Stop** / **Cancel**)
 
 ### 8b) Multi-Corpus Keyness (Summary Table)
 
 - Each Target folder is scored **independently** against one merged Reference (or a built-in general corpus) — e.g. every rhetorical move against all other moves, or every L1 group against a native-speaker corpus
 - **Exclude Target from Reference** option (prevents a folder from being compared against itself when Target folders are also part of the Reference)
-- The ranking measure is chosen separately from the statistics exported, so tables can be ranked by one measure and reported with several
-- Filters on |stat|, |frequency|, |norm| (dim the other cells, or leave them out and rank again); Transpose; Copy (features only / with values); Excel / CSV export
-- **Overlap Matrix** (shared top-N features between corpora) and **Feature Profile** (one feature looked up across all corpora)
-- Cells click through to KWIC with the relevant folder pre-selected
+- The **ranking measure** is chosen separately from the **statistics exported**, so tables can be ranked by one measure and reported with several (p and q values, DP, DP_norm, and KL are ranked from the smallest; all others from the largest)
+- Top N (columns), Max rows kept, ties handling; cells can show the frequency, the normalised frequency, and the range (also in the exports)
+- Filters on |stat|, |frequency|, |norm| (dim the other cells, or leave them out and rank again); search in the table (exact or partial, with Exclude); POS filter; **⇄ Transpose**; Copy (features only / with values); Excel / CSV export (summary sheet and detail sheets)
+- **Overlap Matrix** (shared top-N features between corpora) and **Feature Profile** (one feature looked up across all corpora, exact / partial / wildcard, from the existing results)
+- Cells click through to KWIC with the relevant folder (or merge-group members) pre-selected
 
 ### 8c) Multi-Measure Analysis
 
@@ -214,8 +271,10 @@ Reproduces a Chujo & Utiyama (2006)-style comparison of keyness measures on the 
 
 - **Table 1 (Overlap)**: number of shared items among each measure's top-N₂ lists
 - **Table 2 (Correlations)**: Kendall's τ rank-correlation matrix over the top-N₁ features
-- **Table 3 (Top-N words)**: each measure's actual top-N₂ items side by side, with summary rows (average general-corpus frequency / % function words / average word length)
-- **Table 4 (Freq-Band)**: distribution of the top-N₃ items across general-corpus frequency bands
+- **Table 3 (Top-N words)**: each measure's actual top-N₂ items side by side, with summary rows (average general-corpus frequency / % function words / average word length); optionally with the value of each statistic, a search box that highlights matches, and click-through to KWIC
+- **Table 4 (Freq-Band)**: distribution of the top-N₃ items across general-corpus frequency bands (band width adjustable; percentages or counts)
+
+The Reference can be the selected folders (any feature type) or a built-in general corpus (word/surface level); the general corpus is also used for the average frequency in Table 3 and the bands in Table 4. The four tables can be shown in a drop-down, as tabs, or stacked, and an **Overlap Matrix** counts the top-N features shared by each pair of statistics. Measures, ties handling, word class, POS filter, and MTK options are the same as in 8a.
 
 This section makes it easy to see which measures favour high-frequency function words, which favour rare content words, and how far different measures agree — a useful step when choosing and justifying a measure for a study.
 
@@ -224,9 +283,11 @@ This section makes it easy to see which measures favour high-frequency function 
 ## 💾 Export
 
 - 📋 **Copy Table** on every table (8b: features only, or with values); pastes cleanly into Excel, Google Sheets, or Word
-- Export to **Excel** (`.xlsx`) or **CSV**, with APA 7th / MLA 9th / plain table formatting; every Excel file also contains a `setting` sheet recording the settings used
-- Concordance lines, node lists, keyness tables with all selected statistics, collocate tables, and frequency lists
-- Figures (concordance plots and charts) as JPEG or SVG, optionally in black & white, or copied to the clipboard
+- Export to **Excel** (`.xlsx`) or **CSV**, with APA 7th / MLA 9th / plain table formatting; every Excel file also contains a `setting` sheet recording the file name and the settings used, and CSV files carry the same record as `#` lines
+- **Export formatted tables (HTML)** (Section 1) saves the formatted tables as a web page
+- Concordance lines, node lists, keyness tables with all selected statistics, collocate tables (with their CPN), frequency lists, and corpus summaries
+- Figures (charts and concordance plots) as JPEG or SVG (vector; text stays editable), optionally in black & white, or copied to the clipboard
+- Lists (stopwords, abbreviations, spelling mapping) and segmented or tagged Japanese text as `.txt` / `.csv`; settings profiles as JSON
 
 ---
 
@@ -244,8 +305,8 @@ This section makes it easy to see which measures favour high-frequency function 
 ## 🛠️ Technical Notes
 
 - Any modern browser with ES6+ support (Chrome, Firefox, Edge, Safari); JavaScript must be enabled. Chrome or Edge are recommended for large corpora.
-- The HTML file is about 23 MB because the general reference corpora (word-frequency lists) are embedded in it; the first load may take a few seconds.
-- Corpus size is bounded by the browser's memory. Corpora of several million tokens work comfortably on an ordinary laptop; for tens of millions of tokens, consider splitting the corpus or closing other tabs.
+- The HTML file is about 24 MB because the general reference corpora (word-frequency lists) are embedded in it; the first load may take a few seconds.
+- Corpus size is bounded by the browser's memory. Corpora of several million tokens work comfortably on an ordinary laptop; for tens of millions of tokens, consider splitting the corpus or closing other tabs. **↺ Reset** frees the memory held by earlier results.
 - Long computations show a progress bar and can be interrupted with **Stop / Cancel**.
 - Because the tool is a single self-contained file, it can be archived together with a study's data to guarantee that the exact version used remains available.
 
@@ -285,7 +346,7 @@ Ishii, T. (2026). Web-Based Corpus Analyzer (WBCA), Version 2 [Computer software
 https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/
 ```
 
-When reporting results, please also state the build date shown in the file name (e.g. `WBCA_1-8_ver2_20261117`) and, for collocation analyses, the CPN string displayed by the tool. The `setting` sheet of each Excel export records the file name and the settings used.
+When reporting results, please also state the build date shown in the file name (e.g. `WBCA_1-8_ver2_20261214`) and, for collocation analyses, the CPN string displayed by the tool. The `setting` sheet of each Excel export records the file name and the settings used.
 
 ---
 

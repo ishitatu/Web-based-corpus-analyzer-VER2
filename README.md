@@ -23,7 +23,7 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 | **Version 1** | <https://github.com/ishitatu/Web-based-corpus-analyzer-> |
 | **Companion Google Colab notebook — POS Tagger** (POS tagging and lemmatisation; English and Japanese) | <https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing> |
 
-**Latest build:** `WBCA_1-8_ver2_20261214.html`. The address of the previous build, `WBCA_1-8_ver2_20261117.html`, is kept as a small page that opens the latest build, so existing links and embedded pages keep working.
+**Latest build:** `WBCA_1-8_ver2_20261214.html`.
 
 **Offline use**: open the HTML file page above, click **Download raw file** (the ⬇ icon at the top right of the file view), and open the downloaded `WBCA_1-8_ver2_YYYYMMDD.html` in any modern browser (double-click). The GitHub file page itself only shows the file (it is too large to preview), so use the GitHub Pages link to run the tool online. Everything, including the built-in reference corpora, is embedded in the file, so it works without an internet connection (the one exception is the optional kuromoji analyser for Japanese; see [Privacy & Security](#-privacy--security)).
 
@@ -35,7 +35,6 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 |---|---|
 | `index.html` | The page behind the GitHub Pages address: it opens the latest build |
 | `WBCA_1-8_ver2_20261214.html` | **The tool** (latest build, Sections 1–8) |
-| `WBCA_1-8_ver2_20261117.html` | The address of the previous build, kept so that existing links work: it opens the latest build |
 | `WBCA Demo corpus 2.zip` | Demo corpus (two tagged corpora of lecture transcripts) |
 | `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx` | Tag lists and comparison tables (English) |
 | `WBCA_タグ一覧と比較表_1-8_20261214.xlsx` | The same tables in Japanese (タグ一覧と比較表) |

@@ -21,7 +21,7 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 | **Google Site (documentation + embedded tool)** | <https://sites.google.com/view/web-basedcorpusanalyzerver2/> |
 | **This repository** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2> |
 | **Version 1** | <https://github.com/ishitatu/Web-based-corpus-analyzer-> |
-| **Companion Google Colab notebook — POS Tagger** (POS tagging and lemmatisation; English and Japanese) | <https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing> |
+| **Google Colab — WBCA_POS_Tagger_20261214.ipynb** (POS tagging and lemmatisation; English and Japanese) | <https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing> |
 
 **Latest build:** `WBCA_1-8_ver2_20261214.html`.
 

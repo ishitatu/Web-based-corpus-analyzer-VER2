@@ -16,7 +16,7 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 |---|---|
 | **▶ Run WBCA in your browser** (always opens the latest build) | <https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/> |
 | **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20261214.html> |
-| **Demo corpus** (two tagged corpora, ZIP) | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA%20Demo%20corpus%202.zip> |
+| **Demo corpus** (ZIP; plain-text and tagged versions of the same texts) | Plain text: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA%20Demo%20corpus.zip><br>Tagged: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA%20Demo%20corpus-tagged.zip> |
 | **Tag lists and comparison tables** (Excel: the POS tags used in WBCA and how they correspond) | English: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx><br>Japanese (日本語): <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_%E3%82%BF%E3%82%B0%E4%B8%80%E8%A6%A7%E3%81%A8%E6%AF%94%E8%BC%83%E8%A1%A8_1-8_20261214.xlsx> |
 | **Google Site (documentation + embedded tool)** | <https://sites.google.com/view/web-basedcorpusanalyzerver2/> |
 | **This repository** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2> |
@@ -35,7 +35,8 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 |---|---|
 | `index.html` | The page behind the GitHub Pages address: it opens the latest build |
 | `WBCA_1-8_ver2_20261214.html` | **The tool** (latest build, Sections 1–8) |
-| `WBCA Demo corpus 2.zip` | Synthetic demo corpus (two tagged sets of fictional lecture-style texts) |
+| `WBCA Demo corpus.zip` | Synthetic demo corpus, plain text (two sets of fictional lecture-style texts) |
+| `WBCA Demo corpus-tagged.zip` | The same demo corpus, POS-tagged and lemmatised on Google Colab (`word_POSd_POSs_lemma`) |
 | `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx` | Tag lists and comparison tables (English) |
 | `WBCA_タグ一覧と比較表_1-8_20261214.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
 | `README.md` | This guide |
@@ -54,9 +55,9 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 7. **Copy** any table to the clipboard, or **export** it to Excel / CSV (APA 7th or MLA 9th formatting can be chosen under *Formatting Tables* in Section 1).
 8. To repeat the analysis later, click **Save** (*Settings profile*, at the top of the page) and keep the JSON file.
 
-**Try it with the demo corpus**: download `WBCA Demo corpus 2.zip` (link above), unzip it, and choose the folder `WBCA Demo corpus` in step 2. It holds two tagged synthetic corpora — `Synthetic Psychology Lectures` (22 files) and `Synthetic Technology Ethics Lectures` (6 files) — so lemma and POS features can be demonstrated. For example, set `Synthetic Psychology Lectures` as Target and `Synthetic Technology Ethics Lectures` as Reference.
+**Try it with the demo corpus**: the demo corpus comes in two versions of the same texts (links above). `WBCA Demo corpus.zip` is plain text: unzip it and choose the folder `WBCA Demo corpus` in step 2. `WBCA Demo corpus-tagged.zip` is the same corpus tagged on Google Colab in the `word_POSd_POSs_lemma` format (e.g. `errors_NNS_NOUN_error`): unzip it and choose the folder `WBCA Demo corpus-tagged`, so that lemma and POS features can be demonstrated. Each version holds two synthetic corpora — `Synthetic Psychology Lectures` (22 files) and `Synthetic Technology Ethics Lectures` (6 files); in the tagged version the folder names end in `-tagged`. For example, set `Synthetic Psychology Lectures` as Target and `Synthetic Technology Ethics Lectures` as Reference.
 
-**Synthetic data notice:** The 28 fictional lecture-style texts (7,053 words, excluding punctuation) were generated solely for demonstrating WBCA, without copying or adapting third-party transcripts. They are controlled, template-based texts with illustrative manually specified/rule-based tags, not authentic lectures or independently validated linguistic data. Do not use them to draw empirical conclusions about academic speech. The ZIP includes `DATASET.md` with provenance and licensing details.
+**Synthetic data notice:** The 28 fictional lecture-style texts (7,053 words, excluding punctuation) were generated solely for demonstrating WBCA, without copying or adapting third-party transcripts. They are controlled, template-based texts, not authentic lectures or independently validated linguistic data; the tags in the tagged version were assigned automatically on Google Colab. Do not use them to draw empirical conclusions about academic speech. The plain-text ZIP includes `DATASET.md` with provenance and licensing details.
 
 For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook (**POS Tagger**), which outputs `word_POSd_POSs_lemma` tagged text for English and `word_POS` tagged text for Japanese. The tags it gives are listed and compared in the **tag lists** (Excel, link above).
 
@@ -357,7 +358,7 @@ Bug reports, feature requests, and pull requests are welcome via [GitHub Issues]
 
 ## 📄 License
 
-WBCA software is licensed under the MIT License — see the LICENSE file for details. The newly generated demonstration texts and annotations are separately made available under CC0 1.0 Universal, to the extent rights are held (see `DATASET.md` in the ZIP).
+WBCA software is licensed under the MIT License — see the LICENSE file for details. The newly generated demonstration texts and annotations are separately made available under CC0 1.0 Universal, to the extent rights are held (see `DATASET.md` in the plain-text ZIP).
 
 ## 🙏 Acknowledgments
 

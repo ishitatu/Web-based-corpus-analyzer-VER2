@@ -1032,41 +1032,7 @@ window.WBCA_DEBUG = false, function () {
         </div>
         <div class="help-text" id="wbcaSpInfoLine" style="display:none; margin-top:0.3rem;"></div>
         <div aria-hidden="true" id="pframeAlignSpacer" style="height:0px;"></div>
-        <div class="mt-1" id="pframeSettingsBlock">
-          <strong>P-frame settings</strong><br>
-          <label style="display:inline-block; margin-right:1rem;">
-            <input type="checkbox" id="pframeAllowFirst">
-            Allow <span class="mono">*</span> at first position
-          </label>
-          <label style="display:inline-block;">
-            <input type="checkbox" id="pframeAllowLast" checked>
-            Allow <span class="mono">*</span> at end position
-          </label>
-          <div class="help-text" style="margin-left:1.5rem;">
-            For p-frames (e.g., 4 words), patterns like <code>1 * 3 4</code>, <code>1 2 * 4</code>, <code>1 2 3 *</code> are generated with <code>*</code> at any allowed slot. The distribution of words filling <code>*</code> is shown separately for Target / Reference. Tokens with only punctuation or SPACE are excluded from fillers (<code>-</code> displayed). Use the <strong>Stars (*)</strong> input in 7)/8) to generate p-frames with multiple <code>*</code> positions: e.g. with n=4, Stars=2 (exactly), the patterns <code>1 * * 4</code>, <code>1 * 3 *</code>, <code>1 2 * *</code> are generated. The <em>exactly</em> mode produces patterns with exactly k stars; <em>up to</em> mode combines 1..k stars. Fillers are restored to full n-grams in the display (e.g. <code>in the morning(3)</code>).<br>
-            <strong>Allow * at first position</strong>: when checked, p-frames may begin with <code>*</code> (e.g. <code>* the morning</code>). Default: OFF.<br>
-            <strong>Allow * at end position</strong>: when checked, p-frames may end with <code>*</code> (e.g. <code>in the *</code>). Default: ON.<br>
-            <span style="font-size:0.78rem; color:#6b7280;">→ See the <strong>Pattern preview</strong> below for live examples.</span>
-          </div>
-        </div>
-        <div id="pframePreviewBox" style="margin-top:1rem; background:#fff; border:1px solid #d1d5db; border-radius:4px; padding:0.5rem 0.7rem; font-size:0.78rem;">
-          <div style="font-weight:600; margin-bottom:0.35rem; color:#374151;">
-            <span id="pframePreviewTitle">Pattern preview (n=4, Stars=1, exactly)</span>
-          </div>
-          <div style="overflow-x:auto;">
-            <table style="border-collapse:collapse; font-size:0.78rem; width:100%; table-layout:auto;">
-              <thead>
-                <tr style="background:#f3f4f6;">
-                  <th style="padding:3px 6px; border:1px solid #e5e7eb; text-align:center; white-space:nowrap;">First</th>
-                  <th style="padding:3px 6px; border:1px solid #e5e7eb; text-align:center; white-space:nowrap;">Last</th>
-                  <th style="padding:3px 6px; border:1px solid #e5e7eb; text-align:left;">Generated patterns</th>
-                </tr>
-              </thead>
-              <tbody id="pframePreviewBody"></tbody>
-            </table>
-          </div>
-          <div style="margin-top:0.3rem; color:#6b7280; font-size:0.72rem;">All four First / Last combinations are listed for reference. The actual setting is controlled by the <em>P-frame settings</em> checkboxes above.</div>
-        </div>
+        
         <div class="mt-1">
           <strong>Text preprocessing options (for all modes)</strong><br>
           <label>
@@ -1139,7 +1105,42 @@ window.WBCA_DEBUG = false, function () {
         
 
         
-      </div>
+      <div class="mt-1" id="pframeSettingsBlock">
+          <strong>P-frame settings</strong><br>
+          <label style="display:inline-block; margin-right:1rem;">
+            <input type="checkbox" id="pframeAllowFirst">
+            Allow <span class="mono">*</span> at first position
+          </label>
+          <label style="display:inline-block;">
+            <input type="checkbox" id="pframeAllowLast" checked>
+            Allow <span class="mono">*</span> at end position
+          </label>
+          <div class="help-text" style="margin-left:1.5rem;">
+            For p-frames (e.g., 4 words), patterns like <code>1 * 3 4</code>, <code>1 2 * 4</code>, <code>1 2 3 *</code> are generated with <code>*</code> at any allowed slot. The distribution of words filling <code>*</code> is shown separately for Target / Reference. Tokens with only punctuation or SPACE are excluded from fillers (<code>-</code> displayed). Use the <strong>Stars (*)</strong> input in 7)/8) to generate p-frames with multiple <code>*</code> positions: e.g. with n=4, Stars=2 (exactly), the patterns <code>1 * * 4</code>, <code>1 * 3 *</code>, <code>1 2 * *</code> are generated. The <em>exactly</em> mode produces patterns with exactly k stars; <em>up to</em> mode combines 1..k stars. Fillers are restored to full n-grams in the display (e.g. <code>in the morning(3)</code>).<br>
+            <strong>Allow * at first position</strong>: when checked, p-frames may begin with <code>*</code> (e.g. <code>* the morning</code>). Default: OFF.<br>
+            <strong>Allow * at end position</strong>: when checked, p-frames may end with <code>*</code> (e.g. <code>in the *</code>). Default: ON.<br>
+            <span style="font-size:0.78rem; color:#6b7280;">→ See the <strong>Pattern preview</strong> below for live examples.</span>
+          </div>
+        </div>
+        <div id="pframePreviewBox" style="margin-top:1rem; background:#fff; border:1px solid #d1d5db; border-radius:4px; padding:0.5rem 0.7rem; font-size:0.78rem;">
+          <div style="font-weight:600; margin-bottom:0.35rem; color:#374151;">
+            <span id="pframePreviewTitle">Pattern preview (n=4, Stars=1, exactly)</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="border-collapse:collapse; font-size:0.78rem; width:100%; table-layout:auto;">
+              <thead>
+                <tr style="background:#f3f4f6;">
+                  <th style="padding:3px 6px; border:1px solid #e5e7eb; text-align:center; white-space:nowrap;">First</th>
+                  <th style="padding:3px 6px; border:1px solid #e5e7eb; text-align:center; white-space:nowrap;">Last</th>
+                  <th style="padding:3px 6px; border:1px solid #e5e7eb; text-align:left;">Generated patterns</th>
+                </tr>
+              </thead>
+              <tbody id="pframePreviewBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:0.3rem; color:#6b7280; font-size:0.72rem;">All four First / Last combinations are listed for reference. The actual setting is controlled by the <em>P-frame settings</em> checkboxes above.</div>
+        </div>
+</div>
     </div>
     <div class="section-row">
       <div class="card" style="margin-bottom:0;">
@@ -2019,7 +2020,7 @@ window.WBCA_DEBUG = false, function () {
   </div>
 
   <div class="card" id="collocateCard">
-    <h2 id="wbca-sec-6">6) Collocation Analysis (Target vs Reference)</h2>
+    <h2 id="wbca-sec-6">6) Collocation Analysis (Target vs Reference)</h2> <details class="corpus-table-details" id="collocateFolderDetails" style="margin:0.5rem 0;"> <summary style="cursor:pointer; font-size:0.85rem; font-weight:600; color:#1d4ed8; padding:0.3rem 0.5rem; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; user-select:none;">▸ Corpus Information (folder selection) — click to open</summary> <div class="text-xs" style="color:#6b7280; margin-top:0.4rem;"> Select <strong>Target</strong> and <strong>Reference</strong> folders below. This is the folder table of 8a): the selection is <strong>shared by 3), 6), 7) and 8a)</strong> — changing a checkbox here updates sections 3, 7 and 8a, and vice-versa. To reorder the folders, drag them in 3) or 8a). </div> <div id="collocateFolderArea" class="mt-05" style="font-size:0.85rem; color:#666; overflow-x:auto;"> Folder list will appear here after loading a corpus. </div> </details>
     <div id="collocateSimpleMode">
     <div class="flex mt-05" style="flex-wrap:wrap; gap:0.5rem; align-items:center;">
       <label>Node:</label>
@@ -2276,7 +2277,7 @@ window.WBCA_DEBUG = false, function () {
   </div>
 
   <div class="card" id="hfCard">
-    <h2 id="wbca-sec-7">7) High-Frequency Features (Target vs Reference)</h2>
+    <h2 id="wbca-sec-7">7) High-Frequency Features (Target vs Reference)</h2> <details class="corpus-table-details" id="hfFolderDetails" style="margin:0.5rem 0;"> <summary style="cursor:pointer; font-size:0.85rem; font-weight:600; color:#1d4ed8; padding:0.3rem 0.5rem; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; user-select:none;">▸ Corpus Information (folder selection) — click to open</summary> <div class="text-xs" style="color:#6b7280; margin-top:0.4rem;"> Select <strong>Target</strong> and <strong>Reference</strong> folders below. This is the folder table of 8a): the selection is <strong>shared by 3), 6), 7) and 8a)</strong> — changing a checkbox here updates sections 3, 6 and 8a, and vice-versa. To reorder the folders, drag them in 3) or 8a). </div> <div id="hfFolderArea" class="mt-05" style="font-size:0.85rem; color:#666; overflow-x:auto;"> Folder list will appear here after loading a corpus. </div> </details>
     <div class="flex-between">
       <div class="flex mt-05">
         <label for="hfFeatureTypeSelect">Feature type:</label>
@@ -1773169,7 +1773170,7 @@ window.WBCA_EXTRACTION_AUDIT_VERSION = "v16_133";
   "use strict";
 
   const specs = [{
-    selector: "#folderSelectionTable, #key8aFolderTable, #key8bFolderTable, #key8cFolderTable, #key8aFolderArea table, #key8bFolderArea table, #key8cFolderArea table, #freqTableFolderBox table, #depFolderPanel table, #k11b_depFolderPanel table, #depFolderPanel11dN table, #depFolderPanel11d table, #depFolderPanel11e table, #depFolderPanel11f table, #depFolderPanel11g table, #depFolderPanel11h table, #depFolderPanel12b table, #depFolderPanel12c table",
+    selector: "#folderSelectionTable, #key8aFolderTable, #key8bFolderTable, #key8cFolderTable, #key8aFolderArea table, #key8bFolderArea table, #key8cFolderArea table, #collocateFolderArea table, #hfFolderArea table, #freqTableFolderBox table, #depFolderPanel table, #k11b_depFolderPanel table, #depFolderPanel11dN table, #depFolderPanel11d table, #depFolderPanel11e table, #depFolderPanel11f table, #depFolderPanel11g table, #depFolderPanel11h table, #depFolderPanel12b table, #depFolderPanel12c table",
     labels: new Set(["folder"])
   }, {
     selector: "#keyTable",
@@ -1777919,7 +1777920,7 @@ function pool(c) {
   if (c.closest(".wbca-sync-toggle")) return "M";
   const ed = c.closest(".wbca-merge-editor");
   if (ed) { const d = c.closest("[data-section]"); return d && /^8[bc]$/.test(d.getAttribute("data-section") || "") ? "Y" : "X"; }
-  if (!c.closest("#folderSelectionArea, #key8aFolderTable, #key8bFolderTable, #key8cFolderTable, #freqTableFolderBox, [id^='depFolderPanel']")) return null;
+  if (!c.closest("#folderSelectionArea, #key8aFolderTable, #key8bFolderTable, #key8cFolderTable, #freqTableFolderBox, #collocateFolderArea, #hfFolderArea, [id^='depFolderPanel']")) return null;
   let role = c.getAttribute("data-role") || "";
   if (!role) {
     const k = " " + (c.className || "") + " ";
@@ -1779353,7 +1779354,7 @@ window._wbcaPF = { REF, RPRE, ALL, CAP, cur, items, text, strip, cell8b, x8b, x8
   const SETS = [["targetFolders", () => targetFolders], ["referenceFolders", () => referenceFolders], ["key8bTargetFolders", () => key8bTargetFolders],
     ["key8bReferenceFolders", () => key8bReferenceFolders], ["key8cTargetFolders", () => key8cTargetFolders], ["key8cReferenceFolders", () => key8cReferenceFolders]];
   function sets() { const out = {}; for (const [k, g] of SETS) { try { const v = g(); if (v instanceof Set) out[k] = v; } catch (_) {} } return out; }
-  const SET_DRIVEN = "#folderSelectionArea, #key8aFolderTable, #key8bFolderTable, #key8cFolderTable, #wbcaRenameBox";
+  const SET_DRIVEN = "#folderSelectionArea, #key8aFolderTable, #collocateFolderTable, #hfFolderTable, #key8bFolderTable, #key8cFolderTable, #wbcaRenameBox";
   const hex = t => Array.from(new TextEncoder().encode(String(t))).map(b => b.toString(16).padStart(2, "0")).join("");
   const mapId = (id, f, nf) => { if (!id || f === nf) return id; const h = hex(f); return h && id.includes(h) ? id.split(h).join(hex(nf)) : id; };
   /* the folder boxes of 12a) follow the Target until they are changed by hand (the page draws them from the Target at a load) */
@@ -1781784,6 +1781785,123 @@ if (typeof wbcaLexicalUnits === "function" && !wbcaLexicalUnits._r123) {
 <script id="wbca-cp-len">
 /* round 132: the length of a word in characters (code points): a character outside the basic plane (𝑉, an emoji, a rare kanji) is one character, not two UTF-16 units */
 function _wbcaCpLen(w) { w = String(w == null ? "" : w); let n = 0; for (let i = 0; i < w.length; i++) { const c = w.charCodeAt(i); c >= 0xD800 && c <= 0xDBFF && i + 1 < w.length && (w.charCodeAt(i + 1) & 0xFC00) === 0xDC00 && i++; n++; } return n; }
+</script>
+<style id="wbca-67-folders-style">#collocateFolderTable,#hfFolderTable{table-layout:auto;border-collapse:collapse;width:max-content}#collocateFolderTable th,#hfFolderTable th{position:relative;white-space:nowrap}#collocateFolderTable td,#hfFolderTable td{white-space:nowrap}</style>
+<script id="wbca-67-folders">
+/* 6) and 7): the box "Corpus Information (folder selection)" of 8a) is in these sections too.
+   Its table is a copy of the folder table of 8a) and writes into the same Target / Reference sets as 3) and 8a)
+   (targetFolders / referenceFolders): 3), 6), 7) and 8a) show and use one selection, as before.
+   - The copy is drawn when its box is opened, and drawn again whenever the table of 8a) is (a load, a setting of 1),
+     the lexical-diversity columns, a new folder order, new folder names).
+   - Its ticks are set from the two sets after every synchronisation of the folder ticks.
+   - A tick or an All button here changes the set, then runs the synchronisation that the copy of 9a) runs.
+   - The folders are reordered in 3) or 8a) (the copy has no drag handle). */
+(function () {
+  "use strict";
+  const MIR = [{ d: "collocateFolderDetails", a: "collocateFolderArea", t: "collocateFolderTable" },
+               { d: "hfFolderDetails", a: "hfFolderArea", t: "hfFolderTable" }];
+  const OPEN = "\u25be Corpus Information (folder selection) \u2014 click to close",
+        SHUT = "\u25b8 Corpus Information (folder selection) \u2014 click to open",
+        NONE = "Folder list will appear here after loading a corpus.";
+  const $ = id => document.getElementById(id);
+  const hasCorpus = () => { try { return typeof corpus !== "undefined" && !!corpus && !!corpus.folders && Object.keys(corpus.folders).length > 0; } catch (e) { return false; } };
+  const setOf = which => { try { return which === "t" ? targetFolders : referenceFolders; } catch (e) { return null; } };
+  let busy = false;
+
+  function ticks(m) {
+    const area = $(m.a); if (!area) return;
+    const T = setOf("t"), R = setOf("r");
+    area.querySelectorAll(".wbcaFolderCopyT").forEach(cb => { cb.checked = !!T && T.has(cb.getAttribute("data-folder")); });
+    area.querySelectorAll(".wbcaFolderCopyR").forEach(cb => { cb.checked = !!R && R.has(cb.getAttribute("data-folder")); });
+  }
+  function ticksAll() { MIR.forEach(ticks); }
+
+  function draw(m) {
+    const d = $(m.d), area = $(m.a); if (!d || !area) return;
+    if (!d.open) { if (area.firstElementChild) area.textContent = NONE; return; }      /* closed: no copy is kept */
+    if (!hasCorpus()) { area.textContent = NONE; return; }
+    const src = $("key8aFolderArea");
+    if (src && !src.querySelector("table") && typeof renderKey8aFolderSelection === "function" && !busy) {
+      busy = true; try { renderKey8aFolderSelection(); } catch (e) {} finally { busy = false; }
+    }
+    const st = src ? src.querySelector("table") : null;
+    if (!st) { area.textContent = NONE; return; }
+    const t = st.cloneNode(true); t.id = m.t;
+    t.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    t.querySelectorAll("*").forEach(e => { [...e.attributes].forEach(a => { /^on/i.test(a.name) && e.removeAttribute(a.name); }); });
+    t.querySelectorAll("[draggable]").forEach(e => e.removeAttribute("draggable"));
+    t.querySelectorAll(".folder-drag-handle").forEach(e => { e.textContent = ""; e.style.cursor = "default"; e.removeAttribute("title"); });
+    const h0 = t.querySelector("thead th"); if (h0 && /^\s*\u22ee\u22ee\s*$/.test(h0.textContent || "")) { h0.textContent = ""; h0.removeAttribute("title"); }
+    t.querySelectorAll(".generic-col-resizer").forEach(e => e.remove());
+    t.querySelectorAll(".k8bTargetCheck").forEach(e => { e.classList.remove("k8bTargetCheck"); e.classList.add("wbcaFolderCopyT"); e.setAttribute("data-role", "target"); });
+    t.querySelectorAll(".k8bRefCheck").forEach(e => { e.classList.remove("k8bRefCheck"); e.classList.add("wbcaFolderCopyR"); e.setAttribute("data-role", "ref"); });
+    area.textContent = ""; area.appendChild(t);
+    try { typeof makeTableResizable === "function" && makeTableResizable(t); } catch (e) {}
+    ticks(m);
+  }
+  function drawAll() { if (busy) return; hook(); MIR.forEach(m => { try { draw(m); } catch (e) {} }); }
+
+  /* the synchronisation of the copy of 9a) (_freq9aCbChange / _freq9aToggleAll), then the copies */
+  function sync() {
+    try { if (typeof window._wbcaSyncFromSection === "function") window._wbcaSyncFromSection("3"); else if (typeof _updateKey8aChecks === "function") _updateKey8aChecks(); } catch (e) {}
+    try { typeof _syncSection3Checks === "function" && _syncSection3Checks(); } catch (e) {}
+    try { typeof renderDepFolderPanel === "function" && renderDepFolderPanel(); } catch (e) {}
+    ticksAll();
+  }
+  function changed(ev) {
+    const cb = ev.target; if (!cb || !cb.classList) return;
+    const which = cb.classList.contains("wbcaFolderCopyT") ? "t" : cb.classList.contains("wbcaFolderCopyR") ? "r" : "";
+    if (!which) return;
+    const set = setOf(which), f = cb.getAttribute("data-folder"); if (!set || f == null) return;
+    cb.checked ? set.add(f) : set.delete(f);
+    sync();
+  }
+  function clicked(ev) {
+    const b = ev.target && ev.target.closest ? ev.target.closest("button") : null; if (!b) return;
+    const th = b.closest("th"); if (!th) return;
+    const txt = (th.textContent || "").trim(), which = /^Target/i.test(txt) ? "t" : /^Reference/i.test(txt) ? "r" : "";
+    if (!which) return;
+    ev.preventDefault();
+    const area = b.closest("#collocateFolderArea, #hfFolderArea"), set = setOf(which); if (!area || !set) return;
+    const cbs = [...area.querySelectorAll(which === "t" ? ".wbcaFolderCopyT" : ".wbcaFolderCopyR")], all = cbs.every(c => c.checked);
+    cbs.forEach(cb => { cb.checked = !all; const f = cb.getAttribute("data-folder"); cb.checked ? set.add(f) : set.delete(f); });
+    sync();
+  }
+
+  /* the copies follow the table of 8a): after it is drawn, after its ticks are set, after a synchronisation */
+  function wrap(get, put, after) {
+    let o; try { o = get(); } catch (e) { return; }
+    if (typeof o !== "function" || o.__wbca67) return;
+    const w = function () { const r = o.apply(this, arguments); try { after(); } catch (e) {} return r; };
+    w.__wbca67 = 1;
+    try { put(w); } catch (e) {}
+  }
+  function hook() {
+    wrap(() => renderKey8aFolderSelection, w => { renderKey8aFolderSelection = w; }, drawAll);
+    wrap(() => _updateKey8aChecks, w => { _updateKey8aChecks = w; }, ticksAll);
+    wrap(() => window._wbcaSyncFromSection, w => { window._wbcaSyncFromSection = w; }, ticksAll);
+  }
+
+  function init() {
+    hook();
+    MIR.forEach(m => {
+      const d = $(m.d), area = $(m.a); if (!d || !area || d.dataset.wbca67) return;
+      d.dataset.wbca67 = "1";
+      const sum = d.querySelector(":scope > summary"), label = () => { if (sum) sum.textContent = d.open ? OPEN : SHUT; };
+      d.addEventListener("toggle", () => { label(); hook(); try { draw(m); } catch (e) {} });
+      label();
+      area.addEventListener("change", changed);
+      area.addEventListener("click", clicked);
+      /* the ticks are read from the sets again when the pointer or the focus comes to the box */
+      d.addEventListener("mouseenter", () => ticks(m));
+      d.addEventListener("focusin", () => ticks(m));
+    });
+  }
+  window._wbcaFolderCopies = { draw: drawAll, ticks: ticksAll };
+  init();
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init, { once: true }) : 0;
+  window.addEventListener("load", init, { once: true });
+})();
 </script>
 </body>
 </html>

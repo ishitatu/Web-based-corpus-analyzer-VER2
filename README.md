@@ -371,7 +371,7 @@ Bug reports, feature requests, and pull requests are welcome via [GitHub Issues]
 
 ## 📄 License
 
-WBCA software is licensed under the MIT License — see the LICENSE file for details. The newly generated demonstration texts and annotations are separately made available under CC0 1.0 Universal, to the extent rights are held (see `DATASET.md` in the plain-text ZIP).
+WBCA software is licensed under the MIT License — see the LICENSE file for details. The texts of the demo corpus are in the public domain (see `README.md` and `sources.csv` in the plain-text ZIP); the tags in the tagged version are the automatic output of the tagging tools.
 
 ## 🙏 Acknowledgments
 

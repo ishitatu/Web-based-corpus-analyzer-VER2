@@ -15,30 +15,31 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 | | Link |
 |---|---|
 | **▶ Run WBCA in your browser** (always opens the latest build) | <https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/> |
-| **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20261214.html> |
-| **Demo corpus** (ZIP; plain-text and tagged versions of the same texts) | Plain text: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA%20Demo%20corpus-plain.zip><br>Tagged: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA%20Demo%20corpus-tagged.zip> |
-| **Tag lists and comparison tables** (Excel: the POS tags used in WBCA and how they correspond) | English: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx><br>Japanese (日本語): <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_%E3%82%BF%E3%82%B0%E4%B8%80%E8%A6%A7%E3%81%A8%E6%AF%94%E8%BC%83%E8%A1%A8_1-8_20261214.xlsx> |
+| **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20261230.html> |
+| **Demo corpus** (ZIP; plain-text and tagged versions of the same texts) | Plain text: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/English_corpus_demo_public_20261224.zip><br>Tagged: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/English_corpus_demo_public_20261224-tagged-marked.zip> |
+| **Tag lists and comparison tables** (Excel: the POS tags used in WBCA and how they correspond) | English: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261230.xlsx><br>Japanese (日本語): <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_%E3%82%BF%E3%82%B0%E4%B8%80%E8%A6%A7%E3%81%A8%E6%AF%94%E8%BC%83%E8%A1%A8_1-8_20261230.xlsx> |
 | **Google Site (documentation + embedded tool)** | <https://sites.google.com/view/web-basedcorpusanalyzerver2/> |
 | **This repository** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2> |
 | **Version 1** | <https://github.com/ishitatu/Web-based-corpus-analyzer-> |
-| **Google Colab — WBCA_POS_Tagger_20261214.ipynb** (POS tagging and lemmatisation; English and Japanese) | <https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing> |
+| **Google Colab — WBCA_POS_Tagger_20261230.ipynb** (POS tagging and lemmatisation; English and Japanese) | Open in Google Colab: <https://colab.research.google.com/drive/1MHGq_iNO2FepouLpW4sa5ZA0v-lVmVOS?usp=sharing><br>Notebook file: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_POS_Tagger_20261230.ipynb> |
 
-**Latest build:** `WBCA_1-8_ver2_20261214.html`.
+**Latest build:** `WBCA_1-8_ver2_20261230.html`.
 
 **Offline use**: open the HTML file page above, click **Download raw file** (the ⬇ icon at the top right of the file view), and open the downloaded `WBCA_1-8_ver2_YYYYMMDD.html` in any modern browser (double-click). The GitHub file page itself only shows the file (it is too large to preview), so use the GitHub Pages link to run the tool online. Everything, including the built-in reference corpora, is embedded in the file, so it works without an internet connection (the one exception is the optional kuromoji analyser for Japanese; see [Privacy & Security](#-privacy--security)).
 
-> The file name carries the build date (e.g. `20261214`). The repository holds the latest build; earlier builds remain in the [commit history](https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/commits/main) for reproducibility (open a commit and choose **Browse files**). To keep exactly the build used in a study, download the file and archive it with your data.
+> The file name carries the build date (e.g. `20261230`). The repository holds the latest build; earlier builds remain in the [commit history](https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/commits/main) for reproducibility (open a commit and choose **Browse files**). To keep exactly the build used in a study, download the file and archive it with your data.
 
 ### 📁 Files in this repository
 
 | File | What it is |
 |---|---|
 | `index.html` | The page behind the GitHub Pages address: it opens the latest build |
-| `WBCA_1-8_ver2_20261214.html` | **The tool** (latest build, Sections 1–8) |
-| `WBCA Demo corpus-plain.zip` | Synthetic demo corpus, plain text (two sets of fictional lecture-style texts) |
-| `WBCA Demo corpus-tagged.zip` | The same demo corpus, POS-tagged and lemmatised on Google Colab (`word_POSd_POSs_lemma`) |
-| `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261214.xlsx` | Tag lists and comparison tables (English) |
-| `WBCA_タグ一覧と比較表_1-8_20261214.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
+| `WBCA_1-8_ver2_20261230.html` | **The tool** (latest build, Sections 1–8) |
+| `English_corpus_demo_public_20261224.zip` | Demo corpus, plain text: 130 public-domain English texts in 13 folders (10 files each), with `README.md` and `sources.csv` |
+| `English_corpus_demo_public_20261224-tagged-marked.zip` | The same demo corpus, POS-tagged and lemmatised on Google Colab (`word_POSd_POSs_lemma`, with spacing marks) |
+| `WBCA_POS_Tagger_20261230.ipynb` | The Google Colab notebook that tags and lemmatises plain texts for WBCA (English and Japanese) |
+| `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261230.xlsx` | Tag lists and comparison tables (English) |
+| `WBCA_タグ一覧と比較表_1-8_20261230.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
 | `README.md` | This guide |
 | `LICENSE` | The MIT License |
 
@@ -55,11 +56,11 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 7. **Copy** any table to the clipboard, or **export** it to Excel / CSV (APA 7th or MLA 9th formatting can be chosen under *Formatting Tables* in Section 1).
 8. To repeat the analysis later, click **Save** (*Settings profile*, at the top of the page) and keep the JSON file.
 
-**Try it with the demo corpus**: the demo corpus comes in two versions of the same texts (links above). `WBCA Demo corpus-plain.zip` is plain text: unzip it and choose the folder `WBCA Demo corpus` in step 2. `WBCA Demo corpus-tagged.zip` is the same corpus tagged on Google Colab in the `word_POSd_POSs_lemma` format (e.g. `errors_NNS_NOUN_error`): unzip it and choose the folder `WBCA Demo corpus-tagged`, so that lemma and POS features can be demonstrated. Each version holds two synthetic corpora — `Synthetic Psychology Lectures` (22 files) and `Synthetic Technology Ethics Lectures` (6 files); in the tagged version the folder names end in `-tagged`. For example, set `Synthetic Psychology Lectures` as Target and `Synthetic Technology Ethics Lectures` as Reference.
+**Try it with the demo corpus**: the demo corpus comes in two versions of the same texts (links above). `English_corpus_demo_public_20261224.zip` is plain text: unzip it and choose the folder `English corpus` in step 2. `English_corpus_demo_public_20261224-tagged-marked.zip` is the same corpus tagged on Google Colab with the POS Tagger notebook, in the `word_POSd_POSs_lemma` format (e.g. `errors_NNS_NOUN_error`) and with spacing marks: unzip it and choose the folder `English corpus-tagged`, so that lemma and POS features can be demonstrated. Each version holds 130 texts in 13 folders of 10 files each (about 1.14 million words, excluding punctuation): `Literature Corpus`, `phineas_and_ferb_corpus` (children's literature), `history copus`, `Religion and Philosophy Corpus`, `Social Science & Society corpus`, `education and reference corpus`, `medicine & health`, `art culture corpas`, `Lifestyle & Hobbies corpus`, `speach corpus` (American political speeches), `english speach corpus` (addresses to students), `mayor speech corpus` (US Presidents' annual messages) and `football corpus`; in the tagged version the folder names end in `-tagged`. For example, set `Literature Corpus` as Target and `history copus` as Reference.
 
-**Synthetic data notice:** The 28 fictional lecture-style texts (7,053 words, excluding punctuation) were generated solely for demonstrating WBCA, without copying or adapting third-party transcripts. They are controlled, template-based texts, not authentic lectures or independently validated linguistic data; the tags in the tagged version were assigned automatically on Google Colab. Do not use them to draw empirical conclusions about academic speech. The plain-text ZIP includes `DATASET.md` with provenance and licensing details.
+**About the demo corpus:** all 130 texts are in the public domain: the beginnings of books (about 10,000 words each) and whole speeches, published before 1930 by authors, translators and editors who died before 1958 (and F. D. Roosevelt's inaugural address of 1933, a work of the US government). The text added by the digitisers was removed. The plain-text ZIP includes `README.md` (contents of the folders, length, copyright) and `sources.csv` (every file with its folder, title, author and number of words). The tags in the tagged version were assigned automatically on Google Colab.
 
-For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook (**POS Tagger**), which outputs `word_POSd_POSs_lemma` tagged text for English and `word_POS` tagged text for Japanese. The tags it gives are listed and compared in the **tag lists** (Excel, link above).
+For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook (**POS Tagger**), which outputs `word_POSd_POSs_lemma` tagged text for English and Japanese. The name of every tagged file it writes ends with the model (for Japanese, the analyser and dictionary) and its version, after two underscores (`article01.txt` becomes `article01__en_core_web_sm-3.8.0.txt`); the text inside is the same whatever the name, and WBCA shows the name as the file name. The tags it gives are listed and compared in the **tag lists** (Excel, link above).
 
 ---
 
@@ -69,13 +70,14 @@ For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first
 |---|---|---|
 | Feature types | Word-centred (with basic n-gram/p-frame support) | **Word (surface / lemma), n-gram, p-frame, cluster, POS and POS-gram (simple / detailed), and Word / n-gram + POS combinations** for frequency lists and keyness; KWIC, concordance plots, and collocation search words, lemmas, n-grams, p-frames, POS tags, POS-grams, and regular expressions |
 | Keyness measures | Freq-LL, Text-LL, MTK | **20+ measures**: Freq-LL(2)/(4), Text-LL(2)/(4), BH q (FDR), χ² (± Yates), BIF(2)/(4), LogRatio, FreqDiff(%), Odds/Risk Ratio, MTK, ELL, Dice, Cosine, MI, CSM, McNemar, Fightin' Words z, Wilcoxon (p / BH q), rank-biserial r |
+| Corpus sizes | — | **Selectable**: normalised frequencies and statistics can each be based on the number of words (default), lemmas, n-grams of the same length, or the features themselves |
 | Dispersion | Range, Juilland's D, Gries's DP | + **DP_norm, Carroll's D₂, Rosengren's S, KL divergence, DispRatio, DispBIF, DispLogR**, computed separately for the Target and Reference side |
 | Reference corpus | Uploaded Reference only | + **Built-in general corpora**: BNC1994 (whole / written / spoken), BNC2014, AmE06, BE06, Brown (lower-case and mixed-case) — word/surface level |
 | Multi-corpus comparison | — | **8b) Multi-Corpus Keyness**: each Target folder scored independently against one merged Reference, in a single summary table, with an overlap matrix and a feature profile across corpora |
 | Measure comparison | — | **8c) Multi-Measure Analysis** (Chujo & Utiyama 2006-style): overlap matrix, Kendall's τ correlations, top-N lists per measure, frequency-band profile |
 | Lexical diversity | Token / Type / TTR | + **Guiraud's R, CTTR, Herdan's C, Maas a², Dugast's U, Brunet's W, STTR, MATTR, MTLD, HD-D, vocd-D, Yule's K / I**, lexical density |
 | Collocation statistics | ~10 measures | **26 statistics** incl. MU, MS, Cohen's d, Log Ratio, log odds ratio, Fisher's Exact, Poisson-Stirling, Tanimoto (numeric Jaccard), Cosine, Simpson, DKL — with **CPN (Collocation Parameters Notation)** support |
-| Preprocessing | Basic tokenisation | + **Three word-definition modes, editable abbreviation lists, number handling (4 modes), apostrophe and hyphen unification, British ↔ American spelling normalisation, editable stopword lists (English and Japanese), Japanese corpus mode, APA 7th / MLA 9th export formatting** |
+| Preprocessing | Basic tokenisation | + **Three word-definition modes, editable abbreviation lists and boundary marks, punctuation marks and symbols as optional units, number handling (4 modes), apostrophe and hyphen unification, British ↔ American spelling normalisation, editable stopword lists (English and Japanese), Japanese corpus mode, APA 7th / MLA 9th export formatting** |
 | Reproducibility | — | Every Excel export includes a **settings sheet** (CSV files carry the same record as `#` lines); **settings profiles** (JSON) can be saved and loaded; **CPN** strings for collocations; **p-value columns** with UCREL critical values; a **Statistics reference** documenting every formula inside the tool |
 
 ---
@@ -119,10 +121,12 @@ This public release contains Sections 1–8. An extended research build (Section
 | Mode | Format | Enables |
 |---|---|---|
 | **Plain text** | untagged `.txt` | word / n-gram / p-frame / cluster (surface forms) |
-| **Tagged** | `word_POSd_POSs_lemma` (produced by the companion [POS Tagger notebook](https://colab.research.google.com/drive/1OzSDdhOIjME9V3XpubgV19inzHB4Hl3a?usp=sharing)) | + lemma, POS, POS-gram, Word+POS, and n-gram+POS features; Advanced KWIC; 3b) tag distribution |
-| **Japanese** | plain Japanese text with **Japanese corpus** ticked, or tagged Japanese `word_POS` | word boundaries from spaces (already segmented text), the browser's own word segmenter, or kuromoji (which also adds POS and base forms) |
+| **Tagged** | `word_POSd_POSs_lemma` (produced by the companion [POS Tagger notebook](https://colab.research.google.com/drive/1MHGq_iNO2FepouLpW4sa5ZA0v-lVmVOS?usp=sharing)) | + lemma, POS, POS-gram, Word+POS, and n-gram+POS features; Advanced KWIC; 3b) tag distribution |
+| **Japanese** | plain Japanese text with **Japanese corpus** ticked, or tagged Japanese (`word_POSd_POSs_lemma` from the POS Tagger notebook, `word_POS` from other tools) | word boundaries from spaces (already segmented text), the browser's own word segmenter, or kuromoji (which also adds POS and base forms) |
 
 `POSd` is the detailed (Penn Treebank-style) tag and `POSs` the simple (Universal POS) tag, e.g. `analysed_VBD_VERB_analyse`. A tagged token is read from the right, so a multi-word unit such as `chronic_kidney_disease_NN_NOUN_disease` keeps its underscores. **Auto-detect** (default) samples the first file and selects the mode automatically. The tags that each tagger gives (spaCy for English; kuromoji with the IPA dictionary, and MeCab + UniDic or SudachiPy for Japanese) and how the detailed tags map to the simple ones are listed in the **tag lists** (Excel, English and Japanese).
+
+**Spacing marks.** For English, the POS Tagger notebook also keeps the spaces and the line breaks of the source text in the tagged file (as thin and hair spaces, which other programs read as ordinary white space). WBCA then makes the words, the sentences, and the n-grams of the tagged corpus exactly as it does for the plain text, so with the same settings both versions of a corpus have the same Tokens, Types, and n-gram totals, apart from rare forms that the tagger divides in its own way (in the demo corpus, four words of 1.14 million, for example the dialect form `you'm`). Tagged files without these marks can be used as before.
 
 ### Upload options
 
@@ -130,23 +134,27 @@ This public release contains Sections 1–8. An extended research build (Section
 - **Multiple files**: files uploaded without a folder are grouped into a single virtual folder called *Ungrouped*.
 - Hidden files (`.DS_Store`, `__MACOSX`, …), system files (`Thumbs.db`, `desktop.ini`, …), empty files, and non-text files (`.docx`, `.pdf`, images, …) are left out automatically, and WBCA lists what it left out.
 - Text files should be UTF-8 (with or without BOM) or UTF-16 with BOM; other files are read as Shift_JIS (when they look Japanese) or Windows-1252, with a warning.
-- Punctuation and SPACE tokens are not counted as words.
+- Punctuation and SPACE tokens are not counted as words (punctuation marks and symbols can be counted as units of their own; see *Punctuation and symbols* below).
 
 ### Preprocessing settings
 
 - **P-frame settings**: whether the `*` slot may stand at the first / last position, with a live table of the generated patterns (e.g. for 4-word frames: `1 * 3 4`, `1 2 * 4`, `1 2 3 *`). Frames with several `*` slots are made with the *Stars (\*)* setting in 7) and 8).
 - **Merge short lines into paragraphs**: joins subtitle- or transcript-style fragments into continuous text (improves the KWIC display; n-grams still respect sentence boundaries)
-- **Sentence-ending marks**: an editable list of the marks that end a sentence (**Default** restores it); it applies to plain and tagged text, English and Japanese
-- **⚙ Customize Abbreviations**: two editable lists — abbreviations that **never end a sentence** (e.g. `Fig.`, `U.S.`, `et al.`) and abbreviations that do not end a sentence **only before a number** (`p. 5`, `No. 3`, `Vol. 2`). Each list has **Apply**, **Default**, **Load** (a `.txt` or `.csv` file), and downloads as CSV / txt. *Keep listed abbreviations as one word* treats `Fig.`, `U.S.`, `et al.` as single words.
-- **Respect sentence boundaries** for n-grams, p-frames, and POS-grams (on by default): n-grams do not cross the sentence-ending marks
+- **Sentence-ending marks**: an editable list of the marks that end a sentence (**Default** restores it); it applies to plain and tagged text, English and Japanese. By default a sentence does not end after an initial (`David J. Malan`)
+- **Sentences of a tagged corpus**: as in plain text (default, for files with spacing marks) or the sentences of the tagger
+- **⚙ Customize Abbreviations**: three editable lists — abbreviations **before a name or a label**, which never end a sentence (e.g. `Dr.`, `Fig.`, `i.e.`); abbreviations **that can end a sentence**, which end it only before a capital letter or at the end of a line (e.g. `et al.`, `U.S.`, `p.m.`); and abbreviations **before a number** (`p. 5`, `No. 3`, `Vol. 2`). Each list has **Apply** and **Default**; the first and the third can also be loaded from a `.txt` or `.csv` file and downloaded as CSV / txt. *Keep listed abbreviations as one word* treats `Fig.`, `U.S.`, `et al.` as single words.
+- **Respect sentence boundaries** for n-grams, p-frames, and POS-grams (on by default): n-grams do not cross the sentence-ending marks, nor the marks listed under **Also stop at these marks** (by default semicolons, colons, brackets, quotation marks, and dashes, with separate lists for English and Japanese; add a comma to stop there too)
+- **Line breaks are boundaries** (off by default): n-grams also stop at the end of every line
 - **Word definition** (all modes, plain and tagged), three modes:
-  - **Default** (loosest): letter/number runs, with decimal numbers, thousands separators (`1,000`), and dotted abbreviations (`U.S.`, `e.g.`, `Ph.D.`) kept together; options to treat hyphenated forms (`state-of-the-art`) and apostrophe forms (`can't`, `we'll`, `patient's`) as one word, and to merge listed symbols into a word (`A/B`)
+  - **Default** (loosest): letter/number runs, with decimal numbers, thousands separators (`1,000`), and dotted abbreviations (`U.S.`, `e.g.`, `Ph.D.`) kept together; four options, all on by default, treat hyphenated forms (`state-of-the-art`) and apostrophe forms (`can't`, `we'll`, `patient's`) as one word, merge listed symbols that stand between two words (`AT&T`, `and/or`, `5:30`), and attach a symbol at the edge of a word (`$5.50`, `50%`, `C++`)
   - **Word-character based**: symbols are word boundaries (`U.S.` → `u` + `s`); `-`, `'`, or listed symbols can be kept inside a word
   - **Custom regex** (strictest): only word units that fully match your own pattern are kept (case-insensitive option)
 - **Unify apostrophes / hyphens**: converts typographic apostrophes (’ ‘ ʼ ＇) to `'` so that `don't` and `don’t` are counted as one type, and hyphen variants (‐ ‑ －) to `-`; dashes and minus signs (‒ – — −) optionally too. **Apply word settings** rebuilds the word units in place (no re-upload) and clears earlier results in 4)–8).
+- **Punctuation and symbols**: Sections 4, 6, 7, and 8 can count them as units of their own, with *Punctuation* and *Symbols* set to Exclude (default) / Include / Only (Exclude / Include in Section 4); *Count them in the corpus size* adds them to the corpus size. The same mark repeated without a space (`...`, `!!`) is one unit. By default a run of different sentence-ending marks (`?!`, `？…`) is one unit too, and the full-width and half-width forms of a mark (`？` `?`) are one item
+- **Part of speech of a joined word**: which tag a word made of several tokens (`don't`, `off-the-shelf`) takes in POS-grams, Word+POS, and n-gram+POS
 - **Number handling**: keep as-is / replace pure-number tokens with `#` / replace every digit with `#` / ignore pure-number tokens. A "pure number" consists only of digits and `.` `,` `-` separators (`2014`, `3.5`, `1,000`, `-12`). The setting also decides whether numbers count as words in Tokens / Types / TTR, and the KWIC lines show it.
 - **Spelling**: no change, British → American, or American → British normalisation (2,936 built-in word-form pairs, downloadable; surface forms only — lemmas are untouched)
-- **Japanese corpus**: word boundaries Auto / Spaces (already segmented) / Browser segmenter (`Intl.Segmenter`) / kuromoji (words, POS, and base forms); the segmented or kuromoji-tagged text can be downloaded as `.txt` files and loaded again later
+- **Japanese corpus**: word boundaries Auto / Spaces (already segmented) / Browser segmenter (`Intl.Segmenter`) / kuromoji (words, POS, and base forms); the segmented or kuromoji-tagged text can be downloaded as `.txt` files and loaded again later. The browser segmenter does not divide every word in the same way in every browser (Firefox and Chrome differ): use one browser for a whole study, or load the downloaded segmented text
 - **Formatting Tables**: APA 7th, MLA 9th, or plain (User edition) styling for Excel/CSV exports, with an optional title and note; formatted tables can also be saved as HTML. The formatting applies to exports only: on-screen tables and Copy Table always show the raw computed values.
 - **⚙ Customize Stopwords**: built-in lists that can be edited, loaded from a `.txt` / `.csv` file, and downloaded (CSV / txt), chosen separately for surface forms and lemmas:
 
@@ -177,7 +185,7 @@ This public release contains Sections 1–8. An extended research build (Section
 - **Merge targets**: combine several folders into one Target corpus without re-uploading (**+ Add group**, **Auto pair**, **Initialize**); groups are made in 3a and used by the linked sections
 - **✎ Rename folders**: give folders new names (e.g. shorter labels for tables and figures); the names are used in every section, table, figure, and file, are kept in the settings profile, and **Reset** gives back the names of the folders on disk (renaming reloads the corpus from the chosen files, so press Compute again; Target / Reference choices and the folder order stay as they were)
 - Descriptive statistics per folder: files, sentences, paragraphs, min / max / median / mean tokens per file, Tokens, Types, TTR, sentence and word length (min / max / median / mean / SD); in Tagged mode also lemma tokens / types / TTR and lexical density
-- **Compute lexical-diversity stats** (off by default, for speed) or **⚙ Compute all metrics** adds Guiraud's R, CTTR, Herdan's C, Maas a², Dugast's U, Brunet's W, STTR, MATTR, MTLD, HD-D, vocd-D, Yule's K / I; the STTR and MATTR windows (default 1,000 and 500 words) can be changed and the metrics recomputed. 📖 **Metric definitions** explains every index.
+- **Compute lexical-diversity stats** (off by default, for speed) or **⚙ Compute all metrics** adds Guiraud's R, CTTR, Herdan's C, Maas a², Dugast's U, Brunet's W, STTR, MATTR, MTLD, HD-D, vocd-D, Yule's K / I; the STTR and MATTR windows (default 1,000 and 500 words), the exponent of Brunet's W (default 0.165), and, in Tagged mode, how lexical density is counted (words or tagger tokens) can be changed and the metrics recomputed. 📖 **Metric definitions** explains every index.
 - **Normalized frequency**: per 100 … 10,000,000 words (default: per million), used by 3b, 7, 8a, and 8b
 - Copy Table / Export to Excel / Export to CSV
 - 📊 **Charts**: bar chart (folder values), pie chart (folder shares), TTR growth curve, radar (lexical-diversity profile), heatmap (folders × metrics), and box plots of sentence length and word length; the folders and metrics to plot can be chosen
@@ -192,10 +200,10 @@ This public release contains Sections 1–8. An extended research build (Section
 
 ## 🔍 Sections 4–5: KWIC & Text Data
 
-- **Search modes**: Exact (`cell|cells`), Wildcard (`*ing`, `b?t`), Regex (`stud(y|ies|ied)`), with a case-insensitive toggle; feature types word / lemma / n-gram / p-frame / POS / POS-gram / Regex
+- **Search modes**: Exact (`cell|cells`), Wildcard (`*ing`, `b?t`), Regex (`stud(y|ies|ied)`), with a case-insensitive toggle (one setting for Sections 4 to 8: the toggles change together); feature types word / lemma / n-gram / p-frame / POS / POS-gram / Regex
 - **Advanced mode** (Tagged): `surface_POSd_POSs_lemma` patterns, e.g. `as_IN_ADP_*`, `*_NN|NNS_NOUN_*`, `*_*_*_analyse`, with one input per token (**Hide Token Inputs** folds them away)
 - **Display**: max lines in the table (Export to Excel always outputs every line), left / right context size, scope (Target only / Reference only / All folders / specific folders), surface or tagged view, and three highlight colours (blue / red / green), each assigned to a position (L5…L1, node, R1…R5); **Range** colours every word from L1 / R1 up to the chosen position
-- **Positional filters**: Left / Node / Right; Exact / Partial / Wildcard / POS (simple / detailed) / POS-gram (simple / detailed) matching; any position, a single position (L1–L5, R1–R5), or every position from L1 / R1 up to it (**Range**); **Exclude** to keep only lines that do *not* match (e.g. "`the` at L1 and no noun at R1")
+- **Positional filters**: Left / Node / Right; Exact / Partial / Wildcard / POS (simple / detailed) / POS-gram (simple / detailed) matching; any position in the context shown, a single position (L1–L5, R1–R5), or every position from L1 / R1 up to it (**Range**); **Exclude** to keep only lines that do *not* match (e.g. "`the` at L1 and no noun at R1")
 - **Sorting**: by the N-th word on the left, the node, or the right (A→Z / Z→A), with a list of the most frequent sort keys, or by clicking the Folder / File column headers
 - **Export**: copy lines or nodes; Excel / CSV with all hits
 - Clicking a row in 7) or 8) fills in the search and shows its KWIC lines; clicking a collocate in 6) narrows the lines to that collocate
@@ -209,6 +217,7 @@ This public release contains Sections 1–8. An extended research build (Section
 - Node = a word, lemma, n-gram, p-frame (e.g. `in the *`), POS tag / POS-gram, or regex, or an Advanced-mode pattern (Tagged); collocates counted as surface / lemma / POS (simple / detailed); window L1–5 / R1–5
 - **Window boundary**: whole file / line breaks / sentence-ending marks (`.` `!` `?`) and line breaks / those plus `;` `:` / any punctuation
 - **Statistics (26)**: Frequency, MU, t-score, z-score, MI, MI², MI³, LL(G²)-2 / -4, LogDice, Dice, MS, Delta P (both directions), Cohen's d, Log Ratio, Log Odds Ratio, χ², Fisher's Exact, Poisson-Stirling, Log-Log, Tanimoto (numeric Jaccard), Cosine, Simpson, DKL / Reverse DKL contribution
+- **Corpus size (total)** used by the statistics: by default the number of words, or of lemmas when the collocates are lemmas; it can also be fixed to words or lemmas. The sizes used are shown beside the setting
 - **Exposure correction**: Corrected (*b*, default: the context slots that remain within the window boundary) vs Uncorrected (*a*: node frequency)
 - **Thresholds**: Min score / Min C (collocate frequency) / Min NC (co-occurrence frequency); **Collocate POS filter** (UD or Penn Treebank tags)
 - Settings map directly to **CPN**, shown under the results — e.g. `4b–MI2(3), L5–R5, C5–NC1; POS simple: NOUN/VERB/ADJ` (Brezina et al., 2015) — so that analyses can be reported and replicated exactly
@@ -227,6 +236,7 @@ This public release contains Sections 1–8. An extended research build (Section
 - **General reference corpora** (built in): BNC1994 (whole 90M / written 85M / spoken 4.4M), BNC2014 (102M), AmE06 (1M), BE06 (1M), Brown (1M; lower-case or mixed-case) — word/surface level
 - Stopword exclusion; **Word class** filter (all / content only / function only / mixed only); POS columns
 - **Feature filter** (exact or partial match, applied to all folders, the Target only, or the Reference only) and **POS filter** (simple and/or detailed tags combined with OR / AND, exact or partial; counting tagged occurrences only or all occurrences; *main* ignores a word's rare tags, those under a set percentage of its occurrences, as likely tagging errors)
+- **Corpus size for the normalized frequency**: the words (default; Biber 1988), the lemmas, the n-grams of the same length, or the features themselves; the size used is shown beside the setting
 - Output columns per side: `freq`, `freq%`, `cum%`, `norm` (per million by default), `range`, `range%`; delete selected rows / restore them; Stop a long computation
 - 📊 **Bar charts** for the Target and Reference lists: Top N, raw or normalised frequency, either axis orientation, optional cumulative % line
 - Copy Table / Export to Excel / Export to CSV
@@ -249,6 +259,8 @@ Any combination of measures can be selected (**All** / **None**):
 | Dispersion-aware | **MTK** (Mean Text Frequency Keyness; Larsson, Kim & Egbert 2025); Range, Juilland's D, DP, DP_norm, Carroll's D₂, Rosengren's S, KL; DispRatio, DispBIF, DispLogR |
 
 - The "(2)" and "(4)" suffixes indicate whether the measure is computed from a 2-cell (Target vs Reference frequencies) or a 4-cell (full contingency) table.
+- **Corpus size for the statistics** and **Corpus size for the normalized frequency** are set separately (also in 8b; 8c has the first). By default both use the number of words, for n-grams, p-frames, clusters, and POS-grams as well (as in Larsson, Kim & Egbert 2025); the statistics of lemmas use the number of lemmas, and those of POS tags the number of tokens. The n-grams of the same length, or the features themselves, can be chosen instead
+- **Frequency of 0** (*if 0*, beside LogRatio): what is added before a ratio is taken when a feature is missing on one side — 0.5 on the zero side only (default; Hardie 2014), 0.5 on both sides, or amounts in proportion to the two corpus sizes. It applies to LogRatio, FreqDiff, Risk Ratio, and DispLogR in 8a–8c and to Log Ratio in 6
 - **Show p-values** adds p columns (UCREL critical values: 3.84 / 6.63 / 10.83 / 15.13 for *p* < .05 / .01 / .001 / .0001, df = 1)
 - **Use MTK** (with an optional *Weighted pooled SD*; the unweighted default follows Larsson, Kim & Egbert 2025), **Advanced Statistics (Dispersion)** for the dispersion measures of both sides, and the **Dirichlet prior mass** of Fightin' Words (default 1,000)
 - Feature type, `n`, Stars (*exactly* / *up to*), Min freq (fT), Top N (0 = all) with ties handling, case-insensitive matching, and a built-in **general corpus as the Reference** (word/surface level)
@@ -317,6 +329,7 @@ This section makes it easy to see which measures favour high-frequency function 
 ## 📚 Key References
 
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57(1), 289–300.
+- Biber, D. (1988). *Variation across speech and writing*. Cambridge University Press.
 - Brezina, V. (2018). *Statistics in corpus linguistics: A practical guide*. Cambridge University Press.
 - Brezina, V., McEnery, T., & Wattam, S. (2015). Collocations in context: A new perspective on collocation networks. *International Journal of Corpus Linguistics*, 20(2), 139–173.
 - Chujo, K., & Utiyama, M. (2006). Selecting level-specific specialized vocabulary using statistical measures. *System*, 34(2), 255–269.
@@ -348,7 +361,7 @@ Ishii, T. (2026). Web-Based Corpus Analyzer (WBCA), Version 2 [Computer software
 https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/
 ```
 
-When reporting results, please also state the build date shown in the file name (e.g. `WBCA_1-8_ver2_20261214`) and, for collocation analyses, the CPN string displayed by the tool. The `setting` sheet of each Excel export records the file name and the settings used.
+When reporting results, please also state the build date shown in the file name (e.g. `WBCA_1-8_ver2_20261230`) and, for collocation analyses, the CPN string displayed by the tool. The `setting` sheet of each Excel export records the file name and the settings used.
 
 ---
 

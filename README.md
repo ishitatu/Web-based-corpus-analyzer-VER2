@@ -15,31 +15,31 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 | | Link |
 |---|---|
 | **▶ Run WBCA in your browser** (always opens the latest build) | <https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/> |
-| **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20261230.html> |
-| **Demo corpus** (ZIP; plain-text and tagged versions of the same texts) | Plain text: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/English_corpus_demo_public_20261224.zip><br>Tagged: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/English_corpus_demo_public_20261224-tagged-marked.zip> |
-| **Tag lists and comparison tables** (Excel: the POS tags used in WBCA and how they correspond) | English: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261230.xlsx><br>Japanese (日本語): <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_%E3%82%BF%E3%82%B0%E4%B8%80%E8%A6%A7%E3%81%A8%E6%AF%94%E8%BC%83%E8%A1%A8_1-8_20261230.xlsx> |
+| **Latest build — HTML file (view / download)** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_1-8_ver2_20270102.html> |
+| **Demo corpus** (ZIP; plain-text and tagged versions of the same texts) | Plain text: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/English_corpus_demo_public_20270102.zip><br>Tagged: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/English_corpus_demo_public_20270102-tagged-marked.zip> |
+| **Tag lists and comparison tables** (Excel: the POS tags used in WBCA and how they correspond, and the built-in lists of stopwords and abbreviations) | English: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_Tag_Lists_and_Comparison_Tables_1-8_20270101.xlsx><br>Japanese (日本語): <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_%E3%82%BF%E3%82%B0%E4%B8%80%E8%A6%A7%E3%81%A8%E6%AF%94%E8%BC%83%E8%A1%A8_1-8_20270101.xlsx> |
 | **Google Site (documentation + embedded tool)** | <https://sites.google.com/view/web-basedcorpusanalyzerver2/> |
 | **This repository** | <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2> |
 | **Version 1** | <https://github.com/ishitatu/Web-based-corpus-analyzer-> |
 | **Google Colab — WBCA_POS_Tagger_20261230.ipynb** (POS tagging and lemmatisation; English and Japanese) | Open in Google Colab: <https://colab.research.google.com/drive/1MHGq_iNO2FepouLpW4sa5ZA0v-lVmVOS?usp=sharing><br>Notebook file: <https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/blob/main/WBCA_POS_Tagger_20261230.ipynb> |
 
-**Latest build:** `WBCA_1-8_ver2_20261230.html`.
+**Latest build:** `WBCA_1-8_ver2_20270102.html`.
 
 **Offline use**: open the HTML file page above, click **Download raw file** (the ⬇ icon at the top right of the file view), and open the downloaded `WBCA_1-8_ver2_YYYYMMDD.html` in any modern browser (double-click). The GitHub file page itself only shows the file (it is too large to preview), so use the GitHub Pages link to run the tool online. Everything, including the built-in reference corpora, is embedded in the file, so it works without an internet connection (the one exception is the optional kuromoji analyser for Japanese; see [Privacy & Security](#-privacy--security)).
 
-> The file name carries the build date (e.g. `20261230`). The repository holds the latest build; earlier builds remain in the [commit history](https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/commits/main) for reproducibility (open a commit and choose **Browse files**). To keep exactly the build used in a study, download the file and archive it with your data.
+> The file name carries the build date (e.g. `20270102`). The repository holds the latest build; earlier builds remain in the [commit history](https://github.com/ishitatu/Web-based-corpus-analyzer-VER2/commits/main) for reproducibility (open a commit and choose **Browse files**). To keep exactly the build used in a study, download the file and archive it with your data.
 
 ### 📁 Files in this repository
 
 | File | What it is |
 |---|---|
 | `index.html` | The page behind the GitHub Pages address: it opens the latest build |
-| `WBCA_1-8_ver2_20261230.html` | **The tool** (latest build, Sections 1–8) |
-| `English_corpus_demo_public_20261224.zip` | Demo corpus, plain text: 130 public-domain English texts in 13 folders (10 files each), with `README.md` and `sources.csv` |
-| `English_corpus_demo_public_20261224-tagged-marked.zip` | The same demo corpus, POS-tagged and lemmatised on Google Colab (`word_POSd_POSs_lemma`, with spacing marks) |
+| `WBCA_1-8_ver2_20270102.html` | **The tool** (latest build, Sections 1–8) |
+| `English_corpus_demo_public_20270102.zip` | Demo corpus, plain text: 130 public-domain English texts in 13 folders (10 files each), with `README.md` and `sources.csv` |
+| `English_corpus_demo_public_20270102-tagged-marked.zip` | The same demo corpus, POS-tagged and lemmatised with the code of the POS Tagger notebook (`word_POSd_POSs_lemma`, with spacing marks), with `README.md` and `sources.csv` |
 | `WBCA_POS_Tagger_20261230.ipynb` | The Google Colab notebook that tags and lemmatises plain texts for WBCA (English and Japanese) |
-| `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20261230.xlsx` | Tag lists and comparison tables (English) |
-| `WBCA_タグ一覧と比較表_1-8_20261230.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
+| `WBCA_Tag_Lists_and_Comparison_Tables_1-8_20270101.xlsx` | Tag lists and comparison tables (English) |
+| `WBCA_タグ一覧と比較表_1-8_20270101.xlsx` | The same tables in Japanese (タグ一覧と比較表) |
 | `README.md` | This guide |
 | `LICENSE` | The MIT License |
 
@@ -56,9 +56,9 @@ WBCA Version 2 is a free, open-source, browser-based corpus linguistics tool. It
 7. **Copy** any table to the clipboard, or **export** it to Excel / CSV (APA 7th or MLA 9th formatting can be chosen under *Formatting Tables* in Section 1).
 8. To repeat the analysis later, click **Save** (*Settings profile*, at the top of the page) and keep the JSON file.
 
-**Try it with the demo corpus**: the demo corpus comes in two versions of the same texts (links above). `English_corpus_demo_public_20261224.zip` is plain text: unzip it and choose the folder `English corpus` in step 2. `English_corpus_demo_public_20261224-tagged-marked.zip` is the same corpus tagged on Google Colab with the POS Tagger notebook, in the `word_POSd_POSs_lemma` format (e.g. `errors_NNS_NOUN_error`) and with spacing marks: unzip it and choose the folder `English corpus-tagged`, so that lemma and POS features can be demonstrated. Each version holds 130 texts in 13 folders of 10 files each (about 1.14 million words, excluding punctuation): `Literature Corpus`, `phineas_and_ferb_corpus` (children's literature), `history copus`, `Religion and Philosophy Corpus`, `Social Science & Society corpus`, `education and reference corpus`, `medicine & health`, `art culture corpas`, `Lifestyle & Hobbies corpus`, `speach corpus` (American political speeches), `english speach corpus` (addresses to students), `mayor speech corpus` (US Presidents' annual messages) and `football corpus`; in the tagged version the folder names end in `-tagged`. For example, set `Literature Corpus` as Target and `history copus` as Reference.
+**Try it with the demo corpus**: the demo corpus comes in two versions of the same texts (links above). `English_corpus_demo_public_20270102.zip` is plain text: unzip it and choose the folder `English corpus` in step 2. `English_corpus_demo_public_20270102-tagged-marked.zip` is the same corpus tagged with the code of the POS Tagger notebook, in the `word_POSd_POSs_lemma` format (e.g. `errors_NNS_NOUN_error`) and with spacing marks: unzip it and choose the folder `English corpus-tagged`, so that lemma and POS features can be demonstrated. Each version holds 130 texts in 13 folders of 10 files each (about 1.14 million words, excluding punctuation): `Literature Corpus`, `phineas_and_ferb_corpus` (children's literature), `history copus`, `Religion and Philosophy Corpus`, `Social Science & Society corpus`, `education and reference corpus`, `medicine & health`, `art culture corpas`, `Lifestyle & Hobbies corpus`, `speach corpus` (American political speeches), `english speach corpus` (addresses to students), `mayor speech corpus` (US Presidents' annual messages) and `football corpus`; in the tagged version the folder names end in `-tagged`. For example, set `Literature Corpus` as Target and `history copus` as Reference.
 
-**About the demo corpus:** all 130 texts are in the public domain: the beginnings of books (about 10,000 words each) and whole speeches, published before 1930 by authors, translators and editors who died before 1958 (and F. D. Roosevelt's inaugural address of 1933, a work of the US government). The text added by the digitisers was removed. The plain-text ZIP includes `README.md` (contents of the folders, length, copyright) and `sources.csv` (every file with its folder, title, author and number of words). The tags in the tagged version were assigned automatically on Google Colab.
+**About the demo corpus:** all 130 texts are in the public domain: the beginnings of books (up to the end of the paragraph with the 10,000th word) and speeches, published before 1930 by authors, translators and editors who died before 1958 (and F. D. Roosevelt's inaugural address of 1933, a work of the US government). Title pages, contents, headings on a line of their own, footnotes, advertisements, and the text added by the digitisers were removed. The ZIPs include `README.md` (contents of the folders, length, copyright, with a note for countries where copyright lasts 70 years after death, and preparation) and `sources.csv` (every file with its folder, title, author and number of words). The tags in the tagged version were assigned automatically (spaCy, `en_core_web_trf` 3.8.0, with the code of the POS Tagger notebook).
 
 For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first run your texts through the companion Colab notebook (**POS Tagger**), which outputs `word_POSd_POSs_lemma` tagged text for English and Japanese. The name of every tagged file it writes ends with the model (for Japanese, the analyser and dictionary) and its version, after two underscores (`article01.txt` becomes `article01__en_core_web_sm-3.8.0.txt`); the text inside is the same whatever the name, and WBCA shows the name as the file name. The tags it gives are listed and compared in the **tag lists** (Excel, link above).
 
@@ -100,7 +100,7 @@ For lemma / POS-based features (lemma, POS-gram, Word+POS, Advanced KWIC), first
 | 3 | **Corpus Overview** | 3a) Target/Reference selection per folder (reordering, renaming, merged Target groups) with descriptive statistics, lexical-diversity metrics, and charts; 3b) POS-tag distribution (Tagged mode) with charts |
 | 4 | **KWIC** | Exact / Wildcard / Regex search on words, lemmas, n-grams, p-frames, POS tags, and POS-grams; Advanced `surface_POSd_POSs_lemma` patterns; positional filters (L1–L5 / node / R1–R5); sorting; colour-coded context |
 | 5 | **Text Data** | 5a) full original text of any hit; 5b) concordance (dispersion) plot grouped by file or folder |
-| 6 | **Collocation Analysis** | Target vs Reference collocate profiles; 26 statistics; window, window boundary, exposure correction (a/b), and C/NC thresholds mapped to CPN |
+| 6 | **Collocation Analysis** | Target vs Reference collocate profiles; 26 statistics; window, window boundary, window-size adjustment (a/b), and C/NC thresholds mapped to CPN |
 | 7 | **High-Frequency Features** | Frequency lists for any feature type; ties handling; general-corpus comparison; feature and POS filters; bar charts |
 | 8 | **Keyness Analysis** | 8a) standard Target-vs-Reference keyness with 20+ measures; 8b) Multi-Corpus Keyness; 8c) Multi-Measure Analysis |
 
@@ -126,7 +126,7 @@ This public release contains Sections 1–8. An extended research build (Section
 
 `POSd` is the detailed (Penn Treebank-style) tag and `POSs` the simple (Universal POS) tag, e.g. `analysed_VBD_VERB_analyse`. A tagged token is read from the right, so a multi-word unit such as `chronic_kidney_disease_NN_NOUN_disease` keeps its underscores. **Auto-detect** (default) samples the first file and selects the mode automatically. The tags that each tagger gives (spaCy for English; kuromoji with the IPA dictionary, and MeCab + UniDic or SudachiPy for Japanese) and how the detailed tags map to the simple ones are listed in the **tag lists** (Excel, English and Japanese).
 
-**Spacing marks.** For English, the POS Tagger notebook also keeps the spaces and the line breaks of the source text in the tagged file (as thin and hair spaces, which other programs read as ordinary white space). WBCA then makes the words, the sentences, and the n-grams of the tagged corpus exactly as it does for the plain text, so with the same settings both versions of a corpus have the same Tokens, Types, and n-gram totals, apart from rare forms that the tagger divides in its own way (in the demo corpus, four words of 1.14 million, for example the dialect form `you'm`). Tagged files without these marks can be used as before.
+**Spacing marks.** For English, the POS Tagger notebook also keeps the spaces and the line breaks of the source text in the tagged file (as thin and hair spaces, which other programs read as ordinary white space). WBCA then makes the words, the sentences, and the n-grams of the tagged corpus exactly as it does for the plain text, so with the same settings both versions of a corpus have the same Tokens, Types, and n-gram totals, apart from rare forms that the tagger divides in its own way (in the demo corpus, seven words of 1.14 million, for example the dialect form `you'm`). Tagged files without these marks can be used as before.
 
 ### Upload options
 
@@ -218,7 +218,7 @@ This public release contains Sections 1–8. An extended research build (Section
 - **Window boundary**: whole file / line breaks / sentence-ending marks (`.` `!` `?`) and line breaks / those plus `;` `:` / any punctuation
 - **Statistics (26)**: Frequency, MU, t-score, z-score, MI, MI², MI³, LL(G²)-2 / -4, LogDice, Dice, MS, Delta P (both directions), Cohen's d, Log Ratio, Log Odds Ratio, χ², Fisher's Exact, Poisson-Stirling, Log-Log, Tanimoto (numeric Jaccard), Cosine, Simpson, DKL / Reverse DKL contribution
 - **Corpus size (total)** used by the statistics: by default the number of words, or of lemmas when the collocates are lemmas; it can also be fixed to words or lemmas. The sizes used are shown beside the setting
-- **Exposure correction**: Corrected (*b*, default: the context slots that remain within the window boundary) vs Uncorrected (*a*: node frequency)
+- **Window-size adjustment**: Valid context slots (*b*, default, window-size adjusted: the context slots that remain within the window boundary) vs Node frequency (*a*, unadjusted)
 - **Thresholds**: Min score / Min C (collocate frequency) / Min NC (co-occurrence frequency); **Collocate POS filter** (UD or Penn Treebank tags)
 - Settings map directly to **CPN**, shown under the results — e.g. `4b–MI2(3), L5–R5, C5–NC1; POS simple: NOUN/VERB/ADJ` (Brezina et al., 2015) — so that analyses can be reported and replicated exactly
 - Target and Reference collocate lists are shown side by side (all positions and each of L5…R5), making it easy to see which collocates are specific to the Target; click a collocate to narrow the KWIC lines to that position (highlighted in purple)
@@ -361,7 +361,7 @@ Ishii, T. (2026). Web-Based Corpus Analyzer (WBCA), Version 2 [Computer software
 https://ishitatu.github.io/Web-based-corpus-analyzer-VER2/
 ```
 
-When reporting results, please also state the build date shown in the file name (e.g. `WBCA_1-8_ver2_20261230`) and, for collocation analyses, the CPN string displayed by the tool. The `setting` sheet of each Excel export records the file name and the settings used.
+When reporting results, please also state the build date shown in the file name (e.g. `WBCA_1-8_ver2_20270102`) and, for collocation analyses, the CPN string displayed by the tool. The `setting` sheet of each Excel export records the file name and the settings used.
 
 ---
 

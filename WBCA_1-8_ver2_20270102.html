@@ -1001,7 +1001,7 @@ window.WBCA_DEBUG = false, function () {
     and compute Freq-LL / Text-LL / Mean Text Keyness for word / word(lemma) / n-gram / p-frame / POS (simple / detailed).<br>
     Hidden files (<code>.DS_Store</code> / <code>__MACOSX</code> etc.) are automatically excluded, and punctuation / SPACE are not words (4), 6), 7) and 8a)–8c) can include punctuation marks and symbols: their option Include punctuation / symbols or Punctuation / symbols).<br>
     For Tagged mode, use <a href="https://colab.research.google.com/drive/1MHGq_iNO2FepouLpW4sa5ZA0v-lVmVOS?usp=sharing" target="_blank" rel="noopener" style="color:#2563eb;">this Google Colab notebook</a> for tagging. Tagging with this notebook is recommended.<br>
-    Tag lists and comparison tables (Excel; the part-of-speech tags of WBCA with their names and explanations in English and Japanese): <a href="https://drive.google.com/uc?export=download&amp;id=1yqEZzUNGXXdwrvM8AVh0RjhfAay_0Ju5" target="_blank" rel="noopener" style="color:#2563eb;">Japanese edition</a> / <a href="https://drive.google.com/uc?export=download&amp;id=15YVqT1JS34304e4SL2TWsDNgB5noA1Uc" target="_blank" rel="noopener" style="color:#2563eb;">English edition</a>.<br>
+    Tag lists and comparison tables (Excel; the part-of-speech tags of WBCA with their names and explanations in English and Japanese, and the built-in lists of stop words and abbreviations of 1)): <a href="https://drive.google.com/uc?export=download&amp;id=18AktqVV0Rb9lRactxydwexZv4akblHFD" target="_blank" rel="noopener" style="color:#2563eb;">Japanese edition</a> / <a href="https://drive.google.com/uc?export=download&amp;id=1OehNHYBRrKUw0hQCqygKJ_6PFpRJPWki" target="_blank" rel="noopener" style="color:#2563eb;">English edition</a>.<br>
     Japanese plain text without spaces between words can also be used in a simple way: check <strong>Japanese corpus</strong> in 1) and choose the word boundaries (the browser's word segmenter, or kuromoji for parts of speech and base forms).
   </div>
 
@@ -2102,9 +2102,9 @@ window.WBCA_DEBUG = false, function () {
         <option value="dkl">DKL contribution</option>
         <option value="rdkl">Reverse DKL contribution</option>
       </select>
-      <label>Exposure correction:</label>
-      <select id="collocateCorrectionVersion" style="width:215px;" title="Row total R₁ of the 2×2 table. Corrected = the valid context slots (CPN suffix b); Uncorrected = the node frequency (CPN suffix a).">
-        <option value="b" selected>Corrected (valid context slots)</option><option value="a">Uncorrected (node frequency)</option>
+      <label>Window-size adjustment:</label>
+      <select id="collocateCorrectionVersion" style="width:290px;" title="Row total R₁ of the 2×2 table. Valid context slots (window-size adjusted) = CPN suffix b; Node frequency (unadjusted) = CPN suffix a.">
+        <option value="b" selected>Valid context slots (window-size adjusted)</option><option value="a">Node frequency (unadjusted)</option>
       </select>
       <label>Min score:</label><input type="number" id="collocateMinScore" placeholder="none" step="0.1" style="width:70px;">
       <label>Min C:</label><input type="number" id="collocateMinC" value="1" min="0" style="width:55px;">
@@ -2205,8 +2205,8 @@ window.WBCA_DEBUG = false, function () {
           <option value="dkl">DKL contribution</option>
           <option value="rdkl">Reverse DKL contribution</option>
         </select>
-        <label>Exposure correction:</label>
-        <select id="collocateCorrectionVersionAdv" style="width:215px;" title="Row total R₁ of the 2×2 table. Corrected = the valid context slots (CPN suffix b); Uncorrected = the node frequency (CPN suffix a)."><option value="b" selected>Corrected (valid context slots)</option><option value="a">Uncorrected (node frequency)</option></select>
+        <label>Window-size adjustment:</label>
+        <select id="collocateCorrectionVersionAdv" style="width:290px;" title="Row total R₁ of the 2×2 table. Valid context slots (window-size adjusted) = CPN suffix b; Node frequency (unadjusted) = CPN suffix a."><option value="b" selected>Valid context slots (window-size adjusted)</option><option value="a">Node frequency (unadjusted)</option></select>
         <label>Min score:</label><input type="number" id="collocateMinScoreAdv" placeholder="none" step="0.1" style="width:70px;">
         <label>Min C:</label><input type="number" id="collocateMinCAdv" value="1" min="0" style="width:55px;">
         <label>Min NC:</label><input type="number" id="collocateMinNCAdv" value="1" min="0" style="width:55px;">
@@ -2229,16 +2229,16 @@ window.WBCA_DEBUG = false, function () {
     <details class="mt-05" style="background:#fafafa; padding:0.5rem 0.75rem; border:1px solid #e5e7eb; border-radius:4px; font-size:0.82rem;">
       <summary style="font-weight:600; cursor:pointer; color:#374151;">📖 Statistics reference — formulas &amp; descriptions</summary>
       <div style="margin-top:0.5rem; line-height:1.5;">
-        <strong>— 2×2 contingency table notation —</strong> <code>a</code> = joint freq of node and collocate inside the windows (in the (all) tables a collocate token inside several overlapping windows of the node counts once), <code>b</code> = freq of collocate outside the windows (<code>C₁ − a</code>), <code>c</code> = <code>R₁ − a</code> (R₁ = row total: the node frequency when Uncorrected, the valid context slots when Corrected), <code>N</code> = total tokens in corpus.<br><br>
+        <strong>— 2×2 contingency table notation —</strong> <code>a</code> = joint freq of node and collocate inside the windows (in the (all) tables a collocate token inside several overlapping windows of the node counts once), <code>b</code> = freq of collocate outside the windows (<code>C₁ − a</code>), <code>c</code> = <code>R₁ − a</code> (R₁ = row total: the node frequency when unadjusted, the valid context slots when window-size adjusted), <code>N</code> = total tokens in corpus.<br><br>
         <strong>Frequency</strong>: Raw joint count <code>O₁₁</code> of the collocate in the window.<br>
         <strong>MU</strong>: <code>O₁₁/E₁₁</code>.<br>
-        <strong>Exposure correction</strong>: Uncorrected uses the node frequency as the row exposure R₁; Corrected uses the valid context slots actually observed after the Window boundary cut-offs (in the (all) tables: the distinct positions in the union of the node windows). CPN records the choice as the suffix a (Uncorrected) or b (Corrected) after the statistic ID, e.g. 3b–MI (Brezina et al., 2015).<br>
+        <strong>Window-size adjustment</strong>: Node frequency (unadjusted) uses the node frequency as the row exposure R₁; Valid context slots (window-size adjusted) uses the valid context slots actually observed after the Window boundary cut-offs (in the (all) tables: the distinct positions in the union of the node windows). CPN records the choice as the suffix a (unadjusted) or b (window-size adjusted) after the statistic ID, e.g. 3b–MI (Brezina et al., 2015).<br>
         <strong>t-score</strong>: Classical t-statistic (Church et al., 1991). Formula: <code>t = (a − E) / √a</code>, where <code>E = (a+c)(a+b) / N</code>. Emphasises frequent collocates.<br>
         <strong>z-score</strong>: Standardised deviation from expected frequency. Implemented as <code>z = (O₁₁ − E₁₁) / √E₁₁</code>.<br>
         <strong>MI</strong>: Mutual Information (Church &amp; Hanks, 1989). Formula: <code>MI = log₂(a·N / ((a+c)(a+b)))</code>. Highlights rare but strongly bound collocates.<br>
         <strong>MI²</strong>: MI squared (Daille, 1994). Formula: <code>MI² = log₂(a²·N / ((a+c)(a+b)))</code>. Reduces low-frequency bias of MI.<br>
         <strong>MI³</strong>: MI cubed (Oakes, 1998). Formula: <code>MI³ = log₂(a³·N / ((a+c)(a+b)))</code>. Further damps rare collocates.<br>
-        <strong>LL (G²)-2</strong>: 2-term log-likelihood (Rayson &amp; Garside, 2000). Formula: <code>G² = 2·(a·ln(a/E) + (R₁−a)·ln((R₁−a)/(R₁−E)))</code>, where R₁ = row total (Uncorrected: node frequency; Corrected: valid context slots) and E = expected joint frequency — computed over the node windows only. Negative when a &lt; E (repulsion), as LL (G²)-4.<br>
+        <strong>LL (G²)-2</strong>: 2-term log-likelihood (Rayson &amp; Garside, 2000). Formula: <code>G² = 2·(a·ln(a/E) + (R₁−a)·ln((R₁−a)/(R₁−E)))</code>, where R₁ = row total (unadjusted: node frequency; window-size adjusted: valid context slots) and E = expected joint frequency — computed over the node windows only. Negative when a &lt; E (repulsion), as LL (G²)-4.<br>
         <strong>LL (G²)-4</strong>: 4-cell log-likelihood ratio (Dunning, 1993). Formula: <code>G² = 2·Σ Oᵢⱼ·ln(Oᵢⱼ/Eᵢⱼ)</code> over all four cells of the 2×2 contingency table (a, b, c, d). The standard significance test for collocations; signed by direction (positive = attraction, negative = repulsion).<br>
         <strong>LogDice</strong>: Log-transformed Dice coefficient (Rychlý, 2008). Formula: <code>LogDice = 14 + log₂(2a / (2a + b + c))</code>. Standardised ∼0–14, insensitive to corpus size; widely used in Sketch Engine.<br>
         <strong>Dice</strong>: Dice coefficient (Smadja et al., 1996). Formula: <code>Dice = 2a / ((a+b) + (a+c))</code>. Range 0–1.<br>
@@ -3103,7 +3103,7 @@ window.WBCA_DEBUG = false, function () {
           <button id="exportKey8bOverlapBtn" class="small export wbca-act is-excel" title="Download the Overlap Matrix as Excel">Export to Excel</button>
           <button id="exportKey8bOverlapCsvBtn" class="small export wbca-act is-csv" title="Download the Overlap Matrix as CSV">Export to CSV</button>
         </div>
-        <div id="key8bOverlapResult"></div>
+        <div style="font-size:0.75rem; color:#6b7280; margin-bottom:0.4rem;"> The corpora (folders, or Merged Target Groups) of the last Compute of 8b). Blue = compared in the matrix. Click a corpus to leave it out, and click it again to use it. A new Compute of 8b) makes all of them blue again. </div> <div id="key8bOverlapFolderSelect" data-wbca-nosetting style="display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:0.5rem;"></div> <div id="key8bOverlapResult"></div>
       </div>
     </details>
 
@@ -3328,7 +3328,7 @@ window.WBCA_DEBUG = false, function () {
           <button id="exportKey8cOverlapCsvBtn" class="small export wbca-act is-csv" title="Download the Overlap Matrix as CSV">Export to CSV</button>
         </div>
         <div style="font-size:0.75rem; color:#6b7280; margin-bottom:0.4rem;">
-          The statistics follow the Measures setting — check or uncheck them in Measures. Only statistics computed in the last Compute can be used (grey = not computed). Compares the Top-N features ranked by each stat.
+          The statistics follow the Measures setting — check or uncheck them in Measures. Only statistics computed in the last Compute can be used (grey = not computed). Click a blue statistic to leave it out of the matrix, and click it again to use it; Measures and the four tables stay as they are. A new Compute of 8c) makes the computed statistics that are checked in Measures blue again. Compares the Top-N features ranked by each stat.
         </div>
         <div id="key8cOverlapStatSelect" style="display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:0.5rem;"></div>
         <div id="key8cOverlapResult"></div>
@@ -6033,7 +6033,16 @@ function readFileAsText(file) {
     reader.onload = () => resolve(reader.result || ""), reader.onerror = () => reject(reader.error), reader.readAsText(file);
   });
 }
-function detectModeFromText(text) {
+/* Auto-detect (data type): Tagged when 30% or more of the first 200 items have three underscores or more (word_POSd_POSs_lemma), as before, OR
+   are word_POS / surface_lemma_POS whose last part is the name of a part of speech (Japanese: 名詞, 動詞, ...; for word_POS also the Universal
+   and Penn Treebank tags), OR when the text is lines of surface TAB lemma TAB POS with Japanese names. These are the forms that Tagged corpus reads (parseTaggedToken, _wbcaJaTabLines). */
+const _WBCA_JA_POS_RX=/^(名詞|動詞|形容詞|形状詞|形容動詞|副詞|助詞|助動詞|連体詞|接続詞|感動詞|代名詞|接頭辞|接尾辞|接頭詞|記号|補助記号|空白|フィラー|その他)([-－,].*)?$/;
+const _WBCA_POS_TAGS=new Set("ADJ ADP ADV AUX CCONJ DET INTJ NOUN NUM PART PRON PROPN PUNCT SCONJ SYM VERB X SPACE CC CD DT EX FW IN JJ JJR JJS LS MD NN NNS NNP NNPS PDT POS PRP PRP$ RB RBR RBS RP TO UH VB VBD VBG VBN VBP VBZ WDT WP WP$ WRB HYPH NFP ADD AFX XX . , : `` '' -LRB- -RRB- $ #".split(" "));
+function _wbcaPosForm(t){const p=String(t).split("_");if(p.length<2||p.length>3||!p[0])return!1;const last=p[p.length-1];if(3===p.length)return _wbcaJaPosName.test(last)&&!_wbcaJaPosName.test(p[1]);return _WBCA_JA_POS_RX.test(last)||_WBCA_POS_TAGS.has(last)}
+/* lines of surface TAB lemma TAB POS (TAB numbers): 90% or more of the first 200 lines that are not empty have 3 to 5 fields and a Japanese name of a part of speech in the third (the test of the reader, _wbcaJaTabLines) */
+function _wbcaTabForm(text){const L=String(text).slice(0,6e4).split(/\r?\n/);let n=0,k=0;for(let i=0;i<L.length&&n<200;i++){const l=L[i];if(!l.trim())continue;n++;const f=l.split("\t");f.length>=3&&f.length<=5&&_wbcaJaPosName.test(f[2].trim())&&k++}return n>0&&k>=.9*n}
+function detectModeFromText(text){const r=_wbcaDetectMode0(text);if("tagged"===r)return r;try{if(_wbcaTabForm(text))return"tagged"}catch(e){}const tokens=String(text).split(/\s+/).filter(Boolean).slice(0,200);if(!tokens.length)return r;let n=0;for(const t of tokens)_wbcaPosForm(t)&&n++;return n/tokens.length>=.3?"tagged":r}
+function _wbcaDetectMode0(text) {
   const tokens = text.split(/\s+/).slice(0, 200);
   if (0 === tokens.length) return "plain";
   let taggedLike = 0;
@@ -8187,23 +8196,14 @@ function _vizDrawHeatmap(canvas, data) {
     const w = ctx.measureText(String(r ?? "")).width;
     w > maxRowW && (maxRowW = w);
   }
-  let maxColW = 0;
-  for (const c of data.cols || []) {
-    const w = ctx.measureText(String(c ?? "")).width;
-    w > maxColW && (maxColW = w);
-  }
-  const padL = Math.max(140, Math.ceil(maxRowW) + 14),
-    padT = Math.max(90, Math.ceil(.87 * maxColW) + 30),
-    W = canvas.width,
-    wantedH = padT + Math.max(18 * (data.rows || []).length, 200) + 30;
+  /* The names of the columns are written slanted (60 degrees) from the middle of their column: a name reaches half its length to the right. The room at the right (padR, at least the 40 px it always was) is made as wide as the names of the last columns need, so that no name leaves the figure; the cells take the rest and keep at least 200 px (6 px a column, at most half of the width): a name that still does not fit is written narrower. When a column is narrower than a line of text (13.5 px), names are written for 1 in every _st columns (and for Others), and a line under the title says so. */const _cw=(data.cols||[]).map(c=>ctx.measureText(String(c??"")).width),_nc=_cw.length,_ocL=null!=data.othersCol&&data.othersCol>=0?data.othersCol:-1;const padL=Math.max(140,Math.ceil(maxRowW)+14),W=canvas.width;let padR=40,_st=1;const _shown=j=>1===_st||j===_ocL||(j%_st==0&&(_ocL<0||_ocL-j>=_st)),_padCap=Math.max(40,W-padL-Math.max(200,Math.min(6*_nc,.5*(W-padL))));for(let _it=0;_it<16&&_nc;_it++){const cw=(W-padL-padR)/_nc;_st=cw>=13.5?1:Math.ceil(13.5/cw);let need=0;for(let j=0;j<_nc;j++){if(!_shown(j))continue;const e=padL+(j+.5)*cw+.5*_cw[j]+5-W;e>need&&(need=e)}if(need<=0||padR>=_padCap)break;padR=Math.min(_padCap,Math.ceil(padR+need))}if(_nc){const cw=(W-padL-padR)/_nc;_st=cw>=13.5?1:Math.ceil(13.5/cw)}let maxColW=0;for(let j=0;j<_nc;j++)_shown(j)&&_cw[j]>maxColW&&(maxColW=_cw[j]);const padT=Math.max(90,Math.ceil(.87*maxColW)+30)+(_st>1?26:0),wantedH= padT + Math.max(18 * (data.rows || []).length, 200) + 30;
   canvas.height !== wantedH && (canvas.height = wantedH, canvas.style.height = "auto");
   const H = canvas.height;
   ctx.clearRect(0, 0, W, H), ctx.fillStyle = "#fff", ctx.fillRect(0, 0, W, H), ctx.fillStyle = "#111", ctx.font = "14px sans-serif", ctx.textAlign = "left", ctx.fillText(data.title || "", 10, 22);
   const rows = data.rows || [],
     cols = data.cols || [];
   if (!rows.length || !cols.length) return ctx.fillStyle = "#6b7280", void ctx.fillText("No data", 10, 50);
-  const cellW = (W - padL - 40) / cols.length,
-    cellH = (H - padT - 30) / rows.length;
+  const cellW=(W-padL-padR)/cols.length,cellH= (H - padT - 30) / rows.length;
   let vMin = 1 / 0,
     vMax = -1 / 0;
   /* data.othersCol: the column Others of a table of tags - it has a grey scale of its own, so that the colours of the tags do not fade when Others is large */
@@ -8232,8 +8232,7 @@ function _vizDrawHeatmap(canvas, data) {
   ctx.fillStyle = "#111", ctx.font = "11px sans-serif", ctx.textAlign = "right";
   for (let i = 0; i < rows.length; i++) ctx.fillText(String(null == rows[i] ? "" : rows[i]), padL - 6, padT + i * cellH + cellH / 2 + 4);
   ctx.font = "11px sans-serif";
-  for (let j = 0; j < cols.length; j++) ctx.save(), ctx.translate(padL + j * cellW + cellW / 2, padT - 6), ctx.rotate(-Math.PI / 3), ctx.fillStyle = j === _oc ? "#6b7280" : "#111", ctx.textAlign = "left", ctx.fillText(String(null == cols[j] ? "" : cols[j]), 0, 0), ctx.restore();
-}
+  for(let j=0;j<cols.length;j++){if(!_shown(j))continue;const _x0=padL+j*cellW+cellW/2,_mw=2*(W-5-_x0),_lb=String(null==cols[j]?"":cols[j]);ctx.save(),ctx.translate(_x0,padT-6),ctx.rotate(-Math.PI/3),ctx.fillStyle=j===_oc?"#6b7280":"#111",ctx.textAlign="left";_cw[j]>_mw&&_mw>20?ctx.fillText(_lb,0,0,_mw):ctx.fillText(_lb,0,0);ctx.restore()}if(_st>1){ctx.fillStyle="#6b7280",ctx.font="11px sans-serif",ctx.textAlign="left",ctx.fillText("Names are written for 1 in every "+_st+" columns ("+cols.length+" columns: too narrow to name each one). To see every name, show fewer tags (Top N, Tag visibility).",10,42)}}
 function _viz3aRender() {
   const host = document.getElementById("viz3aHost");
   if (!host) return;
@@ -9158,7 +9157,7 @@ function _viz7Render() {
   const host = document.getElementById("viz7Host");
   if (host) if (allHfRows && allHfRows.targetList && allHfRows.refList) {
     if ("1" !== host.dataset.initialized) {
-      host.innerHTML = '\n    <div class="flex" style="gap:0.5rem; align-items:center; flex-wrap:wrap; font-size:0.78rem; margin-bottom:0.4rem;">\n      <label>Top N: <input type="number" id="viz7TopN" value="50" min="1" max="500" style="width:5rem; font-size:0.78rem;"></label>\n      <label>Value:\n        <select id="viz7Value" style="font-size:0.78rem;">\n          <option value="freq" selected>Raw frequency</option>\n          <option value="norm">Normalized (' + wbcaNormWordsS('hf') + ')</option>\n        </select>\n      </label>\n      <label>Axes:\n        <select id="viz7Axes" style="font-size:0.78rem;">\n          <option value="horizontal" selected>Y: Feature / X: Value</option>\n          <option value="vertical">X: Feature / Y: Value</option>\n        </select>\n      </label>\n      <label title="Overlay a cumulative-coverage line on top of the bar chart, with an axis of its own (0-100%; longer when the values go over 100%).">\n        <input type="checkbox" id="viz7Cumline" checked> Show cumulative % line\n      </label>\n      <label title="Draw both bars and the cumulative line in black." style="display:none;">\n        <input type="checkbox" id="viz7NoColor"> No color (black bars/line)\n      </label>\n      <button class="small wbca-act is-compute" id="viz7Draw">Draw</button>\n      <button class="small wbca-act is-copy" id="viz7Copy">📋 Copy Figure</button>\n      <button class="small wbca-act is-viz" id="viz7Jpeg">Download (JPEG)</button>\n    </div>\n    <div class="flex" style="gap:0.5rem; align-items:flex-start; flex-wrap:nowrap;">\n      <div style="flex:1 1 50%; width:50%; min-width:0; overflow-x:auto;">\n        <canvas id="viz7CanvasT" width="700" height="900" style="display:block; min-width:100%; border:1px solid #e5e7eb; border-radius:6px; background:#fff;"></canvas>\n      </div>\n      <div style="flex:1 1 50%; width:50%; min-width:0; overflow-x:auto;">\n        <canvas id="viz7CanvasR" width="700" height="900" style="display:block; min-width:100%; border:1px solid #e5e7eb; border-radius:6px; background:#fff;"></canvas>\n      </div>\n    </div>', host.dataset.initialized = "1", (() => { const k = window._wbcaViz7Keep; if (k) { window._wbcaViz7Keep = null; for (const id in k) { const e = document.getElementById(id); e && (e.type === "checkbox" ? e.checked = !!k[id] : e.value = k[id]); } } })(), document.getElementById("viz7Draw").addEventListener("click", _viz7Redraw), document.getElementById("viz7TopN").addEventListener("change", _viz7Redraw), document.getElementById("viz7TopN").addEventListener("input", () => {
+      host.innerHTML = '\n    <div class="flex" style="gap:0.5rem; align-items:center; flex-wrap:wrap; font-size:0.78rem; margin-bottom:0.4rem;">\n      <label>Top N: <input type="number" id="viz7TopN" value="50" min="1" max="500" style="width:5rem; font-size:0.78rem;"></label>\n      <label>Value:\n        <select id="viz7Value" style="font-size:0.78rem;">\n          <option value="freq" selected>Raw frequency</option>\n          <option value="norm">Normalized (' + wbcaNormWordsS('hf') + ')</option>\n        </select>\n      </label>\n      <label>Axes:\n        <select id="viz7Axes" style="font-size:0.78rem;">\n          <option value="horizontal" selected>Y: Feature / X: Value</option>\n          <option value="vertical">X: Feature / Y: Value</option>\n        </select>\n      </label>\n      <label title="Overlay a cumulative-coverage line on top of the bar chart, with an axis of its own (0-100%; longer when the values go over 100%).">\n        <input type="checkbox" id="viz7Cumline" checked> Show cumulative % line\n      </label>\n      <label title="Draw both bars and the cumulative line in black." style="display:none;">\n        <input type="checkbox" id="viz7NoColor"> No color (black bars/line)\n      </label>\n      <button class="small wbca-act is-compute" id="viz7Draw">Draw</button>\n      <button class="small btn-clear wbca-act is-clear" id="viz7Clear" title="Clear the two figures. They stay empty until Draw is pressed or 7) is computed again.">Clear</button>\n      <button class="small wbca-act is-copy" id="viz7Copy">📋 Copy Figure</button>\n      <button class="small wbca-act is-viz" id="viz7Jpeg">Download (JPEG)</button>\n    </div>\n    <div class="flex" style="gap:0.5rem; align-items:flex-start; flex-wrap:nowrap;">\n      <div style="flex:1 1 50%; width:50%; min-width:0; overflow-x:auto;">\n        <canvas id="viz7CanvasT" width="700" height="900" style="display:block; min-width:100%; border:1px solid #e5e7eb; border-radius:6px; background:#fff;"></canvas>\n      </div>\n      <div style="flex:1 1 50%; width:50%; min-width:0; overflow-x:auto;">\n        <canvas id="viz7CanvasR" width="700" height="900" style="display:block; min-width:100%; border:1px solid #e5e7eb; border-radius:6px; background:#fff;"></canvas>\n      </div>\n    </div>', host.dataset.initialized = "1", (() => { const k = window._wbcaViz7Keep; if (k) { window._wbcaViz7Keep = null; for (const id in k) { const e = document.getElementById(id); e && (e.type === "checkbox" ? e.checked = !!k[id] : e.value = k[id]); } } })(), document.getElementById("viz7Draw").addEventListener("click", _viz7Redraw), document.getElementById("viz7TopN").addEventListener("change", _viz7Redraw), document.getElementById("viz7TopN").addEventListener("input", () => {
         clearTimeout(window._viz7TopNTimer), window._viz7TopNTimer = setTimeout(_viz7Redraw, 80);
       }), document.getElementById("viz7Value").addEventListener("change", _viz7Redraw), document.getElementById("viz7Axes").addEventListener("change", _viz7Redraw), document.getElementById("viz7Cumline").addEventListener("change", _viz7Redraw), document.getElementById("viz7NoColor").addEventListener("change", _viz7Redraw), document.getElementById("viz7Copy").addEventListener("click", () => {
         const ct = document.getElementById("viz7CanvasT"),
@@ -12777,11 +12776,11 @@ function computePlotAdvanced() {
   if (!corpus) { status.textContent = "No corpus loaded."; return; }
   if (corpus.mode !== "tagged") { status.textContent = "Advanced mode requires a Tagged corpus."; return; }
   const advanced = getKwicAdvancedTokenFilters();
-  if (!advanced || !advanced.tokenFilters.length) { status.textContent = "Please set a pattern in KWIC Advanced mode first."; return; }
+  if (!advanced || !advanced.tokenFilters.length) { status.textContent = "Please set a pattern in KWIC Advanced mode first."; _wbcaPlotNone(); return; }
   const matchers = advanced.tokenFilters.map(f => buildAdvancedTokenMatcherNew(f, advanced.caseInsensitive));
   const scope = document.querySelector('input[name="plotScope"]:checked')?.value || "target";
   const folders = new Set(scope === "target" ? targetFolders : scope === "reference" ? referenceFolders : Object.values(corpus.files).map(f => f.folder));
-  if (!folders.size) { status.textContent = "Please select Target or Reference folders first."; return; }
+  if (!folders.size) { status.textContent = "Please select Target or Reference folders first."; _wbcaPlotNone(); return; }
   plotData = []; window._wbcaPlotSpec = { input: document.getElementById("kwicAdvancedNode")?.value || "", type: "advanced", mode: "", scope, ci: advanced.caseInsensitive !== !1, key: _wbcaAdvKey() };      /* R141 L10 */
   for (const [fileId, file] of Object.entries(corpus.files)) {
     if (!folders.has(file.folder)) continue;
@@ -15791,8 +15790,8 @@ function exportCollocatesToExcel() {
 }
 async function handleAnalyzeClick() {
   let _wbLd = 0;
-  const status = document.getElementById("statusMessage");
-  if (document.getElementById("keyStatus").textContent = "", (void 0 !== allKeynessRows && allKeynessRows.length > 0 || void 0 !== key8bAllRows && Object.keys(key8bAllRows || {}).length > 0 || void 0 !== key8cAllResults && Object.keys(key8cAllResults || {}).length > 0 || void 0 !== allHfRows && (allHfRows.length > 0 || allHfRows.targetList?.length > 0 || allHfRows.refList?.length > 0) || null != freqTableData || null != chiSquareResults) && !confirm("Existing results will be cleared when loading a new corpus. Continue?")) return;
+  /* the load pressed last wins: every press gets a number (window._wbcaLoadSeq; Clear of 1) moves it on too); a load that is no longer the last one writes nothing more to the status line and stops before it would put its corpus on the page */ const _wbSt0 = document.getElementById("statusMessage"); let _wbSeq = 0; const _wbLive = () => !_wbSeq || _wbSeq === window._wbcaLoadSeq, status = new Proxy(_wbSt0, { get(t, k) { const v = t[k]; return "function" == typeof v ? v.bind(t) : v; }, set(t, k, v) { return _wbLive() && (t[k] = v), !0; } });
+  if (document.getElementById("keyStatus").textContent = "", (void 0 !== allKeynessRows && allKeynessRows.length > 0 || void 0 !== key8bAllRows && Object.keys(key8bAllRows || {}).length > 0 || void 0 !== key8cAllResults && Object.keys(key8cAllResults || {}).length > 0 || void 0 !== allHfRows && (allHfRows.length > 0 || allHfRows.targetList?.length > 0 || allHfRows.refList?.length > 0) || null != freqTableData || null != chiSquareResults) && !confirm("Existing results will be cleared when loading a new corpus. Continue?")) return; _wbSeq = window._wbcaLoadSeq = (window._wbcaLoadSeq || 0) + 1;
   const dataTypeRadios = document.querySelectorAll('input[name="dataType"]');
   let selectedType = null;
   {
@@ -15833,7 +15832,7 @@ async function handleAnalyzeClick() {
         };
         await Promise.all(Array.from({
           length: Math.min(64, Math.max(1, _N))
-        }, _worker));
+        }, _worker)); /* corpus pre-check: what each file looks like (its first 20,000 characters, by the rule of Auto-detect) */ try { window._wbcaPreIn = { at: Date.now(), files: fileContents.map(c => { const t = c && "string" == typeof c.text ? c.text : ""; return { name: c && c.file ? String(c.file.name) : "", path: c && c.file && c.file.webkitRelativePath || "", size: c && c.file ? c.file.size : 0, looks: t.trim() ? detectModeFromText(t.slice(0, 2e4)) : "" }; }), enc: (window._wbcaEncFb || []).map(String) }; } catch (_pe) { window._wbcaPreIn = null; }
       } catch (err) {
         return console.error(err), void (status.textContent = "Error while reading files" + (_rdName ? " (near file: " + _rdName + ")" : "") + (err && err.message ? ": " + err.message : "."));
       }
@@ -15856,7 +15855,7 @@ async function handleAnalyzeClick() {
       try { const _ja = await wbcaJaPrepare(fileContents, status); _ja && "tagged" === _ja.mode && (mode = "tagged"); } catch (_je) { console.error(_je); }
     } else window._wbcaJaOut = null;
     status.textContent += " Parsing corpus...";
-    await new Promise(_r => setTimeout(_r, 30));
+    await new Promise(_r => setTimeout(_r, 30)); if (!_wbLive()) return;
     try {
       if (_wbLd = ++_wbcaLoadGen, _wbcaLoadParseBig(fileContents)) {
         const _wbP = await _wbcaParseCorpusAsync(mode, fileContents, tokenizeOptions, status, _wbLd);
@@ -15885,7 +15884,7 @@ async function handleAnalyzeClick() {
     hfFeatureTypeSel = document.getElementById("hfFeatureTypeSelect"),
     kwicFeatureTypeSel = document.getElementById("kwicFeatureTypeSelect");
   {
-    keyFeatureTypeSel && hfFeatureTypeSel && (keyFeatureTypeSel.addEventListener("change", () => {
+    keyFeatureTypeSel && hfFeatureTypeSel && !window._wbcaFtSyncOn && (window._wbcaFtSyncOn = !0, keyFeatureTypeSel.addEventListener("change", () => {
       hfFeatureTypeSel.value !== keyFeatureTypeSel.value && (hfFeatureTypeSel.value = keyFeatureTypeSel.value), kwicFeatureTypeSel && kwicFeatureTypeSel.value !== keyFeatureTypeSel.value && (kwicFeatureTypeSel.value = keyFeatureTypeSel.value);
     }), hfFeatureTypeSel.addEventListener("change", () => {
       keyFeatureTypeSel.value !== hfFeatureTypeSel.value && (keyFeatureTypeSel.value = hfFeatureTypeSel.value), kwicFeatureTypeSel && kwicFeatureTypeSel.value !== hfFeatureTypeSel.value && (kwicFeatureTypeSel.value = hfFeatureTypeSel.value);
@@ -15938,10 +15937,7 @@ function computePlot() {const _pxP=_wbcaPxRead("kwic");
   }
   const type = document.getElementById('plotFeatureTypeSelect')?.value || 'word';
   const feature = document.getElementById('plotFeatureInput').value.trim();
-  if (!feature) {
-    status.textContent = 'Please enter a Selected feature.';
-    return;
-  }
+  if (!feature) { status.textContent = 'Please enter a Selected feature.'; _wbcaPlotNone(); return; }
   const mode = type === 'regex' ? 'regex' : document.getElementById('plotSearchMode').value,
     ci = document.getElementById('plotCaseInsensitive')?.checked ?? true;
   const scope = document.querySelector('input[name="plotScope"]:checked')?.value || 'target',
@@ -15950,7 +15946,7 @@ function computePlot() {const _pxP=_wbcaPxRead("kwic");
     const t = targetFolders.has(file.folder),
       r = referenceFolders.has(file.folder);
     if (scope === 'target' && !t || scope === 'reference' && !r) continue;
-    const all=wbcaLexicalUnits(file.tokens,void 0,void 0,void 0,_pxP),totalTokens=all.length;
+    const all=wbcaLexicalUnits(file.tokens,void 0,void 0,void 0,_pxP),totalTokens=all.length;/* the units that end at or before a token, counted once for the file (not again for every sentence) */const _nT=file.tokens.length,_bef=new Int32Array(_nT+2);for(const u of all){const e=u.end<0?0:u.end>_nT?_nT:u.end|0;_bef[e]++}for(let k=1;k<_bef.length;k++)_bef[k]+=_bef[k-1];
     if (!totalTokens) continue;
     const positions = [];
     /* 16 (round 19): a Regex pattern with a space or \s across the words of a sentence, as in 4) KWIC */
@@ -15958,9 +15954,9 @@ function computePlot() {const _pxP=_wbcaPxRead("kwic");
     for (const sent of _wbcaKwicRanges(file, _rxSp ? 'ngram_word' : type)) {
       const slice = file.tokens.slice(sent.tokenStart, sent.tokenEnd);
       const hits = (type.startsWith('pos') ? wbcaAnnotationHits(slice, feature, type, 'plot', ci, null, mode) : _wbcaPxWith(_pxP,()=>wbcaLexicalHits(slice,feature,type,mode,ci,_rxSp))).filter(h => _wbcaKwicHitOk(file,sent.tokenStart+h.start,sent.tokenStart+h.end,false,h));
-      const before = all.filter(u => u.end <= sent.tokenStart).length;
+      let _su=null;const before=_bef[sent.tokenStart<0?0:sent.tokenStart>_nT?_nT:sent.tokenStart|0];
       for (const hit of hits) {
-        const local = !type.includes('lemma') && Number.isInteger(hit.lexStart) ? hit.lexStart : wbcaLexicalUnits(slice,void 0,void 0,void 0,_pxP).filter(u=>u.end<=hit.start).length;
+        const local = !type.includes('lemma') && Number.isInteger(hit.lexStart) ? hit.lexStart : (_su||(_su=wbcaLexicalUnits(slice,void 0,void 0,void 0,_pxP))).filter(u=>u.end<=hit.start).length;
         positions.push(Math.min(1, (before + local) / totalTokens));
       }
     }
@@ -16048,7 +16044,7 @@ function renderPlotRow(label, positions, hits, fileCount, folderName) {
     hitText = `${hits} hit${1 !== hits ? "s" : ""}`;
   return `\n    <div class="plot-row" style="display:flex; align-items:center; margin-bottom:4px; cursor:pointer; padding:2px 4px; border-radius:4px;" \n         data-file="${escapeHtml(label)}" data-folder="${escapeHtml(folderName)}"\n         onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='transparent'">\n      <div style="width:200px; font-size:11px; overflow:visible; text-overflow:clip; white-space:nowrap; margin-right:8px;" title="${escapeHtml(labelText)}">\n        ${escapeHtml(labelText)}\n      </div>\n      <svg width="600" height="16" style="background:#f3f4f6; border:1px solid #e5e7eb; border-radius:2px;">\n        ${lines}\n      </svg>\n      <div style="width:60px; font-size:10px; margin-left:8px; color:#666;">\n        ${hitText}\n      </div>\n    </div>\n  `;
 }
-function clearPlot() {
+function _wbcaPlotNone(){plotData=[];const c=document.getElementById("plotContainer");c&&(c.innerHTML='<div class="text-xs text-gray-500">No plot yet.</div>')}function clearPlot() {
   plotData = [], document.getElementById("plotContainer").innerHTML = '<div class="text-xs text-gray-500">No plot yet.</div>', document.getElementById("plotStatus").textContent = "";
 }
 function _wbcaFitLabel(ctx, s, w) {
@@ -1781901,6 +1781897,246 @@ function _wbcaCpLen(w) { w = String(w == null ? "" : w); let n = 0; for (let i =
   init();
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init, { once: true }) : 0;
   window.addEventListener("load", init, { once: true });
+})();
+</script>
+<script id="wbca-r145-overlap-viz7">
+/* 7) Visualize: a Clear button; 8c) and 8b) Overlap Matrix: what is compared can be taken out by a click.
+   - 7): Clear empties the two figures; they stay empty until Draw is pressed or 7) is computed again. While they are empty the buttons that copy or save the figure are greyed.
+   - 8c): a blue statistic (computed and ticked in Measures) that is clicked is left out of the Overlap Matrix (Measures and the four tables stay as they are); a click brings it back. A new Compute of 8c) makes every computed statistic that is ticked in Measures blue again.
+   - 8b): the corpora (folders, or Merged Target Groups) of the last Compute of 8b) stand above the matrix in the form of the statistics of 8c); blue = compared. A click leaves a corpus out, a click brings it back; a new Compute of 8b) makes all of them blue again. */
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const ON = "background:#3b82f6;color:#fff;border-color:#2563eb;", OUT = "background:#f3f4f6;color:#374151;border-color:#d1d5db;";
+
+  /* ---------- 7) ---------- */
+  let cleared = false;
+  const V7 = ["viz7CanvasT", "viz7CanvasR"], WHY7 = "Not available: the figures were cleared. Press Draw to draw them again.";
+  function blank7() {
+    V7.forEach(id => { const c = $(id); if (!c) return; try { const x = c.getContext("2d"); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.restore(); } catch (e) {} });
+  }
+  function grey7() {
+    const h = $("viz7Host"); if (!h) return;
+    h.querySelectorAll("button").forEach(b => {
+      if (b.id === "viz7Draw" || b.id === "viz7Clear") return;
+      if (cleared) { if (b.dataset.wbcaV7 == null) { b.dataset.wbcaV7 = b.getAttribute("title") || ""; b.disabled = true; b.setAttribute("title", WHY7 + (b.dataset.wbcaV7 ? " " + b.dataset.wbcaV7 : "")); } }
+      else if (b.dataset.wbcaV7 != null) { b.disabled = false; b.dataset.wbcaV7 ? b.setAttribute("title", b.dataset.wbcaV7) : b.removeAttribute("title"); delete b.dataset.wbcaV7; }
+    });
+  }
+  function hook7() {
+    try {
+      if (typeof _viz7Redraw === "function" && !_viz7Redraw.__r145) { const o = _viz7Redraw, w = function () { if (cleared) { blank7(); grey7(); return; } return o.apply(this, arguments); }; w.__r145 = 1; _viz7Redraw = w; }
+      if (typeof _viz7Render === "function" && !_viz7Render.__r145) { const o = _viz7Render, w = function () { cleared = false; const r = o.apply(this, arguments); grey7(); return r; }; w.__r145 = 1; _viz7Render = w; }   /* 7) computed again */
+    } catch (e) {}
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target && ev.target.closest ? ev.target.closest("#viz7Draw, #viz7Clear") : null; if (!b) return;
+    hook7();
+    if (b.id === "viz7Draw") { cleared = false; grey7(); try { if (typeof _viz7Redraw === "function") _viz7Redraw(); } catch (e) {} }
+    else { cleared = true; blank7(); grey7(); }
+  }, true);
+
+  /* ---------- 8c) ---------- */
+  const OFFC = new Set();
+  function post8c() {
+    const box = $("key8cOverlapStatSelect"); if (!box) return;
+    box.querySelectorAll(".k8c-stat-toggle").forEach(ch => {
+      const k = ch.dataset.stat, can = ch.dataset.on === "1" || ch.dataset.wbcaOut === "1";
+      if (ch.dataset.on === "1" && ch.dataset.wbcaOut !== "1") { /* drawn by the page: computed and ticked in Measures */
+        if (OFFC.has(k)) { ch.dataset.on = "0"; ch.dataset.wbcaOut = "1"; ch.style.cssText = ch.style.cssText.replace(/background:[^;]*;?|color:[^;]*;?|border-color:[^;]*;?/g, "") + OUT; ch.style.cursor = "pointer"; ch.title = "Left out of the Overlap Matrix by a click. Click to use it again (a new Compute of 8c) uses it again too)."; }
+        else { ch.style.cursor = "pointer"; ch.title = "Used in the Overlap Matrix. Click to leave it out (Measures and the tables stay as they are)."; }
+      } else if (!can) OFFC.delete(k);      /* not computed, or unticked in Measures: it follows Measures again */
+    });
+  }
+  function again(outId, btnId) { const out = $(outId), btn = $(btnId); if (out && out.childElementCount && btn) btn.click(); }
+  function init8c() {
+    const box = $("key8cOverlapStatSelect"); if (!box || box.dataset.r145) return; box.dataset.r145 = "1";
+    if (typeof window._k8cRenderOverlapChips === "function" && !window._k8cRenderOverlapChips.__r145) { const o = window._k8cRenderOverlapChips, w = function () { const r = o.apply(this, arguments); post8c(); return r; }; w.__r145 = 1; window._k8cRenderOverlapChips = w; }
+    if (typeof MutationObserver === "function") new MutationObserver(post8c).observe(box, { childList: true });
+    box.addEventListener("click", ev => {
+      const ch = ev.target && ev.target.closest ? ev.target.closest(".k8c-stat-toggle") : null; if (!ch) return;
+      const k = ch.dataset.stat; if (!(ch.dataset.on === "1" || ch.dataset.wbcaOut === "1")) return;
+      OFFC.has(k) ? OFFC.delete(k) : OFFC.add(k);
+      try { window._k8cRenderOverlapChips(); } catch (e) {}
+      again("key8cOverlapResult", "key8cOverlapBtn");
+    });
+    post8c();
+  }
+
+  /* ---------- 8b) ---------- */
+  const OFFB = new Set();
+  const res8b = () => { try { return typeof key8bAllResults !== "undefined" && key8bAllResults ? key8bAllResults : null; } catch (e) { return null; } };
+  const escH = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function render8b() {
+    const box = $("key8bOverlapFolderSelect"); if (!box) return;
+    const R = res8b(), names = R ? Object.keys(R).sort() : [];
+    for (const k of Array.from(OFFB)) if (names.indexOf(k) < 0) OFFB.delete(k);
+    if (!names.length) { const t = '<span style="color:#9ca3af;font-size:0.8rem;">Compute 8b) first: its corpora are listed here.</span>'; if (box.innerHTML !== t) box.innerHTML = t; return; }
+    const html = names.map(n => { const on = !OFFB.has(n); return '<span class="k8b-ov-toggle" data-corpus="' + escH(n) + '" data-on="' + (on ? "1" : "0") + '" style="display:inline-block;font-size:0.78rem;padding:2px 8px;border-radius:3px;border:1px solid;user-select:none;cursor:pointer;' + (on ? ON : OUT) + '" title="' + (on ? "Used in the Overlap Matrix. Click to leave it out." : "Left out of the Overlap Matrix by a click. Click to use it again (a new Compute of 8b) uses it again too).") + '">' + escH(n) + "</span>"; }).join("");
+    if (box.innerHTML !== html) box.innerHTML = html;
+  }
+  function init8b() {
+    const box = $("key8bOverlapFolderSelect"); if (!box || box.dataset.r145) return; box.dataset.r145 = "1";
+    if (typeof window.runKey8bOverlapMatrix === "function" && !window.runKey8bOverlapMatrix.__r145) {
+      const o = window.runKey8bOverlapMatrix, w = function () {
+        render8b(); const all = res8b();
+        if (!all || !OFFB.size) return o.apply(this, arguments);
+        const keep = Object.keys(all).filter(f => !OFFB.has(f)), out = $("key8bOverlapResult");
+        if (keep.length < 2) { if (out) out.innerHTML = '<span style="color:#d97706;font-size:0.85rem;">Please keep at least 2 corpora blue.</span>'; return; }
+        const sub = {}; keep.forEach(f => { sub[f] = all[f]; });
+        key8bAllResults = sub; try { return o.apply(this, arguments); } finally { key8bAllResults = all; }
+      };
+      w.__r145 = 1; window.runKey8bOverlapMatrix = w;
+    }
+    box.addEventListener("click", ev => {
+      const ch = ev.target && ev.target.closest ? ev.target.closest(".k8b-ov-toggle") : null; if (!ch) return;
+      const k = ch.getAttribute("data-corpus"); OFFB.has(k) ? OFFB.delete(k) : OFFB.add(k);
+      render8b(); again("key8bOverlapResult", "key8bOverlapBtn");
+    });
+    const tw = $("key8bTableWrapper"); if (tw && typeof MutationObserver === "function") new MutationObserver(() => setTimeout(render8b, 0)).observe(tw, { childList: true });
+    const sec = $("key8bOverlapSection"); if (sec) sec.addEventListener("toggle", render8b);
+    render8b();
+  }
+  /* a new Compute of 8b) / 8c): everything is compared again */
+  function hookCompute() {
+    try { if (typeof computeKeyness8b === "function" && !computeKeyness8b.__r145) { const o = computeKeyness8b, w = function () { OFFB.clear(); let r; try { r = o.apply(this, arguments); } finally { Promise.resolve(r).catch(() => {}).then(() => setTimeout(render8b, 0)); } return r; }; w.__r145 = 1; computeKeyness8b = w; } } catch (e) {}
+    try { if (typeof computeKeyness8c === "function" && !computeKeyness8c.__r145) { const o = computeKeyness8c, w = function () { OFFC.clear(); return o.apply(this, arguments); }; w.__r145 = 1; computeKeyness8c = w; } } catch (e) {}
+  }
+  function init() { hook7(); hookCompute(); init8c(); init8b(); }
+  window._wbcaR145 = { out8b: () => Array.from(OFFB), out8c: () => Array.from(OFFC), cleared7: () => cleared };
+  init();
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init, { once: true }) : 0;
+  window.addEventListener("load", init, { once: true });
+})();
+</script>
+<script id="wbca-r147-precheck">
+/* Round of 12/31 (answers to the inspection report of the version before):
+   - Corpus pre-check: after every load of 1), a list of the files under the status line: the form each file looks like (Plain / Tagged,
+     by the rule of Auto-detect on its first 20,000 characters) against the form it was read as; empty files (not loaded); files with the
+     same text as another file (the same words in the same order); in a Tagged or TSV corpus the words without a tag. Nothing is taken
+     out or changed: the list only says what was read. A line is added to the status line of 1) when the forms are mixed.
+   - 4) KWIC and 6) Collocation: when no folder is searched (no Target / Reference folder selected), the status line says so.
+   - 5a) Original Text: a second Clear under the text.
+   - Clear of 1) moves the number of the loads on, so that a load still reading its files does not put its corpus on the page afterwards.
+   - Settings profile, Save: the tooltip says what the file holds. */
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+  const fmt = n => Number(n || 0).toLocaleString("en-US");
+  const CORP = () => { try { let c = typeof corpus !== "undefined" && corpus && corpus.files ? corpus : null; for (let i = 0; c && c.__wbcaBase && c.__wbcaBase.files && i < 8; i++) c = c.__wbcaBase; return c; } catch (e) { return null; } };
+  const sets = () => { try { return [typeof targetFolders !== "undefined" ? targetFolders : null, typeof referenceFolders !== "undefined" ? referenceFolders : null]; } catch (e) { return [null, null]; } };
+
+  /* ---------- corpus pre-check ---------- */
+  const NAME = { plain: "Plain", tagged: "Tagged", csv: "TSV" };
+  function hash(T) { let h1 = 0x811c9dc5, h2 = 7, n = 0; for (let i = 0; i < T.length; i++) { const w = T[i] && T[i].word != null ? String(T[i].word) : ""; for (let j = 0; j < w.length; j++) { const c = w.charCodeAt(j); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = (h2 * 31 + c) >>> 0; } h1 = Math.imul(h1 ^ 1, 16777619) >>> 0; h2 = (h2 * 31 + 1) >>> 0; n += w.length + 1; } return h1.toString(16) + "-" + h2.toString(16) + "-" + n; }
+  const isPS = t => { try { if (typeof isPunctuationOrSpaceToken === "function") return isPunctuationOrSpaceToken(t); } catch (e) {} return !!(t && (t.isPunct === true || t.isSpace === true)); };
+  let DONE = typeof WeakSet === "function" ? new WeakSet() : null, RUN = 0;
+  function box() {
+    let b = $("wbcaPrecheck"); if (b) return b;
+    const st = $("statusMessage"); if (!st) return null;
+    b = document.createElement("details"); b.id = "wbcaPrecheck"; b.setAttribute("data-wbca-nosetting", ""); b.style.cssText = "display:none; margin-top:0.4rem; border:1px solid #e5e7eb; border-radius:6px; padding:0.35rem 0.6rem; background:#fafafa; font-size:0.82rem;";
+    st.insertAdjacentElement("afterend", b); return b;
+  }
+  function hide() { const b = $("wbcaPrecheck"); if (b) { b.style.display = "none"; b.innerHTML = ""; b.open = false; } }
+  async function check(c) {
+    const my = ++RUN, mode = String(c.mode || ""), ids = Object.keys(c.files), tagged = mode === "tagged" || mode === "csv";
+    const PRE = mode === "csv" ? null : window._wbcaPreIn, rows = [], groups = new Map(); let t0 = performance.now();
+    for (let i = 0; i < ids.length; i++) {
+      const f = c.files[ids[i]]; if (!f) continue; const T = f.tokens || []; let words = 0, notag = 0, U = null;
+      try { U = typeof wbcaLexicalUnits === "function" ? wbcaLexicalUnits(T, "word", false) : null; } catch (e) { U = null; }
+      if (U) { for (let k = 0; k < U.length; k++) { const u = U[k]; if (!u || u.punct) continue; words++; if (tagged) { const t = T[u.start]; if (!t || !(t.poss || t.posd)) notag++; } } } /* the words of 1) (a word joined from several tokens: the tag of its first token) */
+      else for (let k = 0; k < T.length; k++) { const t = T[k]; if (!t || isPS(t)) continue; words++; if (tagged && !(t.poss || t.posd)) notag++; }
+      const h = T.length ? hash(T) : ""; const r = { folder: String(f.folder == null ? "" : f.folder), name: String(f.name == null ? "" : f.name), words, notag, looks: "", h, note: [] };
+      if (h) { if (!groups.has(h)) groups.set(h, []); groups.get(h).push(r); }
+      rows.push(r);
+      if (performance.now() - t0 > 40) { await new Promise(q => setTimeout(q, 0)); if (my !== RUN || CORP() !== c) return; t0 = performance.now(); }
+    }
+    /* what each file looks like: the notes of the load (text files only), matched by the name of the file (and its folder when a name occurs twice) */
+    const empty = [];
+    if (PRE && Array.isArray(PRE.files)) {
+      const byName = new Map(); rows.forEach(r => { if (!byName.has(r.name)) byName.set(r.name, []); byName.get(r.name).push(r); });
+      for (const p of PRE.files) {
+        if (!p.looks) { empty.push(p); continue; }
+        const L = byName.get(p.name) || []; let r = L.length === 1 ? L[0] : null;
+        if (!r && L.length > 1) { const seg = String(p.path || "").split("/"); const par = seg.length > 1 ? seg[seg.length - 2] : ""; r = L.find(x => !x.looks && x.folder === par) || L.find(x => !x.looks) || null; }
+        if (r) r.looks = p.looks;
+      }
+    }
+    let nOther = 0, nDup = 0, nNoTag = 0, wNoTag = 0; const exOther = [];
+    const readAs = mode === "csv" ? "csv" : mode;
+    for (const r of rows) {
+      if (r.looks && readAs && r.looks !== readAs) { nOther++; r.note.push("looks like " + NAME[r.looks] + " text, read as " + (NAME[readAs] || readAs)); if (exOther.length < 3) exOther.push(r.name); }
+      if (r.notag) { nNoTag++; wNoTag += r.notag; r.note.push(fmt(r.notag) + (r.notag === 1 ? " word has" : " words have") + " no tag"); }
+    }
+    for (const g of groups.values()) if (g.length > 1) { nDup += g.length; g.forEach(r => { const o = g.find(x => x !== r); r.note.push("the same text as " + (o.folder ? o.folder + " / " : "") + o.name + (g.length > 2 ? " and " + (g.length - 2) + " more" : "")); }); }
+    empty.forEach(p => rows.push({ folder: (String(p.path || "").split("/").slice(-2, -1)[0]) || "", name: p.name, words: 0, notag: 0, looks: "", h: "", note: ["empty file: not loaded"], empty: true }));
+    if (my !== RUN || CORP() !== c) return;
+    const b = box(); if (!b) return;
+    const parts = [];
+    if (nOther) parts.push(fmt(nOther) + (nOther === 1 ? " file looks" : " files look") + " like another form than the one read");
+    if (empty.length) parts.push(fmt(empty.length) + (empty.length === 1 ? " empty file was" : " empty files were") + " not loaded");
+    if (nDup) parts.push(fmt(nDup) + " files have the same text as another file");
+    if (nNoTag) parts.push(fmt(wNoTag) + (wNoTag === 1 ? " word" : " words") + " in " + fmt(nNoTag) + (nNoTag === 1 ? " file has" : " files have") + " no tag");
+    const enc = PRE && Array.isArray(PRE.enc) ? PRE.enc.length : 0; if (enc) parts.push(fmt(enc) + (enc === 1 ? " file was" : " files were") + " read with another character encoding than UTF-8");
+    const warn = parts.length > 0, head = "Corpus pre-check — " + fmt(ids.length) + (ids.length === 1 ? " file" : " files") + " read as " + (NAME[readAs] || readAs || "?") + ". " + (warn ? "⚠ " + parts.join("; ") + "." : "Nothing to report: every file looks like the form it was read as, no empty file, no two files with the same text" + (tagged ? ", every word has a tag" : "") + ".");
+    const order = rows.slice().sort((x, y) => (y.note.length ? 1 : 0) - (x.note.length ? 1 : 0)), MAX = 1000, shown = order.slice(0, MAX);
+    const th = 'style="text-align:left; padding:2px 8px; border-bottom:1px solid #d1d5db; position:sticky; top:0; background:#f3f4f6;"', td = 'style="padding:2px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top;"', tdr = 'style="padding:2px 8px; border-bottom:1px solid #f0f0f0; text-align:right; vertical-align:top;"';
+    b.innerHTML = '<summary style="cursor:pointer; color:' + (warn ? "#b45309" : "#374151") + ';">' + esc(head) + '</summary>' +
+      '<div class="help-text" style="margin:0.3rem 0;">What was read in 1), file by file. Looks like: the form of the first 20,000 characters of the file by the rule of Auto-detect (text files only). Words: the words of the file by the word settings of 1), without punctuation (the number of 2) and 3)); a word without a tag: a word of a Tagged or TSV corpus whose (first) token has no part of speech. The same text: the same words in the same order. Nothing is taken out or changed: to leave a file out, select the files again and load. The files with a note come first' + (rows.length > MAX ? "; the first " + fmt(MAX) + " of " + fmt(rows.length) + " files are listed" : "") + '.</div>' +
+      '<div style="max-height:260px; overflow:auto; border:1px solid #e5e7eb; background:#fff;"><table id="wbcaPrecheckTable" style="border-collapse:collapse; font-size:0.8rem; white-space:nowrap; width:100%;"><thead><tr><th ' + th + '>Folder</th><th ' + th + '>File</th><th ' + th + '>Read as</th><th ' + th + '>Looks like</th><th ' + th + '>Words</th>' + (tagged ? '<th ' + th + '>Words without a tag</th>' : "") + '<th ' + th + '>Note</th></tr></thead><tbody>' +
+      shown.map(r => '<tr' + (r.note.length ? ' style="background:#fffbeb;"' : "") + '><td ' + td + '>' + esc(r.folder) + '</td><td ' + td + '>' + esc(r.name) + '</td><td ' + td + '>' + (r.empty ? "—" : esc(NAME[readAs] || readAs)) + '</td><td ' + td + '>' + (r.looks ? esc(NAME[r.looks]) : "—") + '</td><td ' + tdr + '>' + fmt(r.words) + '</td>' + (tagged ? '<td ' + tdr + '>' + fmt(r.notag) + '</td>' : "") + '<td style="padding:2px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top; white-space:normal; min-width:16rem;">' + esc(r.note.join("; ")) + '</td></tr>').join("") + '</tbody></table></div>';
+    b.style.display = ""; b.open = false;
+    window._wbcaPrecheck = { files: ids.length, mode: readAs, other: nOther, empty: empty.length, same: nDup, noTagFiles: nNoTag, noTagWords: wNoTag, encoding: enc, rows: rows.length };
+    /* the status line of 1): a note when the forms are mixed */
+    if (nOther) { const st = $("statusMessage"); if (st && st.textContent.indexOf("⚠ Mixed forms") < 0) { const nSame = rows.filter(r => r.looks && r.looks === readAs).length; st.textContent += " ⚠ Mixed forms: " + fmt(nOther) + (nOther === 1 ? " file looks" : " files look") + " like " + NAME[readAs === "plain" ? "tagged" : "plain"] + " text (e.g. " + exOther.join(", ") + ")" + (nSame ? " and " + fmt(nSame) + " like " + NAME[readAs] + " text" : "") + "; all were read as " + NAME[readAs] + ". See Corpus pre-check below."; } }
+  }
+  function tick() {
+    const c = CORP();
+    if (!c) { hide(); return; }
+    let n = 0; for (const k in c.files) { n++; break; }
+    if (!n) { hide(); return; }
+    if (DONE ? DONE.has(c) : c.__wbcaPre) return;
+    const st = ($("statusMessage") || {}).textContent || ""; if (/Reading files|Parsing corpus|Loading \d|Processing \d/.test(st) && !/loaded/i.test(st)) return;
+    if (DONE) DONE.add(c); else { try { Object.defineProperty(c, "__wbcaPre", { value: true }); } catch (e) {} }
+    check(c).catch(e => { try { console.warn("Corpus pre-check:", e); } catch (x) {} });
+  }
+
+  /* ---------- 4) and 6): no folder is searched ---------- */
+  function guide() {
+    const [T, R] = sets(); if (!T || !R || !CORP()) return;
+    const k = $("kwicStatus");
+    if (k && /^No matching KWIC found\./.test(k.textContent || "") && (k.textContent || "").indexOf("No folder is searched") < 0) {
+      const sc = (document.querySelector('input[name="kwicScope"]:checked') || {}).value || "target";
+      const none = sc === "target" ? !T.size : sc === "reference" ? !R.size : false;
+      if (none) k.textContent = "No folder is searched: Scope = " + (sc === "target" ? "Target only" : "Reference only") + ", and no " + (sc === "target" ? "Target" : "Reference") + " folder is selected. Select the folders in 3) Corpus Information, or choose Scope = All folders. (" + k.textContent + ")";
+    }
+    const q = $("collocateStatus");
+    if (q && /Target hits: 0, Reference hits: 0\./.test(q.textContent || "") && !T.size && !R.size && (q.textContent || "").indexOf("No folder is selected") < 0)
+      q.textContent = "No folder is selected for Target or Reference, so nothing was searched: select the folders in 3) Corpus Information or in Corpus Information (folder selection) above. " + q.textContent;
+  }
+
+  /* ---------- 5a): Clear under the text ---------- */
+  function clear5a() {
+    const tx = $("originalText"), top = $("clearOriginalBtn"); if (!tx || !top || $("clearOriginalBtnBottom")) return;
+    const row = document.createElement("div"); row.id = "clearOriginalBottomRow"; row.className = "flex"; row.setAttribute("data-wbca-nosetting", ""); row.style.cssText = "justify-content:flex-end; margin-top:0.4rem;";
+    row.innerHTML = '<button type="button" id="clearOriginalBtnBottom" class="small btn-clear wbca-act is-clear" title="Clear the text shown in 5a): the same as Clear at the top of 5a).">Clear</button>';
+    tx.insertAdjacentElement("afterend", row);
+    $("clearOriginalBtnBottom").addEventListener("click", () => { top.click(); try { const sec = $("section5aOriginal"); if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: "start" }); } catch (e) {} });
+    const show = () => { const t = (tx.textContent || "").trim(); row.style.display = !t || t === "No text selected." ? "none" : ""; };
+    try { new MutationObserver(show).observe(tx, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+    show();
+  }
+
+  function init() {
+    clear5a();
+    const cl = $("corpusClearBtn"); if (cl) cl.addEventListener("click", () => { window._wbcaLoadSeq = (window._wbcaLoadSeq || 0) + 1; window._wbcaPreIn = null; hide(); }, true);
+    const an = $("analyzeBtn"); if (an) an.addEventListener("click", () => { window._wbcaPreIn = null; }, true);
+    const sv = $("wbcaProfileSave"); if (sv) { const t0 = sv.getAttribute("title") || ""; sv.setAttribute("title", "The file holds the settings as they are on the page, including the search words (4), 5b), 6), filters) and the names of the folders" + ($("topicSheetPaste") ? "; text pasted into 12b) / 12c) (Spreadsheet / pasted text) is not saved (paste it again after Load)" : "") + ". Passwords and the AI assistant are not saved. Check it before you pass it on." + (t0 ? " " + t0 : "")); }
+    for (const id of ["kwicStatus", "collocateStatus"]) { const e = $(id); if (e) try { new MutationObserver(guide).observe(e, { childList: true, characterData: true, subtree: true }); } catch (x) {} }
+    setInterval(tick, 700);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
 </body>

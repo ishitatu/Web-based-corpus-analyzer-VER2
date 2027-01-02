@@ -1033,16 +1033,17 @@ window.WBCA_DEBUG = false, function () {
         <div class="help-text" id="wbcaSpInfoLine" style="display:none; margin-top:0.3rem;"></div>
         <div aria-hidden="true" id="pframeAlignSpacer" style="height:0px;"></div>
         
-        <div class="mt-1">
-          <strong>Text preprocessing options (for all modes)</strong><br>
-          <label>
-            <input type="checkbox" id="mergeShortLines" data-wbca-label="Merge short lines into paragraphs">
-            Merge short lines into paragraphs (for subtitles/transcripts)
-          </label>
-          <div class="help-text" style="margin-left:1.5rem;">
-            Useful for YouTube subtitles: combines short lines into continuous text.<br>
-            Improves KWIC display. N-gram analysis is not affected (sentence boundaries are preserved).
-          </div>
+        <div class="mt-1" id="wbcaLineModeBox">
+          <strong title="What a line break (a new line) in a plain text or a tagged text does. A tagged file with spacing marks read as in plain text (Sentences of a tagged corpus, below) has the lines of its source text. It also decides the ranges in which 4) KWIC finds n-grams, p-frames and POS-grams and in which the patterns of Advanced mode (4), 5b), 6)) are found.">Line breaks in the text (for all modes)</strong><br>
+          <label style="display:block;"><input type="radio" name="wbcaLineMode" value="join" data-wbca-label="Line breaks in the text" checked> Join the lines of a paragraph (default)</label>
+          <div class="help-text" style="margin-left:1.5rem;">A sentence, an n-gram and a KWIC context go on into the next line; an empty line is a boundary. For most texts, and for subtitles with punctuation.</div>
+          <label style="display:block;"><input type="radio" name="wbcaLineMode" value="merge" data-wbca-label="Line breaks in the text"> Merge short lines: join all the lines, also over empty lines</label>
+          <div class="help-text" style="margin-left:1.5rem;">For subtitles with punctuation and an empty line between the captions. Sentences end only at the Sentence-ending marks; n-grams that go over an empty line are counted too. Takes effect when the corpus is read (Load &amp; Parse Corpus).</div>
+          <label style="display:block;"><input type="radio" name="wbcaLineMode" value="line" data-wbca-label="Line breaks in the text"> Line breaks are boundaries: every line is a unit</label>
+          <div class="help-text" style="margin-left:1.5rem;">For subtitles without punctuation, song lyrics and lists. Sentences, n-grams, p-frames, POS-grams and KWIC contexts stop at the end of every line.</div>
+          <div id="wbcaLineModeNote" class="help-text" style="display:none; margin-left:1.5rem; color:#b45309;"></div>
+          <label id="wbcaNoEndBox" style="display:none; color:#b45309;" title="Files with fewer than one sentence-ending mark in 100 words, as automatic subtitles. The number of their sentences cannot be known: the text between two empty lines (without empty lines, the whole file) counts as one sentence. Do not use Sentences, Mean sentence length and results by sentence for them. To use their lines as units, choose Line breaks are boundaries.">&#9888; Files without sentence-ending marks: <input type="text" id="wbcaNoEndFiles" data-wbca-label="Files without sentence-ending marks" data-wbca-noprofile readonly tabindex="-1" value="" style="width:19rem; font-size:0.8rem; color:#b45309; background:#fffbeb;"></label>
+          <span data-wbca-nosetting style="display:none;"><input type="checkbox" id="mergeShortLines" data-wbca-label="Merge short lines into paragraphs"><input type="checkbox" id="ngramLineBoundary" data-wbca-label="Line breaks are boundaries"></span>
         </div>
         <div class="mt-1" style="display:flex; gap:1rem; align-items:stretch; flex-wrap:wrap;">
         <div style="flex:1 1 320px; min-width:280px;">
@@ -1064,10 +1065,7 @@ window.WBCA_DEBUG = false, function () {
             Checked: n-grams do not cross sentence-ending punctuation, nor the marks of Also stop at these marks.<br>
             Unchecked: n-grams cross the sentence-ending marks and the marks below (commas are always crossed).
              </div>
-             <div style="margin:0.35rem 0 0 0;">
-               <label title="Plain text and tagged text. Off (default): n-grams, p-frames and POS-grams go on into the next line (the lines of a song or of subtitles have no full stop); an empty line is still a boundary. On: they stop at the end of every line. A tagged file with spacing marks read as in plain text (Sentences of a tagged corpus, above) has the lines of its source text. It also decides the ranges in which 4) KWIC finds n-grams, p-frames and POS-grams."><input type="checkbox" id="ngramLineBoundary" data-wbca-label="Line breaks are boundaries"> Line breaks are boundaries (plain text and tagged text)</label>
-               <div class="help-text" style="margin-left:1.5rem;">Off (default): n-grams, p-frames and POS-grams go on into the next line (song lyrics, subtitles); an empty line is still a boundary. On: they stop at the end of every line (a tagged file with spacing marks read as in plain text: the lines of the source text).</div>
-             </div>
+             <div class="help-text" style="margin:0.35rem 0 0 1.5rem;">Line breaks: see Line breaks in the text, above (default: n-grams, p-frames and POS-grams go on into the next line; an empty line is a boundary).</div>
              <div style="margin:0.35rem 0 0 0;">
                <label title="With Respect sentence boundaries on, n-grams, p-frames and POS-grams do not cross these marks either: a word that ends with one of them ends the part before it, and an opening bracket or quote ( [ { &#8220; starts the next part. A mark inside a word of 1) (5:30, AT&amp;T) is no boundary; a mark between two words written without a space (word&#8212;word, C&#8211;H, Pt(111)) is one, in a plain text as in a tagged text. Write the marks with or without spaces; empty: the sentence-ending marks only. A change takes effect when Apply is pressed (or Enter in the box). English corpus: every corpus without 1) Japanese corpus.">Also stop at these marks &#8212; English corpus:
                  <input type="text" id="ngramStopMarks" data-wbca-label="Also stop at these marks (English corpus)" value='; : ( ) [ ] { } &quot; &#8220; &#8221; &#8212; &#8211;' style="width:12rem; font-family:monospace;"></label>
@@ -1305,22 +1303,36 @@ window.WBCA_DEBUG = false, function () {
     <div class="card" style="margin-top:1rem; margin-bottom:0; background:#fdf2f8; border:1px solid #fbcfe8;">
       <h2 class="mb-0" style="font-size:1rem; color:#000; font-weight:700;">Formatting Tables</h2>
       <div class="mt-1">
-        <span class="help-text" style="font-weight:600;">(applies to <strong>Export (Excel / CSV)</strong> only. On-screen tables and Copy Table always show the raw computed values, so what you see is exactly what was computed.)</span><br>
+        <span class="help-text" style="font-weight:600;">(applies to <strong>the tables on the screen and the look of Excel</strong>. Only what is seen is rounded: CSV and Copy Table hold the full computed values, and so do the cells of Excel (with Round half up); sorting, filters and significance marks use them.)</span><br>
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem 2rem; margin-top:0.4rem;">
           <label style="display:block; flex:1 1 260px; min-width:240px;">
             <input type="radio" name="tableFormatStyle" value="apa" checked onchange="onTableFormatChange()">
-            <strong>APA 7th</strong> <span class="help-text">— Numbered tables, italic titles, minimal rules and a note. Counts and identifiers stay integers; p values use three decimal places or &lt; .001. Excel retains the underlying numeric values. Excel and the formatted tables (HTML) show numbers of 1,000 or more with commas (5,633), except identifiers (#, rank) and degrees of freedom; CSV keeps plain numbers.</span>
+            <strong>APA 7th</strong> <span class="help-text">— Numbered tables, italic titles, minimal rules and a note. Two decimals (Decimals, below); counts and identifiers stay integers; p values use three decimal places or &lt; .001; a statistic that cannot exceed 1 has no zero before the point (.45). Numbers of 1,000 or more have commas (5,633) in Excel, in the formatted tables (HTML) and, when they have decimals, on the screen, except identifiers (#, rank) and degrees of freedom; CSV keeps plain numbers.</span>
           </label>
           <label style="display:block; flex:1 1 260px; min-width:240px;">
             <input type="radio" name="tableFormatStyle" value="mla" onchange="onTableFormatChange()">
-            <strong>MLA 9th</strong> <span class="help-text">— Numbered tables with a title, source note and double-spaced layout. Counts and identifiers stay integers; decimal estimates keep leading zeros. Excel and the formatted tables (HTML) show numbers of 1,000 or more with commas (5,633), except identifiers (#, rank) and degrees of freedom; CSV keeps plain numbers.</span>
+            <strong>MLA 9th</strong> <span class="help-text">— Numbered tables with a title, source note and double-spaced layout. Two decimals (Decimals, below); counts and identifiers stay integers; decimal estimates keep leading zeros. Numbers of 1,000 or more have commas (5,633) as in APA; CSV keeps plain numbers.</span>
           </label>
           <label style="display:block; flex:1 1 260px; min-width:240px;">
             <input type="radio" name="tableFormatStyle" value="user" onchange="onTableFormatChange()">
-            <strong>User edition</strong> <span class="help-text">— Export raw data values without publication-style titles or notes.</span>
+            <strong>User edition</strong> <span class="help-text">— On the screen, the number of decimals that each table has on its own; Excel with the full values, without publication-style titles or notes.</span>
           </label>
         </div>
-        <input type="checkbox" id="apaFormatToggle" checked style="display:none;">
+        <label style="display:block; margin-top:0.4rem;" title="How many decimals are seen in the tables on the screen and in Excel (APA and MLA). CSV and Copy Table always hold the full values, and so do the cells of Excel (with Rounding: Round half up). p values always have three decimals (or &lt; .001).">Decimals:
+      <select id="tableDecimals" data-wbca-label="Formatting Tables: Decimals" style="width:auto;">
+        <option value="auto" selected>Auto: 2 decimals; below 0.1, two significant digits (0.053, 0.0034)</option>
+        <option value="2">2 decimals (0.0034 is shown as 0.00)</option>
+        <option value="3">3 decimals</option>
+        <option value="4">4 decimals</option>
+      </select></label>
+        <label style="display:block; margin-top:0.4rem;" title="What happens to the digits after the last decimal, in the tables on the screen, in the formatted tables (HTML) and in Excel (APA and MLA); p values as well. The Numbers and Statistics Guide of APA Style (7th ed.) gives the number of decimals, not a method of rounding. With Round half up, the cells of Excel hold the full values. With the other three, they hold the values that are seen, because Excel itself can only show a number rounded half up. CSV and Copy Table always hold the full values.">Rounding:
+      <select id="tableRounding" data-wbca-label="Formatting Tables: Rounding" style="width:auto;">
+        <option value="half" selected>Round half up (1.235 → 1.24, 1.234 → 1.23)</option>
+        <option value="trunc">Truncate: cut off, toward zero (1.236 → 1.23, −1.236 → −1.23)</option>
+        <option value="down">Round down: to the lower number (1.236 → 1.23, −1.236 → −1.24)</option>
+        <option value="up">Round up: to the higher number (1.231 → 1.24, −1.231 → −1.23)</option>
+      </select></label>
+      <input type="checkbox" id="apaFormatToggle" checked style="display:none;">
       </div>
     </div>
 
@@ -1654,10 +1666,10 @@ window.WBCA_DEBUG = false, function () {
       <label for="kwicMaxHits">Max lines (table):</label>
       <input type="number" id="kwicMaxHits" value="20000" min="0" style="width:5rem;" onchange="if(typeof allKwicRows!=='undefined'&&allKwicRows&&allKwicRows.length)(document.getElementById('kwicAdvancedModeToggle')?.checked?computeAdvancedKwic:computeKwic)()"><span class="text-xs" style="color:#6b7280; margin-left:0.25rem;">0 = all</span>
 
-      <label for="kwicLeftWidth">Left words (L):</label>
+      <label for="kwicLeftWidth" title="The context of a line goes on over the line breaks of a paragraph and stops at an empty line; with Line breaks are boundaries of 1) on it stops at the end of every line. In a corpus read with the sentences of the tagger it is the sentence of the hit.">Left words (L):</label>
       <input type="number" id="kwicLeftWidth" value="15" min="1" style="width:4rem;">
 
-      <label for="kwicRightWidth">Right words (R):</label>
+      <label for="kwicRightWidth" title="The context of a line goes on over the line breaks of a paragraph and stops at an empty line; with Line breaks are boundaries of 1) on it stops at the end of every line. In a corpus read with the sentences of the tagger it is the sentence of the hit.">Right words (R):</label>
       <input type="number" id="kwicRightWidth" value="15" min="1" style="width:4rem;">
 
       <label>Scope:</label>
@@ -4223,9 +4235,9 @@ function wbcaLexicalSegments(tokens,start,end) {      /* R120: also the marks of
   return segments;
 }
 function wbcaLexicalKwicRow(file, sent, unit, side, viewMode) {
-  const start = sent.tokenStart + unit.start,
-    end = sent.tokenStart + unit.end,
-    row = makeKwicRow(file, sent, start, end, side, viewMode);
+    const start=sent.tokenStart+unit.start,end=sent.tokenStart+unit.end,_cx=_wbcaKwicCtx(file,sent,start,end);
+  if(_cx!==sent){const d=_cx.tokenStart-sent.tokenStart;unit={...unit,start:unit.start-d,end:unit.end-d};delete unit.lexStart;delete unit.lexEnd;sent=_cx;}/* R155 */
+  const row=makeKwicRow(file,sent,start,end,side,viewMode);
   row.lexicalValue = unit.value;
   row.lexicalFrom = unit.from;
   row.lexicalTo = unit.to;
@@ -4429,14 +4441,27 @@ function _wbcaKwicHitOk(file,a,b,oneSentence,h){      /* R140: h: the hit with i
   return true;
 }
 // a KWIC line shows the sentence(s) of 1) its hit lies in, also when the hit was found in a longer range
-function _wbcaKwicCtx(file, range, a, b) {
-  const c = _wbcaKwicIndex(file),
-    s0 = c.sents[c.sentOf[a]],
-    s1 = c.sents[c.sentOf[Math.max(a, b - 1)]];
-  return !s0 || !s1 || s0.tokenStart === range.tokenStart && s1.tokenEnd === range.tokenEnd ? range : {
-    tokenStart: s0.tokenStart,
-    tokenEnd: s1.tokenEnd
-  };
+// R155: J[k] = 1: the line k goes on from the line before it: no line break of 1) between them (Line breaks are boundaries off). Plain text (and a
+// corpus read as plain text): the lines of a paragraph; lines of a tagged file: when the line before has no sentence end; a TSV with the sentences of the tagger: never
+function _wbcaKwicJoin(file,c){
+  if(c.J)return c.J;
+  const t=file.tokens,S=c.sents,J=new Uint8Array(S.length),W=new Int32Array(t.length+1);
+  for(let i=0;i<t.length;i++)W[i+1]=W[i]+(isPunctuationOrSpaceToken(t[i])?0:1);
+  const pl=!!(t[0]&&t[0]._wbP)||"undefined"!=typeof corpus&&!!corpus&&corpus.mode==="plain",tsv=!pl&&("undefined"!=typeof corpus&&!!corpus&&"csv"===corpus.mode||!!(t[0]&&null!=t[0].token_id));
+  if(!tsv&&!(typeof _wbcaLineBound==="function"&&_wbcaLineBound()))for(let k=1;k<S.length;k++){const p=S[k-1],f=t[S[k].tokenStart];if(p.tokenEnd===S[k].tokenStart&&f&&!f._wbcaParaStart&&(pl||!isSentenceEndingToken(t[p.tokenEnd-1])))J[k]=1;}
+  c.W=W;return c.J=J;
+}
+// the line(s) of the source text in which the hit [a,b) lies
+function _wbcaRowLine(r){const f=corpus&&corpus.files&&corpus.files[r.fileId],g=f&&r.matchStart!=null&&f.tokens?_wbcaKwicLine(f,r.matchStart,r.matchEnd):null;return g?{sentStart:g.tokenStart,sentEnd:g.tokenEnd}:null;}
+function _wbcaKwicLine(file,a,b){const c=_wbcaKwicIndex(file),s0=c.sents[c.sentOf[a]],s1=c.sents[c.sentOf[Math.max(a,b-1)]];return s0&&s1?{tokenStart:s0.tokenStart,tokenEnd:s1.tokenEnd}:null;}
+// a KWIC line shows the line(s) its hit lies in, and the lines before and after them that go on in the same paragraph (_wbcaKwicJoin), as far as the Left / Right words need
+function _wbcaKwicCtx(file,range,a,b){
+  const c=_wbcaKwicIndex(file),e=Math.max(a,b-1);let k=c.sentOf[a],m=c.sentOf[e];const S=c.sents;
+  if(!S[k]||!S[m])return range;
+  const J=_wbcaKwicJoin(file,c),W=c.W,nd=i=>Math.max(60,parseInt(document.getElementById(i)?.value,10)||15)+10,L=nd('kwicLeftWidth'),R=nd('kwicRightWidth');
+  while(k>0&&J[k]&&W[a]-W[S[k].tokenStart]<L)k--;
+  while(m+1<S.length&&J[m+1]&&W[S[m].tokenEnd]-W[e+1]<R)m++;
+  return S[k].tokenStart===range.tokenStart&&S[m].tokenEnd===range.tokenEnd?range:{tokenStart:S[k].tokenStart,tokenEnd:S[m].tokenEnd};
 }
 function _wbcaKwicLexHits(file, range, feature, type, mode, ci, span) {
   const out = [];
@@ -4597,13 +4622,7 @@ function wbcaRowCollocateMatches(row, word, direction, position, span, calcMode)
   // Use the same window boundary as the 6) table that was clicked.
   const boundary = typeof collocateData !== 'undefined' && collocateData?.boundary || 'line';
   let tokens, hit;
-  if (boundary === 'line') {
-    tokens = file.tokens.slice(row.sentStart, row.sentEnd);
-    hit = row._lexHit || {
-      start: row.matchStart - row.sentStart,
-      end: row.matchEnd - row.sentStart
-    };
-  } else {
+  if(boundary==='line'){/* R155: no hit of 6) goes on over the end of its line */const _k=_wbcaKwicIndex(file);if(_k.sentOf[row.matchStart]!==_k.sentOf[row.matchEnd-1])return false;const g=_wbcaKwicLine(file,row.matchStart,row.matchEnd)||{tokenStart:row.sentStart,tokenEnd:row.sentEnd};tokens=file.tokens.slice(g.tokenStart,g.tokenEnd);hit={...(row._lexHit||{}),start:row.matchStart-g.tokenStart,end:row.matchEnd-g.tokenStart};delete hit.lexStart;delete hit.lexEnd;} else {
     let segs = boundary === 'file' ? null : _wbcaCollSegCache.get(file);
     if (boundary !== 'file' && (!segs || segs.ver !== window._wbcaWordDefVer)) {
       segs = {
@@ -4615,10 +4634,8 @@ function wbcaRowCollocateMatches(row, word, direction, position, span, calcMode)
     const seg = boundary === 'file' ? {
       tokenStart: 0,
       tokenEnd: file.tokens.length
-    } : segs.list.find(s => row.matchStart >= s.tokenStart && row.matchEnd <= s.tokenEnd) || {
-      tokenStart: row.sentStart,
-      tokenEnd: row.sentEnd
-    };
+    } : segs.list.find(s => row.matchStart >= s.tokenStart && row.matchEnd <= s.tokenEnd);
+    if (!seg) return false;
     tokens = boundary === 'file' ? file.tokens : file.tokens.slice(seg.tokenStart, seg.tokenEnd);
     hit={start:row.matchStart-seg.tokenStart,end:row.matchEnd-seg.tokenStart,from:row._lexHit?.from,to:row._lexHit?.to/* R141 L7 */};
   }
@@ -4630,7 +4647,7 @@ function wbcaRowCollocateMatches(row, word, direction, position, span, calcMode)
       end: hit.end
     } : hit, direction === 'left' ? ctx.left.slice().reverse() : ctx.right, direction, boundary, Infinity);
   const chosen = position === 'all' ? list.slice(0, span) : [list[Number(position) - 1]].filter(Boolean),
-    _b0=boundary==='line'?row.sentStart:row.matchStart-hit.start,_at=L=>{L.length&&_wbcaCollU.set(row,L.map(u=>({a:_b0+u.start,b:_b0+u.end,from:u.from,to:u.to})));return L.length>0;}/* R141 L7: the places */,_cs=typeof collocateData!=='undefined'&&collocateData&&collocateData.ci===false&&!/^(pos|usas)_/.test(calcMode),_nz=v=>{const x=wbcaLexNormalize(v);return _cs?x:x.toLowerCase();}/* R141 L7: upper / lower case as the table */,want=_nz(word);
+    _b0=row.matchStart-hit.start,_at=L=>{L.length&&_wbcaCollU.set(row,L.map(u=>({a:_b0+u.start,b:_b0+u.end,from:u.from,to:u.to})));return L.length>0;}/* R141 L7: the places */,_cs=typeof collocateData!=='undefined'&&collocateData&&collocateData.ci===false&&!/^(pos|usas)_/.test(calcMode),_nz=v=>{const x=wbcaLexNormalize(v);return _cs?x:x.toLowerCase();}/* R141 L7: upper / lower case as the table */,want=_nz(word);
   return _at(chosen.filter(u=>{const value=calcMode==='pos_simple' || calcMode === 'pos_detailed' ? wbcaUnitPosTag(tokens, u, calcMode === 'pos_simple' ? 'poss' : 'posd') : u.value;
     return _nz(value||'')===want;}));
 }
@@ -4695,29 +4712,19 @@ function wbcaKwicDisplayItems(row, file, viewMode) {
     to: String(tokens[row.matchEnd - row.sentStart - 1]?.word || '').length
   };
   const _rs = [row._lexRest && row._lexRest[0] != null ? { start: row._lexRest[0], end: row._lexRest[0], to: null } : null, row._lexRest && row._lexRest[1] != null ? { start: row._lexRest[1], end: row._lexRest[1], from: 0 } : null];      /* R142: the rest of the word that holds the hit */
-  const punct = s => ({
-    text: s,
-    lemma: s,
-    isPunct: true,
-    tok: {
-      word: s
-    }
-  });
+  const punct=(s,a,b)=>({text:s,lemma:s,isPunct:true,tok:{word:s},gap:a&&b?[a.end,b.start]:null});
   const side = (units, left) => {
     const out = [];
     let prev = left ? null : node;
     for (const u of units) {
-      const g = wbcaNumDisplay(rawGap(prev, u));
-      if (g) out.push(punct(g));
+      const g=wbcaNumDisplay(rawGap(prev,u));if(g)out.push(punct(g,prev,u));
       out.push(item(u));
       prev = u;
     }
     if (left) {
-      const g = wbcaNumDisplay(rawGap(prev || _rs[0], node));
-      if (g) out.push(punct(g));
+      const g=wbcaNumDisplay(rawGap(prev||_rs[0],node));if(g)out.push(punct(g,prev||_rs[0],node));
     } else if (!units.length && _rs[1]) {
-      const g = wbcaNumDisplay(rawGap(node, _rs[1]));
-      if (g) out.push(punct(g));
+      const g=wbcaNumDisplay(rawGap(node,_rs[1]));if(g)out.push(punct(g,node,_rs[1]));
     }      /* R142 */
     return out;
   };
@@ -4943,19 +4950,12 @@ function wbcaComputeCommonCollocates(advanced = false, fromKwic = false) {
     for (const sent of wbcaCollocateWindowSegments(file, boundary)) {
       const tokens = sent.whole ? file.tokens : file.tokens.slice(sent.tokenStart, sent.tokenEnd);
       const annotation = advanced || false || type.startsWith('pos');
-      const hits = fromKwic ? (kwicByFile.get(String(file.id)) || []).filter(row => boundary === 'line' ? row.sentStart === sent.tokenStart && row.sentEnd === sent.tokenEnd : row.matchStart >= sent.tokenStart && row.matchEnd <= sent.tokenEnd).map(row => {
+      const hits = fromKwic ? (kwicByFile.get(String(file.id)) || []).filter(row=>row.matchStart>=sent.tokenStart&&row.matchEnd<=sent.tokenEnd).map(row => {
         const h = {
           ...row._lexHit,
           start: row.matchStart - sent.tokenStart,
           end: row.matchEnd - sent.tokenStart,
-          _row: row
-        };
-        if (boundary !== 'line') {
-          delete h.lexStart;
-          delete h.lexEnd;
-        }
-        return h;
-      }) : (annotation ? wbcaAnnotationHits(tokens, node, type, 'collocate', ci, adv, search) : wbcaLexicalHits(tokens, node, type, search, ci, !annotation && _wbcaRxSpanOn(type, search, node) /* 16 (round 19) */)).filter(h => _wbcaKwicHitOk(file,sent.tokenStart+h.start,sent.tokenStart+h.end,!!adv,h));
+          _row:row};delete h.lexStart;delete h.lexEnd;return h;}) : (annotation ? wbcaAnnotationHits(tokens, node, type, 'collocate', ci, adv, search) : wbcaLexicalHits(tokens, node, type, search, ci, !annotation && _wbcaRxSpanOn(type, search, node) /* 16 (round 19) */)).filter(h => _wbcaKwicHitOk(file,sent.tokenStart+h.start,sent.tokenStart+h.end,false,h));
       const seenU = new Map();
       for (const hit of hits) {
         const hitT = hit._row ? ['target', 'T', 'T/R'].includes(hit._row.side) : t,
@@ -5822,7 +5822,7 @@ function wbcaExportIsCountHeader(header) {
 }
 function wbcaExportIsBoundedHeader(header) {
   const h = String(header || "").trim().toLowerCase();
-  return /^(p\b|p |.*_p$|.*p-value.*|dice|cosine|csm|range_[tr]|juilland_[tr]|dp_[tr]|dp_norm_[tr]|carrol_[tr]|rosengren_[tr])/.test(h);
+  return /^(p\b|p |.*_p$|.*p-value.*|dice|cosine|csm|range_[tr]|juilland_[tr]|dp_[tr]|dp_norm_[tr]|carroll?_[tr]|rosengren_[tr])/.test(h);
 }
 function wbcaExportFormatNumber(n, header, style) {
   if (!Number.isFinite(n)) return "";
@@ -6474,7 +6474,7 @@ function tableToTsv(tableEl, opts) {
       if (cell.classList && (cell.classList.contains("hf-del-col") || cell.classList.contains("wbca-del-col"))) continue;
       if (cell.querySelector && cell.querySelector(".hf-del-chk, .key-del-chk")) continue;
       const colIdx = visibleColIdx++;
-      let text = (cell.textContent || "").replace(/\r?\n/g, " ").replace(/\t/g, " ").trim(),
+      let text = wbcaCellRaw(cell).replace(/\r?\n/g, " ").replace(/\t/g, " ").trim(),
         dimmed = false;
       "TH" === cell.tagName && (text = text.replace(/[⇅↑↓◀▶▲▼↕]/g, "").trim());
       if ("TD" === cell.tagName) if (cell.dataset && "0" === cell.dataset.filterPass) dimmed = true;else if (_k8bCellFails(cell)) dimmed = true;else {
@@ -6666,7 +6666,7 @@ function parseCorpus(mode, fileContents, tokenizeOptions) {
     files: Object.create(null),
     folders: Object.create(null)
   };
-  "plain" === mode && tokenizeOptions && (tokenizeOptions.mergeShortLines || tokenizeOptions.japaneseMode) && (result._wbSentSplit = !0);
+  result._wbMergeRead=!!(tokenizeOptions&&tokenizeOptions.mergeShortLines);"plain" === mode && tokenizeOptions && (tokenizeOptions.mergeShortLines || tokenizeOptions.japaneseMode) && (result._wbSentSplit = !0);
   tokenizeOptions && tokenizeOptions.japaneseMode && (result._wbJaRun = !0);   /* 17: _wbcaJaRunMarksAll */
   result._wbJaRun && (result._wbAbL = wbcaAbbrListKeys());      /* R140 */
   fileIdCounter = 1;
@@ -6895,7 +6895,7 @@ function* _wbcaParseCorpusSteps(mode, fileContents, tokenizeOptions, tick) {
     files: Object.create(null),
     folders: Object.create(null)
   };
-  "plain" === mode && tokenizeOptions && (tokenizeOptions.mergeShortLines || tokenizeOptions.japaneseMode) && (result._wbSentSplit = !0);
+  result._wbMergeRead=!!(tokenizeOptions&&tokenizeOptions.mergeShortLines);"plain" === mode && tokenizeOptions && (tokenizeOptions.mergeShortLines || tokenizeOptions.japaneseMode) && (result._wbSentSplit = !0);
   tokenizeOptions && tokenizeOptions.japaneseMode && (result._wbJaRun = !0);   /* 17: _wbcaJaRunMarksAll */
   result._wbJaRun && (result._wbAbL = wbcaAbbrListKeys());      /* R140 */
   fileIdCounter = 1;
@@ -7454,13 +7454,13 @@ async function renderFolderSelection() {
         maxVal = fileTokenCounts[0],
         sumTokens = 0;
       for (const v of fileTokenCounts) v < minVal && (minVal = v), v > maxVal && (maxVal = v), sumTokens += v;
-      minTokens = String(minVal), maxTokens = String(maxVal), meanTokens = (sumTokens / fileTokenCounts.length).toFixed(2);
+      minTokens = String(minVal), maxTokens = String(maxVal), meanTokens = (sumTokens / fileTokenCounts.length).wbC(2);
       const sortedTok = [...fileTokenCounts].sort((a, b) => a - b),
         mid = Math.floor(sortedTok.length / 2);
-      medianTokens = (sortedTok.length % 2 == 1 ? sortedTok[mid] : (sortedTok[mid - 1] + sortedTok[mid]) / 2).toFixed(2);
+      medianTokens = (sortedTok.length % 2 == 1 ? sortedTok[mid] : (sortedTok[mid - 1] + sortedTok[mid]) / 2).wbC(2);
     }
     const typeCount = typeSet.size,
-      ttr = tokenCount > 0 ? (typeCount / tokenCount).toFixed(4) : "-";
+      ttr = tokenCount > 0 ? (typeCount / tokenCount).wbC(4) : "-";
     let sttr = null,
       mattr = null,
       hdd = null,
@@ -7499,9 +7499,9 @@ async function renderFolderSelection() {
       wMax = _statsMax(_wL),
       wMedian = _wbcaCountMedian(_wL),
       wStdev = _statsStdev(_wL),
-      fmt = (v, d) => null == v ? "-" : "number" == typeof v ? v.toFixed(d) : v;
+      fmt = (v, d) => null == v ? "-" : "number" == typeof v ? v.wbC(d) : v;
     let lemmaTypeCount = lemmaTypeSet.size,
-      lemmaTtr = lemmaTokenCount > 0 ? (lemmaTypeCount / lemmaTokenCount).toFixed(4) : "-";
+      lemmaTtr = lemmaTokenCount > 0 ? (lemmaTypeCount / lemmaTokenCount).wbC(4) : "-";
     isTagged || (lemmaTokenCount = 0, lemmaTypeCount = 0, lemmaTtr = "-");
     const checkedT = !_isAllRow && targetFolders.has(folder) ? "checked" : "",
       checkedR = !_isAllRow && referenceFolders.has(folder) ? "checked" : "";
@@ -7620,8 +7620,8 @@ function _renderTagDistributionSection(d){const otherLabel=d.otherLabel||"Show n
 function _wireTagDistributionEvents(d){const sec=document.getElementById(d.id);if(!sec)return;const rerender=()=>_renderTagDistributionTable(d,sec);{const _os=sec.querySelector(".td-others-select");_os&&_os.addEventListener("change",()=>{sec.setAttribute("data-others",_os.value),_wbcaTdOthersUi(sec),rerender()});const _oc=sec.querySelector(".td-others-settings");_oc&&_oc.addEventListener("change",()=>{sec.setAttribute("data-others-settings",_oc.checked?"1":"0"),rerender()});_wbcaTdOthersUi(sec)}sec.querySelectorAll(".td-value-select, .td-orient-select, .td-biber-select, .td-topn-select").forEach(sel=>{sel.addEventListener("change",()=>{const vSel=sec.querySelector(".td-value-select"),oSel=sec.querySelector(".td-orient-select"),bSel=sec.querySelector(".td-biber-select"),nSel=sec.querySelector(".td-topn-select");vSel&&sec.setAttribute("data-value",vSel.value),oSel&&sec.setAttribute("data-orientation",oSel.value),bSel&&sec.setAttribute("data-biber-filter",bSel.value),nSel&&sec.setAttribute("data-top-n",nSel.value),nSel&&(sel===nSel||sel===bSel)&&sec.setAttribute("data-hidden-tags",""),rerender()})});const otherChk=sec.querySelector(".td-other-toggle");otherChk&&otherChk.addEventListener("change",()=>{sec.setAttribute("data-show-other",otherChk.checked?"1":"0"),sec.setAttribute("data-hidden-tags",""),rerender()});const punctChk=sec.querySelector(".td-punct-toggle");punctChk&&punctChk.addEventListener("change",()=>{sec.setAttribute("data-exclude-punct",punctChk.checked?"1":"0"),rerender()});const selAllBtn=sec.querySelector(".td-tagchk-all"),selNoneBtn=sec.querySelector(".td-tagchk-none");selAllBtn&&selAllBtn.addEventListener("click",()=>{sec.setAttribute("data-hidden-tags",""),rerender()}),selNoneBtn&&selNoneBtn.addEventListener("click",()=>{const cands=_getCandidateTagsForSection(d,sec);sec.setAttribute("data-hidden-tags",_wbcaHidStr(cands)),rerender()});const copyBtn=sec.querySelector(".td-copy-btn"),excelBtn=sec.querySelector(".td-excel-btn"),csvBtn=sec.querySelector(".td-csv-btn");copyBtn&&copyBtn.addEventListener("click",()=>_exportTagDistribution(d,sec,"copy")),excelBtn&&excelBtn.addEventListener("click",()=>_exportTagDistribution(d,sec,"excel")),csvBtn&&csvBtn.addEventListener("click",()=>_exportTagDistribution(d,sec,"csv"));const mCopyBtn=sec.querySelector(".td-merge-copy-btn"),mExcelBtn=sec.querySelector(".td-merge-excel-btn"),mCsvBtn=sec.querySelector(".td-merge-csv-btn");mCopyBtn&&mCopyBtn.addEventListener("click",()=>_exportTagDistribution(d,sec,"copy",!0)),mExcelBtn&&mExcelBtn.addEventListener("click",()=>_exportTagDistribution(d,sec,"excel",!0)),mCsvBtn&&mCsvBtn.addEventListener("click",()=>_exportTagDistribution(d,sec,"csv",!0)),(()=>{const _det=sec.closest("details"),_doR=()=>{sec._tdRendered=!0,rerender();try{"function"==typeof _viz3bRender&&_viz3bRender(d,sec)}catch(e){}};!_det||_det.open?_doR():_det.addEventListener("toggle",()=>{_det.open&&!sec._tdRendered&&_doR()})})()}
 function _getCandidateTagsForSection(d,sec){const excludePunct="1"===sec.getAttribute("data-exclude-punct"),dist=_computeTagDistribution(_wbcaTdKind(d,sec),excludePunct);if(!dist)return[];let tags=dist.tags;return d.hasBiberToggle&&"96"===sec.getAttribute("data-biber-filter")&&(tags=tags.filter(t=>(BIBER_PLUS_96.has(t)||t===WBCA_TD_NOTAG))),d.hasOtherToggle&&d.standardSet&&"0"===sec.getAttribute("data-show-other")&&(tags=tags.filter(t=>(d.standardSet.has(t)||t===WBCA_TD_NOTAG))),"tagDistMfte"===d.id&&"0"!==sec.getAttribute("data-show-other")&&"function"==typeof window.wbcaMfteCompositeUses&&(tags=tags.filter(t=>(window.wbcaMfteCompositeUses(t)||t===WBCA_TD_NOTAG))),tags}
 function _renderTagDistributionTable(d,sec){const wrap=sec.querySelector(".td-table-wrap");if(!wrap)return;const excludePunct="1"===sec.getAttribute("data-exclude-punct"),dist=_computeTagDistribution(_wbcaTdKind(d,sec),excludePunct);if(!dist)return void(wrap.innerHTML='<div class="text-xs">No data.</div>');let tags=dist.tags;d.hasBiberToggle&&"96"===sec.getAttribute("data-biber-filter")&&(tags=tags.filter(t=>(BIBER_PLUS_96.has(t)||t===WBCA_TD_NOTAG))),d.hasOtherToggle&&d.standardSet&&"0"===sec.getAttribute("data-show-other")&&(tags=tags.filter(t=>(d.standardSet.has(t)||t===WBCA_TD_NOTAG))),"tagDistMfte"===d.id&&"0"!==sec.getAttribute("data-show-other")&&"function"==typeof window.wbcaMfteCompositeUses&&(tags=tags.filter(t=>(window.wbcaMfteCompositeUses(t)||t===WBCA_TD_NOTAG)));const topNRaw=sec.getAttribute("data-top-n")||"all",topN="all"===topNRaw?null:parseInt(topNRaw,10);if(topN&&topN>0&&tags.length>topN){const sortedByFreq=tags.slice().sort((a,b)=>(dist.freq.__total__[b]||0)-(dist.freq.__total__[a]||0)),keep=new Set(sortedByFreq.slice(0,topN));tags=tags.filter(t=>keep.has(t))}const hidden=new Set(_wbcaHidGet(sec));const _cand=tags;_renderTagChecklist(sec,tags,hidden),hidden.size>0&&(tags=tags.filter(t=>!hidden.has(t)));const folders=dist.folders,valueMode=sec.getAttribute("data-value")||"count",orientation=sec.getAttribute("data-orientation")||"rowsFolders";if(0===tags.length)return void(wrap.innerHTML='<div class="text-xs" style="color:#6b7280;">No tags to display (all hidden, or no data).</div>');if(0===folders.length)return void(wrap.innerHTML='<div class="text-xs" style="color:#6b7280;">No folders.</div>');const _real=tags,_oth=_wbcaTdOthers(sec,dist,_real,_cand);_oth&&(tags=tags.concat([_oth]));const tableId=d.id+"Table";wrap.innerHTML=_tagDistTableHTML({tableId,dist,tags,folders,valueMode,orientation,others:_oth});try{const tableEl=wrap.querySelector("table");tableEl&&"function"==typeof makeTableResizable&&makeTableResizable(tableEl)}catch(e){}const mblock=sec.querySelector(".td-merge-block"),mwrap=sec.querySelector(".td-merge-table-wrap"),mergeOn="undefined"!=typeof window&&window.WBCA_MERGE&&"merge"===window.WBCA_MERGE.mode;if(mblock&&mwrap)if(mergeOn){const mdist=_computeTagDistribution(_wbcaTdKind(d,sec),excludePunct,!0);_oth&&mdist&&_wbcaTdOthers(sec,mdist,_real,_cand,_oth);if(mdist&&mdist.folders&&mdist.folders.length){mwrap.innerHTML=_tagDistTableHTML({tableId:d.id+"MergeTable",dist:mdist,tags,folders:mdist.folders,valueMode,orientation,others:_oth});try{const mtbl=mwrap.querySelector("table");mtbl&&"function"==typeof makeTableResizable&&makeTableResizable(mtbl)}catch(e){}mblock.style.display=""}else mwrap.innerHTML='<div class="text-xs" style="color:#6b7280;">No merged groups to display.</div>',mblock.style.display=""}else mblock.style.display="none",mwrap.innerHTML="";try{if("function"==typeof _viz3bRedraw){const desc=_findTagDistDescByID(sec.id);desc&&sec.querySelector(".td-viz-host")&&_viz3bRedraw(desc,sec)}}catch(e){}}
-function _tagDistTableHTML(opts){const{tableId,dist,tags,folders,valueMode,orientation}=opts,_othL=opts.others,totalFor=folder=>(valueMode==="pmw"?dist.wordTotals:dist.totals)?.[folder]||0,cellVal=(folder,tag)=>{const c=dist.freq[folder]&&dist.freq[folder][tag]||0;if("count"===valueMode)return c;if("pmw"===valueMode){const tot=totalFor(folder);return tot?c/tot*wbcaNormBase():0}const tot=totalFor(folder);return tot?c/tot*100:0},fmt=v=>"count"===valueMode?String(v):"pmw"===valueMode?v.toFixed(1):v.toFixed(2)+"%",thStyle="padding:3px 6px; border:1px solid #e5e7eb; text-align:right; background:#f3f4f6; white-space:nowrap; position:relative;",thLeft="padding:3px 6px; border:1px solid #e5e7eb; text-align:left;  background:#f3f4f6; white-space:nowrap; position:relative;",tdStyle="padding:3px 6px; border:1px solid #e5e7eb; text-align:right; white-space:nowrap;",tdLeft="padding:3px 6px; border:1px solid #e5e7eb; text-align:left;  white-space:nowrap; font-weight:600;";let dataColCount="rowsFolders"===orientation?tags.length:folders.length,colgroupHtml='<colgroup><col style="min-width:160px;">';for(let i=0;i<dataColCount;i++)colgroupHtml+='<col style="min-width:60px;">';colgroupHtml+='<col style="min-width:80px;"></colgroup>';let html='<table id="'+tableId+'" style="border-collapse:collapse; font-size:0.76rem; table-layout:auto;">'+colgroupHtml;if("rowsFolders"===orientation){html+='<thead><tr><th style="'+thLeft+'">Folder</th>';for(const t of tags)html+=`<th style="${thStyle}" title="${escapeHtml(t)}">${(null!=_othL&&t===_othL||t===WBCA_TD_NOTAG)?escapeHtml(t):wbcaBiberLabelHtml(t,/Mfte/.test(tableId)?"biber_tag_mfte":/Biber/.test(tableId)?"biber_tag":window.wbcaTagNames&&window.wbcaTagNames.ftOfTable?window.wbcaTagNames.ftOfTable(tableId):"")}</th>`;html+=`<th style="${thStyle}">Total</th></tr></thead><tbody>`;for(const folder of folders){html+=`<tr><td style="${tdLeft}" title="${escapeHtml(folder)}">${escapeHtml(folder)}</td>`;for(const t of tags)html+=`<td style="${tdStyle}">${fmt(cellVal(folder,t))}</td>`;const totRow="count"===valueMode?tags.reduce((s,t)=>s+(dist.freq[folder]&&dist.freq[folder][t]||0),0):totalFor(folder);html+=`<td style="${tdStyle}; font-weight:600;">${"count"===valueMode?totRow:totRow+(valueMode==="pmw"||_wbcaTdWords(String(tableId).replace(/(Merge)?Table$/,""))?" words":" tokens")}</td></tr>`}html+="</tbody>"}else{html+='<thead><tr><th style="'+thLeft+'">Tag</th>';for(const folder of folders)html+=`<th style="${thStyle}" title="${escapeHtml(folder)}">${escapeHtml(folder)}</th>`;html+=`<th style="${thStyle}">Total</th></tr></thead><tbody>`;for(const t of tags){html+=`<tr><td style="${tdLeft}" title="${escapeHtml(t)}">${(null!=_othL&&t===_othL||t===WBCA_TD_NOTAG)?escapeHtml(t):wbcaBiberLabelHtml(t,/Mfte/.test(tableId)?"biber_tag_mfte":/Biber/.test(tableId)?"biber_tag":window.wbcaTagNames&&window.wbcaTagNames.ftOfTable?window.wbcaTagNames.ftOfTable(tableId):"")}</td>`;for(const folder of folders)html+=`<td style="${tdStyle}">${fmt(cellVal(folder,t))}</td>`;html+=`<td style="${tdStyle}; font-weight:600;">${("count"===valueMode?dist.freq.__total__[t]||0:null)??"-"}</td></tr>`}html+="</tbody>"}return html+="</table>",html}
-function _buildTagDistributionMatrix(d,sec,useMerge){const excludePunct="1"===sec.getAttribute("data-exclude-punct"),dist=_computeTagDistribution(_wbcaTdKind(d,sec),excludePunct,!0===useMerge);if(!dist)return null;let tags=dist.tags;d.hasBiberToggle&&"96"===sec.getAttribute("data-biber-filter")&&(tags=tags.filter(t=>(BIBER_PLUS_96.has(t)||t===WBCA_TD_NOTAG))),d.hasOtherToggle&&d.standardSet&&"0"===sec.getAttribute("data-show-other")&&(tags=tags.filter(t=>(d.standardSet.has(t)||t===WBCA_TD_NOTAG))),"tagDistMfte"===d.id&&"0"!==sec.getAttribute("data-show-other")&&"function"==typeof window.wbcaMfteCompositeUses&&(tags=tags.filter(t=>(window.wbcaMfteCompositeUses(t)||t===WBCA_TD_NOTAG)));const topNRaw=sec.getAttribute("data-top-n")||"all",topN="all"===topNRaw?null:parseInt(topNRaw,10);if(topN&&topN>0&&tags.length>topN){const sortedByFreq=tags.slice().sort((a,b)=>(dist.freq.__total__[b]||0)-(dist.freq.__total__[a]||0)),keep=new Set(sortedByFreq.slice(0,topN));tags=tags.filter(t=>keep.has(t))}const hidden=new Set(_wbcaHidGet(sec)),_cand=tags;hidden.size>0&&(tags=tags.filter(t=>!hidden.has(t)));{const _oth=_wbcaTdOthers(sec,dist,tags,_cand);_oth&&(tags=tags.concat([_oth]))}const folders=dist.folders,valueMode=sec.getAttribute("data-value")||"count",orientation=sec.getAttribute("data-orientation")||"rowsFolders",totalFor=folder=>(valueMode==="pmw"?dist.wordTotals:dist.totals)?.[folder]||0,cellVal=(folder,tag)=>{const c=dist.freq[folder]&&dist.freq[folder][tag]||0;if("count"===valueMode)return c;const tot=totalFor(folder);return 0===tot?0:"pmw"===valueMode?+(c/tot*wbcaNormBase()).toFixed(2):+(c/tot*100).toFixed(4)},rows=[];if("rowsFolders"===orientation){rows.push(["Folder",...tags,"count"===valueMode?"Total":("pmw"===valueMode||_wbcaTdWords(d.id))&&!/^tagDist(UDPOS|XPOS)$/.test(d.id)?"Total (words)":"Total (tokens)"]);for(const folder of folders){const row=[folder];for(const t of tags)row.push(cellVal(folder,t));const totRow="count"===valueMode?tags.reduce((s,t)=>s+(dist.freq[folder]&&dist.freq[folder][t]||0),0):totalFor(folder);row.push(totRow),rows.push(row)}}else{rows.push(["Tag",...folders,"Total"]);for(const t of tags){const row=[t];for(const folder of folders)row.push(cellVal(folder,t));const totRow="count"===valueMode?dist.freq.__total__[t]||0:"";row.push(totRow),rows.push(row)}}return{rows,valueMode,orientation}}
+function _tagDistTableHTML(opts){const{tableId,dist,tags,folders,valueMode,orientation}=opts,_othL=opts.others,totalFor=folder=>(valueMode==="pmw"?dist.wordTotals:dist.totals)?.[folder]||0,cellVal=(folder,tag)=>{const c=dist.freq[folder]&&dist.freq[folder][tag]||0;if("count"===valueMode)return c;if("pmw"===valueMode){const tot=totalFor(folder);return tot?c/tot*wbcaNormBase():0}const tot=totalFor(folder);return tot?c/tot*100:0},fmt=v=>"count"===valueMode?String(v):"pmw"===valueMode?v.wbC(1):v.wbC(2)+"%",thStyle="padding:3px 6px; border:1px solid #e5e7eb; text-align:right; background:#f3f4f6; white-space:nowrap; position:relative;",thLeft="padding:3px 6px; border:1px solid #e5e7eb; text-align:left;  background:#f3f4f6; white-space:nowrap; position:relative;",tdStyle="padding:3px 6px; border:1px solid #e5e7eb; text-align:right; white-space:nowrap;",tdLeft="padding:3px 6px; border:1px solid #e5e7eb; text-align:left;  white-space:nowrap; font-weight:600;";let dataColCount="rowsFolders"===orientation?tags.length:folders.length,colgroupHtml='<colgroup><col style="min-width:160px;">';for(let i=0;i<dataColCount;i++)colgroupHtml+='<col style="min-width:60px;">';colgroupHtml+='<col style="min-width:80px;"></colgroup>';let html='<table id="'+tableId+'" style="border-collapse:collapse; font-size:0.76rem; table-layout:auto;">'+colgroupHtml;if("rowsFolders"===orientation){html+='<thead><tr><th style="'+thLeft+'">Folder</th>';for(const t of tags)html+=`<th style="${thStyle}" title="${escapeHtml(t)}">${(null!=_othL&&t===_othL||t===WBCA_TD_NOTAG)?escapeHtml(t):wbcaBiberLabelHtml(t,/Mfte/.test(tableId)?"biber_tag_mfte":/Biber/.test(tableId)?"biber_tag":window.wbcaTagNames&&window.wbcaTagNames.ftOfTable?window.wbcaTagNames.ftOfTable(tableId):"")}</th>`;html+=`<th style="${thStyle}">Total</th></tr></thead><tbody>`;for(const folder of folders){html+=`<tr><td style="${tdLeft}" title="${escapeHtml(folder)}">${escapeHtml(folder)}</td>`;for(const t of tags)html+=`<td style="${tdStyle}">${fmt(cellVal(folder,t))}</td>`;const totRow="count"===valueMode?tags.reduce((s,t)=>s+(dist.freq[folder]&&dist.freq[folder][t]||0),0):totalFor(folder);html+=`<td style="${tdStyle}; font-weight:600;">${"count"===valueMode?totRow:totRow+(valueMode==="pmw"||_wbcaTdWords(String(tableId).replace(/(Merge)?Table$/,""))?" words":" tokens")}</td></tr>`}html+="</tbody>"}else{html+='<thead><tr><th style="'+thLeft+'">Tag</th>';for(const folder of folders)html+=`<th style="${thStyle}" title="${escapeHtml(folder)}">${escapeHtml(folder)}</th>`;html+=`<th style="${thStyle}">Total</th></tr></thead><tbody>`;for(const t of tags){html+=`<tr><td style="${tdLeft}" title="${escapeHtml(t)}">${(null!=_othL&&t===_othL||t===WBCA_TD_NOTAG)?escapeHtml(t):wbcaBiberLabelHtml(t,/Mfte/.test(tableId)?"biber_tag_mfte":/Biber/.test(tableId)?"biber_tag":window.wbcaTagNames&&window.wbcaTagNames.ftOfTable?window.wbcaTagNames.ftOfTable(tableId):"")}</td>`;for(const folder of folders)html+=`<td style="${tdStyle}">${fmt(cellVal(folder,t))}</td>`;html+=`<td style="${tdStyle}; font-weight:600;">${("count"===valueMode?dist.freq.__total__[t]||0:null)??"-"}</td></tr>`}html+="</tbody>"}return html+="</table>",html}
+function _buildTagDistributionMatrix(d,sec,useMerge){const excludePunct="1"===sec.getAttribute("data-exclude-punct"),dist=_computeTagDistribution(_wbcaTdKind(d,sec),excludePunct,!0===useMerge);if(!dist)return null;let tags=dist.tags;d.hasBiberToggle&&"96"===sec.getAttribute("data-biber-filter")&&(tags=tags.filter(t=>(BIBER_PLUS_96.has(t)||t===WBCA_TD_NOTAG))),d.hasOtherToggle&&d.standardSet&&"0"===sec.getAttribute("data-show-other")&&(tags=tags.filter(t=>(d.standardSet.has(t)||t===WBCA_TD_NOTAG))),"tagDistMfte"===d.id&&"0"!==sec.getAttribute("data-show-other")&&"function"==typeof window.wbcaMfteCompositeUses&&(tags=tags.filter(t=>(window.wbcaMfteCompositeUses(t)||t===WBCA_TD_NOTAG)));const topNRaw=sec.getAttribute("data-top-n")||"all",topN="all"===topNRaw?null:parseInt(topNRaw,10);if(topN&&topN>0&&tags.length>topN){const sortedByFreq=tags.slice().sort((a,b)=>(dist.freq.__total__[b]||0)-(dist.freq.__total__[a]||0)),keep=new Set(sortedByFreq.slice(0,topN));tags=tags.filter(t=>keep.has(t))}const hidden=new Set(_wbcaHidGet(sec)),_cand=tags;hidden.size>0&&(tags=tags.filter(t=>!hidden.has(t)));{const _oth=_wbcaTdOthers(sec,dist,tags,_cand);_oth&&(tags=tags.concat([_oth]))}const folders=dist.folders,valueMode=sec.getAttribute("data-value")||"count",orientation=sec.getAttribute("data-orientation")||"rowsFolders",totalFor=folder=>(valueMode==="pmw"?dist.wordTotals:dist.totals)?.[folder]||0,cellVal=(folder,tag)=>{const c=dist.freq[folder]&&dist.freq[folder][tag]||0;if("count"===valueMode)return c;const tot=totalFor(folder);return 0===tot?0:"pmw"===valueMode?+(c/tot*wbcaNormBase()).wbN():+(c/tot*100).wbN()},rows=[];if("rowsFolders"===orientation){rows.push(["Folder",...tags,"count"===valueMode?"Total":("pmw"===valueMode||_wbcaTdWords(d.id))&&!/^tagDist(UDPOS|XPOS)$/.test(d.id)?"Total (words)":"Total (tokens)"]);for(const folder of folders){const row=[folder];for(const t of tags)row.push(cellVal(folder,t));const totRow="count"===valueMode?tags.reduce((s,t)=>s+(dist.freq[folder]&&dist.freq[folder][t]||0),0):totalFor(folder);row.push(totRow),rows.push(row)}}else{rows.push(["Tag",...folders,"Total"]);for(const t of tags){const row=[t];for(const folder of folders)row.push(cellVal(folder,t));const totRow="count"===valueMode?dist.freq.__total__[t]||0:"";row.push(totRow),rows.push(row)}}return{rows,valueMode,orientation}}
 function _exportTagDistribution(d, sec, mode, useMerge) {
   const m = _buildTagDistributionMatrix(d, sec, true === useMerge);
   if (!m) return void alert("No data to export.");
@@ -11083,10 +11083,10 @@ function _keyApplyPosFilterRowVisibility() {
     row = document.getElementById("keyPosFilterRow");
   row && (row.style.display = on ? "" : "none");
 }
-function _keyColDefs() {
-  const _N = (v, d) => null != v ? formatNumber(v, d) : "-",
-    _NN = (v, d) => null != v ? +formatNumber(v, d) : "",
-    _formatPVal = p => null != p && isFinite(p) ? p < 1e-4 ? p.toExponential(2) : formatNumber(p, 4) : "-";
+function _keyColDefs() {let _ck="";
+  const _N=(v,d)=>null!=v?formatCell(v,d,_ck) : "-",
+    _NN=(v,d)=>null!=v?wbcaRawNum(v) : "",
+    _formatPVal = p => null != p && isFinite(p) ? wbcaCell(p,p<1e-4?p.toExponential(2):formatNumber(p,4),"p") : "-";
   return [{
     key: "delchk",
     label: "del",
@@ -11147,8 +11147,8 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "fTPct",
     measure: "freq",
-    render: r => null != r.fTPct ? formatNumber(r.fTPct, 2) : "-",
-    exportRender: r => null != r.fTPct ? +formatNumber(r.fTPct, 2) : "",
+    render: r => null != r.fTPct ? formatCell(r.fTPct, 2) : "-",
+    exportRender: r => null != r.fTPct ? wbcaRawNum(r.fTPct) : "",
     sortVal: r => r.fTPct || 0
   }, {
     key: "cumTPct",
@@ -11157,8 +11157,8 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "cumTPct",
     measure: "freq",
-    render: r => null != r.cumTPct ? formatNumber(r.cumTPct, 2) : "-",
-    exportRender: r => null != r.cumTPct ? +formatNumber(r.cumTPct, 2) : "",
+    render: r => null != r.cumTPct ? formatCell(r.cumTPct, 2) : "-",
+    exportRender: r => null != r.cumTPct ? wbcaRawNum(r.cumTPct) : "",
     sortVal: r => r.cumTPct || 0
   }, {
     key: "normT",
@@ -11167,7 +11167,7 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "normT",
     measure: "freq",
-    render: r => formatNumber(wbcaPm(r.normT), 2),
+    render: r => formatCell(wbcaPm(r.normT), 2),
     exportRender: r => _NN(wbcaPm(r.normT), 2),
     sortVal: r => r.normT || 0
   }, {
@@ -11187,8 +11187,8 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "fRPct",
     measure: "freq",
-    render: r => null != r.fRPct ? formatNumber(r.fRPct, 2) : "-",
-    exportRender: r => null != r.fRPct ? +formatNumber(r.fRPct, 2) : "",
+    render: r => null != r.fRPct ? formatCell(r.fRPct, 2) : "-",
+    exportRender: r => null != r.fRPct ? wbcaRawNum(r.fRPct) : "",
     sortVal: r => r.fRPct || 0
   }, {
     key: "cumRPct",
@@ -11197,8 +11197,8 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "cumRPct",
     measure: "freq",
-    render: r => null != r.cumRPct ? formatNumber(r.cumRPct, 2) : "-",
-    exportRender: r => null != r.cumRPct ? +formatNumber(r.cumRPct, 2) : "",
+    render: r => null != r.cumRPct ? formatCell(r.cumRPct, 2) : "-",
+    exportRender: r => null != r.cumRPct ? wbcaRawNum(r.cumRPct) : "",
     sortVal: r => r.cumRPct || 0
   }, {
     key: "normR",
@@ -11207,7 +11207,7 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "normR",
     measure: "freq",
-    render: r => formatNumber(wbcaPm(r.normR), 2),
+    render: r => formatCell(wbcaPm(r.normR), 2),
     exportRender: r => _NN(wbcaPm(r.normR), 2),
     sortVal: r => r.normR || 0
   }, {
@@ -11227,8 +11227,8 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "fileTPct",
     showWhen: () => true,
-    render: r => null != r.fileTPct ? formatNumber(r.fileTPct, 2) : "-",
-    exportRender: r => null != r.fileTPct ? +formatNumber(r.fileTPct, 2) : "",
+    render: r => null != r.fileTPct ? formatCell(r.fileTPct, 2) : "-",
+    exportRender: r => null != r.fileTPct ? wbcaRawNum(r.fileTPct) : "",
     sortVal: r => r.fileTPct || 0
   }, {
     key: "fileR",
@@ -11247,8 +11247,8 @@ function _keyColDefs() {
     sortable: true,
     sortKey: "fileRPct",
     showWhen: () => true,
-    render: r => null != r.fileRPct ? formatNumber(r.fileRPct, 2) : "-",
-    exportRender: r => null != r.fileRPct ? +formatNumber(r.fileRPct, 2) : "",
+    render: r => null != r.fileRPct ? formatCell(r.fileRPct, 2) : "-",
+    exportRender: r => null != r.fileRPct ? wbcaRawNum(r.fileRPct) : "",
     sortVal: r => r.fileRPct || 0
   }, {
     key: "freqLL",
@@ -11691,8 +11691,7 @@ function _keyColDefs() {
     sortable: false,
     showWhen: () => "pframe",
     isFiller: "reference"
-  }];
-}
+  }].map(c=>{const r=c.render,k=wbcaKindOf(c.label);return k&&k!=="i"?Object.assign(c,{render:(...a)=>{_ck=k;try{return r(...a)}finally{_ck=""}}}):c;});}
 function _keySelectedMeasures() {
   const set = new Set();
   return document.querySelectorAll("#keyMeasureChecks .keyMeasureChk, #keyDispMeasureDiv .keyMeasureChk").forEach(chk => {
@@ -12329,7 +12328,7 @@ function getPosColorMap() {
     };
   return addPosition(bluePos, "#1d4ed8"), addPosition(redPos, "#dc2626"), addPosition(greenPos, "#059669"), map;
 }
-function makeKwicRow(file, sent, startIdx, endIdx, side, viewMode) {
+function makeKwicRow(file,sent,startIdx,endIdx,side,viewMode){sent=_wbcaKwicCtx(file,sent,startIdx,endIdx);/* R155 */
   const leftWidthInput = document.getElementById("kwicLeftWidth"),
     rightWidthInput = document.getElementById("kwicRightWidth");
   let L=parseInt(leftWidthInput.value,10),R=parseInt(rightWidthInput.value,10);const _pxR=_wbcaPxNow()?(_wbcaPxNow().marks||"both"):!1;
@@ -12802,12 +12801,12 @@ function* wbcaAdvancedMatches(original, matchers) {
   const file = _wbcaEnsureSents(original), tokens = file.tokens || [], n = matchers.length;
   if (!n) return;
   const boundary = document.getElementById("respectSentenceBoundary")?.checked ?? true;
-  for (const sent of file.sentences || []) {
-    for (let i = sent.tokenStart; i + n <= sent.tokenEnd; i++) {
+  for (const range of _wbcaCountSents(file)) {      /* R155: a pattern goes on into the next line where an n-gram does (1) Line breaks are boundaries) */
+    for (let i = range.tokenStart; i + n <= range.tokenEnd; i++) {
       if (!matchers.every((m, j) => m(tokens[i + j]))) continue;
       if (boundary && tokens.slice(i, i + n - 1).some(isSentenceEndingToken)) continue;
         if (boundary && typeof _wbcaStopOn === "function" && _wbcaStopOn() && (() => { for (let k = i; k < i + n; k++) { const s = _wbcaStopKind(tokens, k); if (s && (k > i && s.indexOf("b") >= 0 || k < i + n - 1 && s.indexOf("a") >= 0)) return true; } return false; })()) continue;      /* R120: Also stop at these marks */
-      yield { file, sent, start: i, end: i + n };
+      yield { file, sent: _wbcaKwicCtx(file, range, i, i + n), start: i, end: i + n };      /* the sentence(s) of the hit, as for an n-gram */
     }
   }
 }
@@ -13572,7 +13571,7 @@ function renderKwicRows() {
       _fmL = _wbcaFiltMarks(r, "left", fs),
       _fmR = _wbcaFiltMarks(r, "right", fs);
     html += `<tr data-kwic-idx="${i}">\n      <td>${i + 1}</td>\n      <td class="mono text-right"><span class="kwic-ltr">${leftTokens.map((tokItem, idx) => {
-      if (tokItem.isPunct) return escapeHtml(tokItem.text);
+      if (tokItem.isPunct) return (currentCollocateInfo&&"left"===currentCollocateInfo.direction&&_wbcaCollMark(tokItem,r)?`<span class="kwic-collocate">${escapeHtml(tokItem.text)}</span>`:escapeHtml(tokItem.text));
       let h = escapeHtml(tokItem.text);
       const posFromNode = leftPositions[idx];
       let shouldHighlight = _fmL.has(tokItem.u);/* R142 */
@@ -13593,7 +13592,7 @@ function renderKwicRows() {
       const color = posColorMap.Node;
       return color && (h = `<span style="color:${color};">${h}</span>`), h;
     }).join(" ")}</td>\n      <td class="mono">${rightTokens.map((tokItem, idx) => {
-      if (tokItem.isPunct) return escapeHtml(tokItem.text);
+      if (tokItem.isPunct) return (currentCollocateInfo&&"right"===currentCollocateInfo.direction&&_wbcaCollMark(tokItem,r)?`<span class="kwic-collocate">${escapeHtml(tokItem.text)}</span>`:escapeHtml(tokItem.text));
       let h = escapeHtml(tokItem.text);
       const posFromNode = rightPositions[idx];
       let shouldHighlight = _fmR.has(tokItem.u);/* R142 */
@@ -14182,9 +14181,9 @@ function jumpToKwicFromHfPos(word, posVal, scope, featureType, tagset) {
   } else jumpToKwicFromHf(word + "_" + posVal, scope, "wordpos_" + surfLem + "_" + simpDet);
 }
 function _hfRowHtml(i, t, r, featureType) {
-  const fmtPct = v => null == v ? "-" : v.toFixed(2),
+  const fmtPct = v => null == v ? "-" : v.wbC(2),
     fmtNum = v => v ?? "",
-    fmtNorm = v => null == v ? "" : "function" == typeof formatNumber ? formatNumber(v, 2) : v.toFixed(2),
+    fmtNorm = v => null == v ? "" : "function" == typeof formatNumber ? formatCell(v,2):v.wbC(2),
     showPos = posApplicableType(featureType),
     posCellsT = `<td class="mono text-xs hf-pos-col">${showPos && t.feature ? _hfPosCell(t.posS, t.feature, "target", featureType, "simple") : ""}</td><td class="mono text-xs hf-pos-col">${showPos && t.feature ? _hfPosCell(t.posD, t.feature, "target", featureType, "detail") : ""}</td>`,
     posCellsR = `<td class="mono text-xs hf-pos-col">${showPos && r.feature ? _hfPosCell(r.posS, r.feature, "reference", featureType, "simple") : ""}</td><td class="mono text-xs hf-pos-col">${showPos && r.feature ? _hfPosCell(r.posD, r.feature, "reference", featureType, "detail") : ""}</td>`;
@@ -14567,7 +14566,7 @@ function exportHfToExcel() {
   for (let i = 0; i < maxRows; i++) {
     const t = targetList[i] || {},
       r = refList[i] || {};
-    rows.push([t.feature ? i + 1 : "", t.feature || "", t.freq ?? "", null != t.norm ? +formatNumber(wbcaPm(t.norm), 2) : "", t.files ?? "", r.feature ? i + 1 : "", r.feature || "", r.freq ?? "", null != r.norm ? +formatNumber(wbcaPm(r.norm), 2) : "", r.files ?? ""]);
+    rows.push([t.feature ? i + 1 : "", t.feature || "", t.freq ?? "", null != t.norm ? wbcaRawNum(wbcaPm(t.norm)) : "", t.files ?? "", r.feature ? i + 1 : "", r.feature || "", r.freq ?? "", null != r.norm ? wbcaRawNum(wbcaPm(r.norm)) : "", r.files ?? ""]);
   }
   downloadExcel(rows, "High-Frequency Features", "high_frequency_features.xlsx");
 }
@@ -14824,13 +14823,13 @@ function _buildFolderSummaryRows() {
         mx = fileTokenCounts[0],
         sm = 0;
       for (const v of fileTokenCounts) v < mn && (mn = v), v > mx && (mx = v), sm += v;
-      minFileT = mn, maxFileT = mx, meanFileT = +(sm / fileTokenCounts.length).toFixed(6);
+      minFileT = mn, maxFileT = mx, meanFileT = +(sm / fileTokenCounts.length).wbN();
       const s = [...fileTokenCounts].sort((a, b) => a - b),
         mid = Math.floor(s.length / 2);
-      medianFileT = s.length % 2 == 1 ? s[mid] : +((s[mid - 1] + s[mid]) / 2).toFixed(6);
+      medianFileT = s.length % 2 == 1 ? s[mid] : +((s[mid - 1] + s[mid]) / 2).wbN();
     }
     const typeCount = typeSet.size,
-      ttr = tokenCount > 0 ? +(typeCount / tokenCount).toFixed(6) : "",
+      ttr = tokenCount > 0 ? +(typeCount / tokenCount).wbN() : "",
       sttr = computeSTTR(wordTokens, sttrW),
       mattr = computeMATTR(wordTokens, mattrW),
       hdd = computeHDD(wordTokens, 42),
@@ -14844,7 +14843,7 @@ function _buildFolderSummaryRows() {
       dugastU = computeDugastU(wordTokens),
       vocdD = computeVocdD(wordTokens),
       lexDen = isTagged ? computeLexicalDensity(posTags) : null,
-      f = (v, d) => null == v ? "" : +(+v).toFixed(d),
+      f = (v, d) => null == v ? "" : +(+v).wbN(),
       sMin = _statsMin(sentLengths),
       sMax = _statsMax(sentLengths),
       sMedian = _statsMedian(sentLengths),
@@ -14858,7 +14857,7 @@ function _buildFolderSummaryRows() {
       row = [_isAllRow ? "Σ" : idx++, _isAllRow ? "All folders" : folder, fileIds.length, sentenceCount, paragraphKnown ? paragraphCount : "", minFileT, maxFileT, medianFileT, meanFileT, tokenCount, typeCount, ttr, f(guiraudR, 4), f(cttr, 4), f(herdanC, 6), f(maas, 6), f(dugastU, 4), f(brunetW, 4), f(sttr, 6), f(mattr, 6), f(mtld, 4), f(hdd, 6), f(vocdD, 2), f(yule.K, 4), f(yule.I, 4), f(sMin, 0), f(sMax, 0), f(sMedian, 2), f(sMean, 4), f(sStdev, 4), f(wMin, 0), f(wMax, 0), f(wMedian, 2), f(wMean, 4), f(wStdev, 4)];
     if (isTagged) {
       const lemmaTypeCount = lemmaTypeSet.size,
-        lemmaTtr = lemmaTokenCount > 0 ? +(lemmaTypeCount / lemmaTokenCount).toFixed(6) : "";
+        lemmaTtr = lemmaTokenCount > 0 ? +(lemmaTypeCount / lemmaTokenCount).wbN() : "";
       row.push(lemmaTokenCount, lemmaTypeCount, lemmaTtr, f(lexDen, 6));
     }
     out.push(row);
@@ -14952,13 +14951,13 @@ function* _wbcaFolderSummarySteps(tick){let _wbF=0;const _wbN=getNumberHandlingM
         mx = fileTokenCounts[0],
         sm = 0;
       for (const v of fileTokenCounts) v < mn && (mn = v), v > mx && (mx = v), sm += v;
-      minFileT = mn, maxFileT = mx, meanFileT = +(sm / fileTokenCounts.length).toFixed(6);
+      minFileT = mn, maxFileT = mx, meanFileT = +(sm / fileTokenCounts.length).wbN();
       const s = [...fileTokenCounts].sort((a, b) => a - b),
         mid = Math.floor(s.length / 2);
-      medianFileT = s.length % 2 == 1 ? s[mid] : +((s[mid - 1] + s[mid]) / 2).toFixed(6);
+      medianFileT = s.length % 2 == 1 ? s[mid] : +((s[mid - 1] + s[mid]) / 2).wbN();
     }
     const typeCount = typeSet.size,
-      ttr = tokenCount > 0 ? +(typeCount / tokenCount).toFixed(6) : "",
+      ttr = tokenCount > 0 ? +(typeCount / tokenCount).wbN() : "",
       sttr = (yield*_wbcaFsStep(tick,()=>computeSTTR(wordTokens, sttrW),_wbF,folderNames.length+1)),
       mattr = (yield*_wbcaFsStep(tick,()=>computeMATTR(wordTokens, mattrW),_wbF,folderNames.length+1)),
       hdd = (yield*_wbcaFsStep(tick,()=>computeHDD(wordTokens, 42),_wbF,folderNames.length+1)),
@@ -14972,7 +14971,7 @@ function* _wbcaFolderSummarySteps(tick){let _wbF=0;const _wbN=getNumberHandlingM
       dugastU = (yield*_wbcaFsStep(tick,()=>computeDugastU(wordTokens),_wbF,folderNames.length+1)),
       vocdD = (yield*_wbcaFsStep(tick,()=>computeVocdD(wordTokens),_wbF,folderNames.length+1)),
       lexDen = isTagged?(yield*_wbcaFsStep(tick,()=>computeLexicalDensity(posTags),_wbF,folderNames.length+1)):null,
-      f = (v, d) => null == v ? "" : +(+v).toFixed(d),
+      f = (v, d) => null == v ? "" : +(+v).wbN(),
       sMin = (yield*_wbcaFsStep(tick,()=>_statsMin(sentLengths),_wbF,folderNames.length+1)),
       sMax = (yield*_wbcaFsStep(tick,()=>_statsMax(sentLengths),_wbF,folderNames.length+1)),
       sMedian = (yield*_wbcaFsStep(tick,()=>_statsMedian(sentLengths),_wbF,folderNames.length+1)),
@@ -14986,7 +14985,7 @@ function* _wbcaFolderSummarySteps(tick){let _wbF=0;const _wbN=getNumberHandlingM
       row = [_isAllRow ? "Σ" : idx++, _isAllRow ? "All folders" : folder, fileIds.length, sentenceCount, paragraphKnown ? paragraphCount : "", minFileT, maxFileT, medianFileT, meanFileT, tokenCount, typeCount, ttr, f(guiraudR, 4), f(cttr, 4), f(herdanC, 6), f(maas, 6), f(dugastU, 4), f(brunetW, 4), f(sttr, 6), f(mattr, 6), f(mtld, 4), f(hdd, 6), f(vocdD, 2), f(yule.K, 4), f(yule.I, 4), f(sMin, 0), f(sMax, 0), f(sMedian, 2), f(sMean, 4), f(sStdev, 4), f(wMin, 0), f(wMax, 0), f(wMedian, 2), f(wMean, 4), f(wStdev, 4)];
     if (isTagged) {
       const lemmaTypeCount = lemmaTypeSet.size,
-        lemmaTtr = lemmaTokenCount > 0 ? +(lemmaTypeCount / lemmaTokenCount).toFixed(6) : "";
+        lemmaTtr = lemmaTokenCount > 0 ? +(lemmaTypeCount / lemmaTokenCount).wbN() : "";
       row.push(lemmaTokenCount, lemmaTypeCount, lemmaTtr, f(lexDen, 6));
     }
     out.push(row);
@@ -15211,7 +15210,7 @@ function buildCollocateBox(title, freqMap, validSlots, totalHits, statType, topN
   if (!topWords.length) return '<div class="collocate-box" data-table-id="' + tableId + '"><div class="collocate-box-title">' + escapeHtml(title) + '</div><div style="padding:0.5rem; text-align:center; color:#999;">No data</div></div>';
   let out = '<div class="collocate-box" data-table-id="' + tableId + '"><div class="collocate-box-title">' + escapeHtml(title) + '</div><table><thead><tr>' + '<th class="collocate-sort-header col-rank" data-table-id="' + tableId + '" data-col="rank">#<span class="sort-icon">↕</span></th>' + '<th class="collocate-sort-header col-word" data-table-id="' + tableId + '" data-col="word">Word<span class="sort-icon">↕</span></th>' + '<th class="collocate-sort-header col-freq" data-table-id="' + tableId + '" data-col="freq">Freq<span class="sort-icon">↕</span></th>' + '<th class="collocate-sort-header col-score sorted-desc" data-table-id="' + tableId + '" data-col="stat">' + getStatLabel(statType) + '<span class="sort-icon">▼</span></th></tr></thead><tbody id="' + tableId + '-body">';
   topWords.forEach((item, index) => {
-    out += '<tr><td>' + (index + 1) + '</td><td><span class="collocate-word-link" data-word="' + escapeHtml(item.word) + '" data-scope="' + scope + '" data-direction="' + direction + '" data-position="' + position + '">' + escapeHtml(item.word) + '</span></td><td>' + item.freq + '</td><td>' + formatCollocateStat(item.stat, statType) + '</td></tr>';
+    out += '<tr><td>' + (index + 1) + '</td><td><span class="collocate-word-link" data-word="' + escapeHtml(item.word) + '" data-scope="' + scope + '" data-direction="' + direction + '" data-position="' + position + '">' + escapeHtml(item.word) + '</span></td><td>' +item.freq+'</td><td>'+collocateStatCell(item.stat,statType) + '</td></tr>';
   });
   return out + "</tbody></table></div>";
 }
@@ -15230,7 +15229,7 @@ function sortCollocateBoxTable(tableId, col) {
     if (tbody) {
       for (var topWords = wordList.slice(0, tableData.topN), scope = tableData.scope, direction = tableData.direction, position = tableData.position, statType = tableData.statType, html = "", i = 0; i < topWords.length; i++) {
         var w = topWords[i],
-          statStr = formatCollocateStat(w.stat, statType);
+          statStr=collocateStatCell(w.stat,statType);
         html += "<tr><td>" + (i + 1) + '</td><td><span class="collocate-word-link" data-word="' + escapeHtml(w.word) + '" data-scope="' + scope + '" data-direction="' + direction + '" data-position="' + position + '">' + escapeHtml(w.word) + "</span></td><td>" + w.freq + "</td><td>" + statStr + "</td></tr>";
       }
       tbody.innerHTML = html, tbody.querySelectorAll(".collocate-word-link").forEach(function (link) {
@@ -15285,7 +15284,7 @@ function _wbcaAdvKey() { try { return JSON.stringify(getKwicAdvancedTokenFilters
 /* R141 L7: the places of the clicked collocate in a line (the units that the table counted: words, lemmas, tags): row -> [{ a, b, from, to }] (tokens of the file) */
 let _wbcaCollU = new WeakMap();
 function _wbcaCollMark(it, row) {
-  const L = _wbcaCollU.get(row), u = it.u; if (!L || !u || it.isPunct) return !1; const a = row.sentStart + u.start, b = row.sentStart + u.end;
+  const L = _wbcaCollU.get(row), u = it.u; if (L && it.gap) { const a = row.sentStart + it.gap[0], b = row.sentStart + it.gap[1]; return a < b && L.some(x => x.a < b && x.b > a); } if (!L || !u || it.isPunct) return !1; const a = row.sentStart + u.start, b = row.sentStart + u.end;
   return L.some(x => x.a < b && x.b > a && !(x.b - x.a === 1 && b - a === 1 && x.to != null && u.to != null && (x.from >= u.to || x.to <= u.from)));
 }
 function setupKwicWithPosFilter(posTag, node, direction, position, calcMode, scope) {
@@ -15754,7 +15753,8 @@ function formatCollocateStat(value, statType) {
   if (statType === "fisher") return value.toFixed(2);
   if (["oddsratio", "cohend", "loglog"].includes(statType)) return Math.abs(value) >= 1e4 ? value.toExponential(2) : value.toFixed(3);
   return value.toFixed(2);
-}
+}function collocateStatCell(v,t){return wbcaCell(v,formatCollocateStat(v,t),t==="frequency"?"i":wbcaKindOf(getStatLabel(t)));}      /* R156: in a table cell */
+
 function getStatLabel(statType) {
   return {
     frequency: "Freq",
@@ -16355,13 +16355,13 @@ function renderKey8bFolderSelection() {
         maxVal = fileTokenCounts[0],
         sumTokens = 0;
       for (const v of fileTokenCounts) v < minVal && (minVal = v), v > maxVal && (maxVal = v), sumTokens += v;
-      minTokens = String(minVal), maxTokens = String(maxVal), meanTokens = (sumTokens / fileTokenCounts.length).toFixed(2);
+      minTokens = String(minVal), maxTokens = String(maxVal), meanTokens = (sumTokens / fileTokenCounts.length).wbC(2);
       const sortedCounts = [...fileTokenCounts].sort((a, b) => a - b),
         mid = Math.floor(sortedCounts.length / 2);
-      medianTokens = sortedCounts.length % 2 == 1 ? String(sortedCounts[mid]) : ((sortedCounts[mid - 1] + sortedCounts[mid]) / 2).toFixed(2);
+      medianTokens = sortedCounts.length % 2 == 1 ? String(sortedCounts[mid]) : ((sortedCounts[mid - 1] + sortedCounts[mid]) / 2).wbC(2);
     }
     const typeCount = typeSet.size,
-      ttr = tokenCount > 0 ? (typeCount / tokenCount).toFixed(4) : "-",
+      ttr = tokenCount > 0 ? (typeCount / tokenCount).wbC(4) : "-",
       _sttrW8b = _wbcaLexWin("sttrWindow", 1e3),
       _mattrW8b = _wbcaLexWin("mattrWindow", 500),
       _lex8b = _wbcaLexDivEnabled(),
@@ -16381,9 +16381,9 @@ function renderKey8bFolderSelection() {
       brunet8b = _lx8b && _lx8b.brunet,
       dugast8b = _lx8b && _lx8b.dugast,
       vocd8b = _lx8b && _lx8b.vocd,
-      _f8b = (v, d) => null == v ? "-" : "number" == typeof v ? v.toFixed(d) : v;
+      _f8b = (v, d) => null == v ? "-" : "number" == typeof v ? v.wbC(d) : v;
     let lemmaTypeCount = lemmaTypeSet.size,
-      lemmaTtr = lemmaTokenCount > 0 ? (lemmaTypeCount / lemmaTokenCount).toFixed(4) : "-";
+      lemmaTtr = lemmaTokenCount > 0 ? (lemmaTypeCount / lemmaTokenCount).wbC(4) : "-";
     isTagged || (lemmaTokenCount = 0, lemmaTypeCount = 0, lemmaTtr = "-");
     const chT = key8bTargetFolders.has(folder) ? "checked" : "",
       chR = key8bReferenceFolders.has(folder) ? "checked" : "";
@@ -16503,13 +16503,13 @@ function renderKey8aFolderSelection() {
         maxVal = fileTokenCounts[0],
         sumTokens = 0;
       for (const v of fileTokenCounts) v < minVal && (minVal = v), v > maxVal && (maxVal = v), sumTokens += v;
-      minTokens = String(minVal), maxTokens = String(maxVal), meanTokens = (sumTokens / fileTokenCounts.length).toFixed(2);
+      minTokens = String(minVal), maxTokens = String(maxVal), meanTokens = (sumTokens / fileTokenCounts.length).wbC(2);
       const sortedCounts = [...fileTokenCounts].sort((a, b) => a - b),
         mid = Math.floor(sortedCounts.length / 2);
-      medianTokens = sortedCounts.length % 2 == 1 ? String(sortedCounts[mid]) : ((sortedCounts[mid - 1] + sortedCounts[mid]) / 2).toFixed(2);
+      medianTokens = sortedCounts.length % 2 == 1 ? String(sortedCounts[mid]) : ((sortedCounts[mid - 1] + sortedCounts[mid]) / 2).wbC(2);
     }
     const typeCount = typeSet.size,
-      ttr = tokenCount > 0 ? (typeCount / tokenCount).toFixed(4) : "-",
+      ttr = tokenCount > 0 ? (typeCount / tokenCount).wbC(4) : "-",
       _sttrW8a = _wbcaLexWin("sttrWindow", 1e3),
       _mattrW8a = _wbcaLexWin("mattrWindow", 500),
       _lex8a = _wbcaLexDivEnabled(),
@@ -16529,9 +16529,9 @@ function renderKey8aFolderSelection() {
       brunet8a = _lx8a && _lx8a.brunet,
       dugast8a = _lx8a && _lx8a.dugast,
       vocd8a = _lx8a && _lx8a.vocd,
-      _f8a = (v, d) => null == v ? "-" : "number" == typeof v ? v.toFixed(d) : v;
+      _f8a = (v, d) => null == v ? "-" : "number" == typeof v ? v.wbC(d) : v;
     let lemmaTypeCount = lemmaTypeSet.size,
-      lemmaTtr = lemmaTokenCount > 0 ? (lemmaTypeCount / lemmaTokenCount).toFixed(4) : "-";
+      lemmaTtr = lemmaTokenCount > 0 ? (lemmaTypeCount / lemmaTokenCount).wbC(4) : "-";
     isTagged || (lemmaTokenCount = 0, lemmaTypeCount = 0, lemmaTtr = "-");
     const chT = targetFolders.has(folder) ? "checked" : "",
       chR = referenceFolders.has(folder) ? "checked" : "";
@@ -17092,18 +17092,18 @@ function renderKey8bTable(topN, metric, featureType, advancedStats) {
         const r = (_slicedByFolder[folder] || _sliceForTies8b(key8bAllResults[folder] || []))[rank];
         if (r) {
           const val = getKey8bMetricVal(r, metric),
-            valStr = null != val ? wbcaIsQKey(metric) ? wbcaFmtQ(val) : formatNumber(val, 2) : "—",
+            valStr=null!=val?wbcaCell(val,wbcaIsQKey(metric)?wbcaFmtQ(val):formatNumber(val,2),wbcaKindOf(metricLabel)):"—",
             tipParts = [`fT:${r.fT}`];
           for (const s of exportStats) {
             const sv = getKey8bMetricVal(r, s) ?? ("rangeR" === s ? r.rangeR : "juillandR" === s ? r.juillandR : "dpR" === s ? r.dpR : null);
             null != sv && tipParts.push(`${KEY8B_METRIC_LABELS[s]}:${wbcaIsQKey(s) ? wbcaFmtQ(sv) : formatNumber(sv, 2)}`);
           }
-          html += `<td style="padding:3px 4px; border:1px solid #ddd; text-align:center; cursor:pointer; overflow:hidden;"\n            class="k8b-cell"\n            data-folder="${escapeHtml(folder)}"\n            data-feature="${escapeHtml(r.feature)}"\n            data-ftype="${escapeHtml(featureType)}"\n            data-statval="${null != val ? val : ""}"\n            data-freqval="${null != r.fT ? r.fT : ""}"\n            data-pmwval="${null != r.normT ? wbcaPm(r.normT) : ""}"\n            title="${escapeHtml(r.feature)} | ${tipParts.join(" | ")}">\n            <span style="display:block; overflow:visible; text-overflow:clip;">${escapeHtml(r.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">${escapeHtml(metricLabel)}:${valStr}${showRawFreq && null != r.fT ? ' <span style="color:#c2410c">[fT:' + r.fT + "]</span>" : ""}${showNorm && null != r.normT ? ' <span style="color:#0ea5e9">(' + formatNumber(wbcaPm(r.normT), 1) + wbcaNormInlineS("8b") + ")</span>" : ""}${showRange && null != r.fileT ? ' <span style="color:#15803d">[range:' + r.fileT + "]</span>" : ""}</span>${window._wbca8bPosLine ? _wbca8bPosLine(r, folder) : ""}${window._wbcaPF ? _wbcaPF.cell8b(folder, r.feature) : ""}\n          </td>`;
+          html += `<td style="padding:3px 4px; border:1px solid #ddd; text-align:center; cursor:pointer; overflow:hidden;"\n            class="k8b-cell"\n            data-folder="${escapeHtml(folder)}"\n            data-feature="${escapeHtml(r.feature)}"\n            data-ftype="${escapeHtml(featureType)}"\n            data-statval="${null != val ? val : ""}"\n            data-freqval="${null != r.fT ? r.fT : ""}"\n            data-pmwval="${null != r.normT ? wbcaPm(r.normT) : ""}"\n            title="${escapeHtml(r.feature)} | ${tipParts.join(" | ")}">\n            <span style="display:block; overflow:visible; text-overflow:clip;">${escapeHtml(r.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">${escapeHtml(metricLabel)}:${valStr}${showRawFreq && null != r.fT ? ' <span style="color:#c2410c">[fT:' + r.fT + "]</span>" : ""}${showNorm && null != r.normT ? ' <span style="color:#0ea5e9">(' + formatCell(wbcaPm(r.normT), 1) + wbcaNormInlineS("8b") + ")</span>" : ""}${showRange && null != r.fileT ? ' <span style="color:#15803d">[range:' + r.fileT + "]</span>" : ""}</span>${window._wbca8bPosLine ? _wbca8bPosLine(r, folder) : ""}${window._wbcaPF ? _wbcaPF.cell8b(folder, r.feature) : ""}\n          </td>`;
         } else html += '<td style="border:1px solid #ddd;"></td>';
       }
       if (hasRef) {
         const rr = refRowsSorted[rank];
-        html += rr ? `<td data-feature="${escapeHtml(rr.feature)}" style="padding:3px 4px; border:1px solid #ddd; text-align:center; overflow:hidden; background:#eff6ff;">\n            <span style="display:block; overflow:visible; text-overflow:clip;" title="${escapeHtml(rr.feature)}">${escapeHtml(rr.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">fR:${rr.fR} (${formatNumber(wbcaPm(rr.normR), 1)}${wbcaNormInlineS("8b","R")})${showRange ? _wbca8bRefRangeHtml(rr.feature) : ""}</span>${window._wbca8bRefPosLine ? _wbca8bRefPosLine(rr.feature) : ""}${window._wbcaPF ? _wbcaPF.cell8b(_wbcaPF.REF, rr.feature) : ""}\n          </td>` : '<td style="border:1px solid #ddd; background:#eff6ff;"></td>';
+        html += rr ? `<td data-feature="${escapeHtml(rr.feature)}" style="padding:3px 4px; border:1px solid #ddd; text-align:center; overflow:hidden; background:#eff6ff;">\n            <span style="display:block; overflow:visible; text-overflow:clip;" title="${escapeHtml(rr.feature)}">${escapeHtml(rr.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">fR:${rr.fR} (${formatCell(wbcaPm(rr.normR),1)}${wbcaNormInlineS("8b","R")})${showRange ? _wbca8bRefRangeHtml(rr.feature) : ""}</span>${window._wbca8bRefPosLine ? _wbca8bRefPosLine(rr.feature) : ""}${window._wbcaPF ? _wbcaPF.cell8b(_wbcaPF.REF, rr.feature) : ""}\n          </td>` : '<td style="border:1px solid #ddd; background:#eff6ff;"></td>';
       }
       html += "</tr>";
     }
@@ -17121,13 +17121,13 @@ function renderKey8bTable(topN, metric, featureType, advancedStats) {
         const r = rows[i];
         if (r) {
           const val = getKey8bMetricVal(r, metric),
-            valStr = null != val ? wbcaIsQKey(metric) ? wbcaFmtQ(val) : formatNumber(val, 2) : "—",
+            valStr=null!=val?wbcaCell(val,wbcaIsQKey(metric)?wbcaFmtQ(val):formatNumber(val,2),wbcaKindOf(metricLabel)):"—",
             tipParts = [`fT:${r.fT}`];
           for (const s of exportStats) {
             const sv = getKey8bMetricVal(r, s) ?? ("rangeR" === s ? r.rangeR : "juillandR" === s ? r.juillandR : "dpR" === s ? r.dpR : null);
             null != sv && tipParts.push(`${KEY8B_METRIC_LABELS[s]}:${wbcaIsQKey(s) ? wbcaFmtQ(sv) : formatNumber(sv, 2)}`);
           }
-          html += `<td style="padding:3px 4px; border:1px solid #ddd; text-align:center; cursor:pointer; overflow:hidden;"\n            class="k8b-cell"\n            data-folder="${escapeHtml(folder)}"\n            data-feature="${escapeHtml(r.feature)}"\n            data-ftype="${escapeHtml(featureType)}"\n            data-statval="${null != val ? val : ""}"\n            data-freqval="${null != r.fT ? r.fT : ""}"\n            data-pmwval="${null != r.normT ? wbcaPm(r.normT) : ""}"\n            title="${escapeHtml(r.feature)} | ${tipParts.join(" | ")}">\n            <span style="display:block; overflow:visible; text-overflow:clip;">${escapeHtml(r.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">${escapeHtml(metricLabel)}:${valStr}${showRawFreq && null != r.fT ? ' <span style="color:#c2410c">[fT:' + r.fT + "]</span>" : ""}${showNorm && null != r.normT ? ' <span style="color:#0ea5e9">(' + formatNumber(wbcaPm(r.normT), 1) + wbcaNormInlineS("8b") + ")</span>" : ""}${showRange && null != r.fileT ? ' <span style="color:#15803d">[range:' + r.fileT + "]</span>" : ""}</span>${window._wbca8bPosLine ? _wbca8bPosLine(r, folder) : ""}${window._wbcaPF ? _wbcaPF.cell8b(folder, r.feature) : ""}\n          </td>`;
+          html += `<td style="padding:3px 4px; border:1px solid #ddd; text-align:center; cursor:pointer; overflow:hidden;"\n            class="k8b-cell"\n            data-folder="${escapeHtml(folder)}"\n            data-feature="${escapeHtml(r.feature)}"\n            data-ftype="${escapeHtml(featureType)}"\n            data-statval="${null != val ? val : ""}"\n            data-freqval="${null != r.fT ? r.fT : ""}"\n            data-pmwval="${null != r.normT ? wbcaPm(r.normT) : ""}"\n            title="${escapeHtml(r.feature)} | ${tipParts.join(" | ")}">\n            <span style="display:block; overflow:visible; text-overflow:clip;">${escapeHtml(r.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">${escapeHtml(metricLabel)}:${valStr}${showRawFreq && null != r.fT ? ' <span style="color:#c2410c">[fT:' + r.fT + "]</span>" : ""}${showNorm && null != r.normT ? ' <span style="color:#0ea5e9">(' + formatCell(wbcaPm(r.normT), 1) + wbcaNormInlineS("8b") + ")</span>" : ""}${showRange && null != r.fileT ? ' <span style="color:#15803d">[range:' + r.fileT + "]</span>" : ""}</span>${window._wbca8bPosLine ? _wbca8bPosLine(r, folder) : ""}${window._wbcaPF ? _wbcaPF.cell8b(folder, r.feature) : ""}\n          </td>`;
         } else html += '<td style="border:1px solid #ddd;"></td>';
       }
       html += "</tr>";
@@ -17136,7 +17136,7 @@ function renderKey8bTable(topN, metric, featureType, advancedStats) {
       html += '<tr><td style="padding:4px 8px; border:1px solid #ccc; font-weight:600; font-style:italic; color:#1d4ed8; position:sticky; left:0; background:#eff6ff; z-index:1; overflow:visible; text-overflow:clip;">Reference</td>';
       for (let i = 0; i < colCount; i++) {
         const r = refRowsSorted[i];
-        html += r ? `<td data-feature="${escapeHtml(r.feature)}" style="padding:3px 4px; border:1px solid #ddd; text-align:center; overflow:hidden; background:#eff6ff;">\n            <span style="display:block; overflow:visible; text-overflow:clip;" title="${escapeHtml(r.feature)}">${escapeHtml(r.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">fR:${r.fR} (${formatNumber(wbcaPm(r.normR), 1)}${wbcaNormInlineS("8b","R")})${showRange ? _wbca8bRefRangeHtml(r.feature) : ""}</span>${window._wbca8bRefPosLine ? _wbca8bRefPosLine(r.feature) : ""}${window._wbcaPF ? _wbcaPF.cell8b(_wbcaPF.REF, r.feature) : ""}\n          </td>` : '<td style="border:1px solid #ddd; background:#eff6ff;"></td>';
+        html += r ? `<td data-feature="${escapeHtml(r.feature)}" style="padding:3px 4px; border:1px solid #ddd; text-align:center; overflow:hidden; background:#eff6ff;">\n            <span style="display:block; overflow:visible; text-overflow:clip;" title="${escapeHtml(r.feature)}">${escapeHtml(r.feature)}</span>\n            <span style="color:#6b7280; font-size:0.75em;">fR:${r.fR} (${formatCell(wbcaPm(r.normR),1)}${wbcaNormInlineS("8b","R")})${showRange ? _wbca8bRefRangeHtml(r.feature) : ""}</span>${window._wbca8bRefPosLine ? _wbca8bRefPosLine(r.feature) : ""}${window._wbcaPF ? _wbcaPF.cell8b(_wbcaPF.REF, r.feature) : ""}\n          </td>` : '<td style="border:1px solid #ddd; background:#eff6ff;"></td>';
       }
       html += "</tr>";
     }
@@ -17315,10 +17315,10 @@ function _key8bStructuredRows(featuresOnly) {
     valOf = r => {
       if (!_passes(r)) return "";
       const v = "function" == typeof getKey8bMetricVal ? getKey8bMetricVal(r, metric) : null;
-      return null == v || !isFinite(v) ? "" : wbcaIsQKey(metric) ? +wbcaFmtQ(v) : +(+v).toFixed(2);
+      return null == v || !isFinite(v) ? "" : wbcaIsQKey(metric) ? +wbcaFmtQ(v) : +(+v).wbN();
     },
     ftOf = r => _passes(r) && null != r.fT ? r.fT : "",
-    pmOf = r => _passes(r) && null != r.normT && isFinite(r.normT) ? +(+wbcaPm(r.normT)).toFixed(1) : "",
+    pmOf = r => _passes(r) && null != r.normT && isFinite(r.normT) ? +(+wbcaPm(r.normT)).wbN() : "",
     rgOf = r => _passes(r) && null != r.fileT ? r.fileT : "",
     rgROf = rr => {
       const v = rr ? _wbca8bRefRange(rr.feature) : null;
@@ -17347,7 +17347,7 @@ function _key8bStructuredRows(featuresOnly) {
       }
       if (refRowsSorted.length > 0) {
         const rr = refRowsSorted[rank];
-        line.push(rr ? rr.feature : ""), featuresOnly || (showFT && line.push(rr && null != rr.fR ? rr.fR : ""), showPM && line.push(rr && null != rr.normR && isFinite(rr.normR) ? +(+wbcaPm(rr.normR)).toFixed(1) : ""), _rgR && line.push(rgROf(rr))), _ppR && line.push(..._wbca8bRefPosTexts(rr)), _PF8 && _PF8.ref && line.push(rr ? _PF8.t(_wbcaPF.REF, rr.feature) : "");
+        line.push(rr ? rr.feature : ""), featuresOnly || (showFT && line.push(rr && null != rr.fR ? rr.fR : ""), showPM && line.push(rr && null != rr.normR && isFinite(rr.normR) ? +(+wbcaPm(rr.normR)).wbN() : ""), _rgR && line.push(rgROf(rr))), _ppR && line.push(..._wbca8bRefPosTexts(rr)), _PF8 && _PF8.ref && line.push(rr ? _PF8.t(_wbcaPF.REF, rr.feature) : "");
       }
       out.push(line);
     }
@@ -17391,7 +17391,7 @@ function _key8bStructuredRows(featuresOnly) {
         }
         if (showPM) {
           const l = ["Reference " + wbcaNormColS("8b","R")];
-          for (let i = 0; i < _rowCnt; i++) l.push(refRowsSorted[i] && null != refRowsSorted[i].normR && isFinite(refRowsSorted[i].normR) ? +(+wbcaPm(refRowsSorted[i].normR)).toFixed(1) : "");
+          for (let i = 0; i < _rowCnt; i++) l.push(refRowsSorted[i] && null != refRowsSorted[i].normR && isFinite(refRowsSorted[i].normR) ? +(+wbcaPm(refRowsSorted[i].normR)).wbN() : "");
           out.push(l);
         }
         if (_rgR) {
@@ -17462,7 +17462,7 @@ function exportKey8bToExcel() {
       }
       return s;
     },
-    _x8bVal = (k, v) => null == v || !isFinite(v) ? "" : _x8bP.includes(k) || "cntT" === k ? v : +formatNumber(v, ["diceK", "cosineK", "miK"].includes(k) ? 4 : ["freqLL", "freqLL4", "textLL", "textLL4"].includes(k) ? 2 : 3);
+    _x8bVal = (k, v) => null == v || !isFinite(v) ? "" : _x8bP.includes(k) || "cntT" === k ? v : wbcaRawNum(v);
   {
     const _d8b = window._wbca8bDisplayedRows;
     window._wbca8bDisplayedRows = null, _d8b && _d8b.length > 1 && sheets.push({
@@ -17496,7 +17496,7 @@ function exportKey8bToExcel() {
       }
       if (refSorted.length > 0) {
         const rr = refSorted[rank];
-        row.push(rr ? rr.feature : "", rr ? rr.fR : "", rr ? +formatNumber(wbcaPm(rr.normR), 2) : "");
+        row.push(rr ? rr.feature : "", rr ? rr.fR : "", rr ? wbcaRawNum(wbcaPm(rr.normR)) : "");
       }
       rows.push(row);
     }
@@ -17554,11 +17554,11 @@ function exportKey8bToExcel() {
       for (const folder of targetFoldersList) {
         const r = lookup[folder][feat],
           v = r ? getKey8bMetricVal(r, metric) : null;
-        row.push(null != v ? +formatNumber(v, 2) : "");
+        row.push(null != v ? wbcaRawNum(v) : "");
       }
       if (Object.keys(refLookup).length) {
         const rr = refLookup[feat];
-        row.push(rr ? rr.fR : "", rr ? +formatNumber(wbcaPm(rr.normR), 2) : "");
+        row.push(rr ? rr.fR : "", rr ? wbcaRawNum(wbcaPm(rr.normR)) : "");
       }
       rows2.push(row);
     }), sheets.push({
@@ -17597,7 +17597,7 @@ function exportKey8bToExcel() {
           partial = 0,
           unique = 0;
         for (const sset of featFolders.values()) sset.size === nFolders ? shared++ : 1 === sset.size ? unique++ : partial++;
-        ovData.push(["Shared by ALL " + nFolders + " corpora", shared, totalFeats ? +(shared / totalFeats * 100).toFixed(1) : 0]), nFolders > 2 && ovData.push(["Shared by 2-" + (nFolders - 1) + " corpora", partial, totalFeats ? +(partial / totalFeats * 100).toFixed(1) : 0]), ovData.push(["Unique to 1 corpus", unique, totalFeats ? +(unique / totalFeats * 100).toFixed(1) : 0]), ovData.push(["Total unique features", totalFeats, 100]), ovData.push(["Total features (across all corpora)", folders8b.reduce((s, f) => s + topSets[f].size, 0), ""]), ovData.push([]), ovData.push(["Feature membership breakdown"]), ovData.push(["Tier (corpus combination)", "# features", "Features (; separated)"]);
+        ovData.push(["Shared by ALL " + nFolders + " corpora", shared, totalFeats ? +(shared / totalFeats * 100).wbN() : 0]), nFolders > 2 && ovData.push(["Shared by 2-" + (nFolders - 1) + " corpora", partial, totalFeats ? +(partial / totalFeats * 100).wbN() : 0]), ovData.push(["Unique to 1 corpus", unique, totalFeats ? +(unique / totalFeats * 100).wbN() : 0]), ovData.push(["Total unique features", totalFeats, 100]), ovData.push(["Total features (across all corpora)", folders8b.reduce((s, f) => s + topSets[f].size, 0), ""]), ovData.push([]), ovData.push(["Feature membership breakdown"]), ovData.push(["Tier (corpus combination)", "# features", "Features (; separated)"]);
         const tierMap = new Map();
         for (const [feat, sset] of featFolders.entries()) {
           const key = [...sset].sort().join("\0");
@@ -17670,7 +17670,7 @@ sheets.push(...wbcaLongCellSheets(ovData, "Overlap Matrix"))
         isPframe && hdr.push(...(window._wbcaPF && _wbcaPF.x8bDet() ? _wbcaPF.x8bHead() : ["Fillers_T (for *)", "Fillers_R (for *)"]));
         const sheetRows = [hdr];
         stopwordsExcl && sheetRows.unshift(["[Stopwords excluded]"]), rows.forEach((r, idx) => {
-          const row = [idx + 1, r.feature, ...(window._wbca8bPosOn && _wbca8bPosOn() ? _wbca8bPosTexts(r) : []), r.fT, null != r.normT ? +formatNumber(wbcaPm(r.normT), 2) : "", r.fR, null != r.normR ? +formatNumber(wbcaPm(r.normR), 2) : "", null != r.fileT ? r.fileT : "", null != r.fileR ? r.fileR : "", ..._x8bDet.map(k => _x8bVal(k, getKey8bMetricVal(r, k)))];
+          const row = [idx + 1, r.feature, ...(window._wbca8bPosOn && _wbca8bPosOn() ? _wbca8bPosTexts(r) : []), r.fT, null != r.normT ? wbcaRawNum(wbcaPm(r.normT)) : "", r.fR, null != r.normR ? wbcaRawNum(wbcaPm(r.normR)) : "", null != r.fileT ? r.fileT : "", null != r.fileR ? r.fileR : "", ..._x8bDet.map(k => _x8bVal(k, getKey8bMetricVal(r, k)))];
           if (isPframe && window._wbcaPF && _wbcaPF.x8bDet()) row.push(..._wbcaPF.x8bSheet(folder, r.feature));
           else if (isPframe) {
             const ft = tFillers[r.feature] || {},
@@ -17879,7 +17879,7 @@ function renderKey8cFolderSelection() {
   let html = `<table id="key8cFolderTable"><colgroup>\n    <col style="min-width:32px; width:32px;">\n    <col style="min-width:160px;"><col style="min-width:70px;"><col style="min-width:80px;">\n    <col style="min-width:50px;"><col style="min-width:80px;"><col style="min-width:80px;">\n    <col style="min-width:88px;"><col style="min-width:88px;">\n    <col style="min-width:100px;"><col style="min-width:95px;">\n    <col style="min-width:75px;"><col style="min-width:65px;"><col style="min-width:60px;">\n    <col style="min-width:65px;"><col style="min-width:65px;"><col style="min-width:65px;">\n    <col style="min-width:70px;"><col style="min-width:75px;"><col style="min-width:80px;">\n    <col style="min-width:80px;"><col style="min-width:70px;"><col style="min-width:70px;">\n    <col style="min-width:80px;"><col style="min-width:80px;"><col style="min-width:75px;">\n    ${isTagged ? '<col style="min-width:95px;"><col style="min-width:88px;"><col style="min-width:82px;">' : ""}\n  </colgroup><thead><tr>\n    <th title="Drag to reorder folders" style="text-align:center;">⋮⋮</th>\n    <th>Folder</th>\n    <th class="text-center">Target<br><button class="small" onclick="key8cToggleAll('T')">All</button></th>\n    <th class="text-center" id="key8cRefColHeader">Reference<br><button class="small" id="k8cToggleAllR" onclick="key8cToggleAll('R')">All</button></th>\n    <th class="text-right">Files</th><th class="text-right">Sentences</th>\n    <th class="text-right" title="Paragraphs (distinct para_id / blank-line blocks; falls back to sentences)">Paragraphs</th>\n    <th class="text-right">Min tokens</th><th class="text-right">Max tokens</th>\n    <th class="text-right">Median tokens</th><th class="text-right">Mean tokens</th>\n    <th class="text-right">Tokens</th><th class="text-right">Types</th><th class="text-right">TTR</th>\n    <th class="text-right" title="Guiraud's R = Types/√Tokens">Guiraud's R</th>\n    <th class="text-right" title="Corrected TTR">CTTR</th>\n    <th class="text-right" title="Herdan's C = logV/logN">Herdan's C</th>\n    <th class="text-right" title="Maas a²">Maas</th>\n    <th class="text-right" title="Dugast's U">Dugast's U</th>\n    <th class="text-right" title="Brunet's W">Brunet's W</th>\n    <th class="text-right" title="Standardized TTR">STTR</th>\n    <th class="text-right" title="Moving-Average TTR">MATTR</th>\n    <th class="text-right" title="Measure of Textual Lexical Diversity (0.72)">MTLD</th>\n    <th class="text-right" title="Hypergeometric Distribution Diversity (42)">HD-D</th>\n    <th class="text-right" title="vocd-D">vocd-D</th>\n    <th class="text-right" title="Yule's K">Yule's K</th>\n    <th class="text-right" title="Yule's I">Yule's I</th>\n    ${isTagged ? '<th class="text-right">Lemma tokens</th><th class="text-right">Lemma types</th><th class="text-right">Lemma TTR</th>' : ""}\n  </tr></thead><tbody>`;
   const _sttrW8c = _wbcaLexWin("sttrWindow", 1e3),
     _mattrW8c = _wbcaLexWin("mattrWindow", 500),
-    _f8c = (v, d) => null == v ? "-" : "number" == typeof v ? v.toFixed(d) : v;
+    _f8c = (v, d) => null == v ? "-" : "number" == typeof v ? v.wbC(d) : v;
   for (const folder of folders) {
     const fileIds = corpus.folders[folder];
     const _wbA = _wbcaFolderAgg(fileIds, isTagged);
@@ -17901,12 +17901,12 @@ function renderKey8cFolderSelection() {
         mx = ftc[0],
         sm = 0;
       for (const v of ftc) v < mn && (mn = v), v > mx && (mx = v), sm += v;
-      minT = mn, maxT = mx, meanT = (sm / ftc.length).toFixed(2);
+      minT = mn, maxT = mx, meanT = (sm / ftc.length).wbC(2);
       const s = [...ftc].sort((a, b) => a - b),
         mid = Math.floor(s.length / 2);
-      medT = s.length % 2 == 1 ? String(s[mid]) : ((s[mid - 1] + s[mid]) / 2).toFixed(2);
+      medT = s.length % 2 == 1 ? String(s[mid]) : ((s[mid - 1] + s[mid]) / 2).wbC(2);
     }
-    const ttr = tokCnt > 0 ? (tySet.size / tokCnt).toFixed(4) : "-",
+    const ttr = tokCnt > 0 ? (tySet.size / tokCnt).wbC(4) : "-",
       _lex8c = _wbcaLexDivEnabled(),
       _lx8c = _lex8c ? _wbcaLexIdxGet(wordToks, _sttrW8c, _mattrW8c, _pend8c) : null,
       sttr8c = _lx8c && _lx8c.sttr,
@@ -17924,7 +17924,7 @@ function renderKey8cFolderSelection() {
       brunet8c = _lx8c && _lx8c.brunet,
       dugast8c = _lx8c && _lx8c.dugast,
       vocd8c = _lx8c && _lx8c.vocd,
-      lemmaTtr = isTagged && lemTok > 0 ? (lemTypSet.size / lemTok).toFixed(4) : "-",
+      lemmaTtr = isTagged && lemTok > 0 ? (lemTypSet.size / lemTok).wbC(4) : "-",
       chT = key8cTargetFolders.has(folder) ? "checked" : "",
       chR = key8cReferenceFolders.has(folder) ? "checked" : "",
       refDis = "gc" === mode ? "disabled" : "";
@@ -18619,7 +18619,7 @@ function buildKey8cTable2HTML(measures, N1, rows, rankMaps) {
   html += "</tr></thead><tbody>";
   for (let i = 0; i < n; i++) {
     html += `<tr><th style="${thS}">${escapeHtml(measures[i].label)}</th>`;
-    for (let j = 0; j < n; j++) html += `<td style="${tdS(_hv[i] && _hv[j] ? tau[i][j] : 0)}">${_hv[i] && _hv[j] ? tau[i][j].toFixed(2) : "—"}</td>`;
+    for (let j = 0; j < n; j++) html += `<td style="${tdS(_hv[i] && _hv[j] ? tau[i][j] : 0)}">${_hv[i] && _hv[j] ? tau[i][j].wbC(2) : "—"}</td>`;
     html += "</tr>";
   }
   return html + "</tbody></table>";
@@ -18684,7 +18684,7 @@ function buildKey8cTable3HTML(measures, N2, rows, rankMaps, gcFM, gcCI, folder, 
     if (null == v || !isFinite(v)) return "N/A";
     if (INT_KEYS.has(m.key)) return Math.round(v).toLocaleString();
     const abs = Math.abs(v);
-    return 0 !== abs && (abs < .01 || abs >= 1e7) ? v.toExponential(2) : v.toFixed(2);
+    return wbcaCell(v,0!==abs&&(abs<.01||abs>=1e7)?v.toExponential(2):v.toFixed(2),wbcaKindOf(m.label));
   }
   for (let i = 0; i < maxRows; i++) {
     html += `<tr class="k8c-t3-word"><td style="${tdR}">${i + 1}</td>`;
@@ -18693,7 +18693,7 @@ function buildKey8cTable3HTML(measures, N2, rows, rankMaps, gcFM, gcCI, folder, 
       html += `<td style="padding:2px 4px;border:1px solid #e5e7eb;text-align:left;font-size:0.78rem;cursor:pointer;" data-word="${escapeHtml(w)}" data-folder="${escapeHtml(folder)}">${escapeHtml(w)}${w && window._wbca8cPosLine ? _wbca8cPosLine(rowByFeat[w], folder) : ""}</td>`;
     }
     html += "</tr>", html += `<tr class="k8c-t3-val" style="display:none;"><td style="${tdR};border-top:none;"></td>`;
-    for (const m of measures) html += `<td style="padding:1px 10px 3px 10px;border:1px solid #e5e7eb;border-top:none;text-align:left;font-size:0.72rem;color:#6b7280;font-family:monospace;">${escapeHtml(_fmtVal(m, rowByFeat[tw[m.key][i] || ""]))}</td>`;
+    for (const m of measures) html += `<td style="padding:1px 10px 3px 10px;border:1px solid #e5e7eb;border-top:none;text-align:left;font-size:0.72rem;color:#6b7280;font-family:monospace;">${_fmtVal(m, rowByFeat[tw[m.key][i] || ""])}</td>`;
     html += "</tr>", window._wbcaPF && (html += _wbcaPF.row8c(folder, measures, tw, i));
   }
   html += `<tr><td style="${tdSm}">Avg GC freq</td>`;
@@ -18707,12 +18707,12 @@ function buildKey8cTable3HTML(measures, N2, rows, rankMaps, gcFM, gcCI, folder, 
     _rawRankMaps = _rawRes && _rawRes.rankMaps ? _rawRes.rankMaps : rankMaps;
   for (const m of measures) {
     const wlRaw = tw[m.key];
-    html += `<td style="${tdSm}">${wlRaw.length ? (wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).toFixed(0) + "%" : "0%"}</td>`;
+    html += `<td style="${tdSm}">${wlRaw.length ? (wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).wbC(0) + "%" : "0%"}</td>`;
   }
   html += `</tr><tr><td style="${tdSm}">Avg word len</td>`;
   for (const m of measures) {
     const wl = tw[m.key];
-    html += `<td style="${tdSm}">${wl.length ? (wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).toFixed(1) : "0"}</td>`;
+    html += `<td style="${tdSm}">${wl.length ? (wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).wbC(1) : "0"}</td>`;
   }
   return html += "</tr></tbody></table>", _tieCapped && (html += '<p style="font-size:0.75rem;color:#b45f06;margin:4px 0 0;">⚠ Tied rows were capped at 5000 for display performance (many features share the cutoff value). Lower Top-N₂ or use Ties = "Exact (strict)" to see a precise cut.</p>'), html;
 }
@@ -18924,7 +18924,7 @@ function buildKey8cTable4HTML(measures, N3, BW, rankMaps, gcKey, mode = "pct") {
       const cnt = bCounts[m.key][bi] || 0,
         wl = key8cSliceTies(rankMaps, m.key, N3),
         pct = wl.length ? (cnt / wl.length * 100).toFixed(1) : "0.0",
-        display = "count" === mode ? cnt : pct,
+        display="count"===mode?cnt:wl.length?(cnt/wl.length*100).wbC(1):"0.0",
         words = bWords[m.key] && bWords[m.key][bi] || [],
         tip = cnt > 0 ? `${pct}% / ${cnt} word${1 === cnt ? "" : "s"} (${words.join(", ")})` : "0.0% / 0 words";
       html += `<td class="k8c-t4cell" style="${tdV(cnt, pct)}; cursor:help;" data-t4tip="${escapeHtml(tip)}">${display}</td>`;
@@ -18993,7 +18993,7 @@ function exportKey8cToExcel() {
       tau[i][j] = t, tau[j][i] = t;
     }
     sd.push([""].concat(sel.map(m => m.label)));
-    for (let i = 0; i < nn; i++) sd.push([sel[i].label, ...tau[i].map(v => +v.toFixed(4))]);
+    for (let i = 0; i < nn; i++) sd.push([sel[i].label, ...tau[i].map(v => +v.wbN())]);
     sd.push([]);
     const _tiesMode8c = document.getElementById("key8cTiesMode")?.value || "include";
     sd.push([`=== Table 3: Top-${N2} words per measure${"strict" !== _tiesMode8c ? " (Ties: " + _tiesMode8c + ")" : ""} ===`]);
@@ -19018,13 +19018,13 @@ function exportKey8cToExcel() {
     for (let i = 0; i < _maxR8c; i++) sd.push([i + 1, ...sel.map(m => _cell8cX(m, tw[m.key][i] || ""))]);
     if (sd.push(["Avg GC freq", ...sel.map(m => {
       const wl = tw[m.key];
-      return wl.length ? +(wl.reduce((s, w) => s + (gcFM[gcCI ? w.toLowerCase() : w] || 0), 0) / wl.length).toFixed(0) : 0;
+      return wl.length ? +(wl.reduce((s, w) => s + (gcFM[gcCI ? w.toLowerCase() : w] || 0), 0) / wl.length).wbN() : 0;
     })]), sd.push(["% Func words", ...sel.map(m => {
       const wlRaw = tw[m.key];
-      return wlRaw.length ? +(wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).toFixed(1) : 0;
+      return wlRaw.length ? +(wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).wbN() : 0;
     })]), sd.push(["Avg word len", ...sel.map(m => {
       const wl = tw[m.key];
-      return wl.length ? +(wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).toFixed(2) : 0;
+      return wl.length ? +(wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).wbN() : 0;
     })]), sd.push([]), showT4) {
       const rm = getGCRankMapForKey(gcKey);
       if (rm) {
@@ -19052,7 +19052,7 @@ function exportKey8cToExcel() {
           const row = [bands[bi].label];
           for (const m of sel) {
             const wl = (rankMaps[m.key] || []).slice(0, N3);
-            row.push(wl.length ? +(bc[m.key][bi] / wl.length * 100).toFixed(1) : 0);
+            row.push(wl.length ? +(bc[m.key][bi] / wl.length * 100).wbN() : 0);
           }
           sd.push(row);
         }
@@ -19101,7 +19101,7 @@ function exportKey8cToExcel() {
           partial = 0,
           unique = 0;
         for (const sset of featStats.values()) sset.size === nStats ? shared++ : 1 === sset.size ? unique++ : partial++;
-        ovData.push(["Shared by ALL " + nStats + " stats", shared, totalFeats ? +(shared / totalFeats * 100).toFixed(1) : 0]), nStats > 2 && ovData.push(["Shared by 2-" + (nStats - 1) + " stats", partial, totalFeats ? +(partial / totalFeats * 100).toFixed(1) : 0]), ovData.push(["Unique to 1 stat", unique, totalFeats ? +(unique / totalFeats * 100).toFixed(1) : 0]), ovData.push(["Total unique features", totalFeats, 100]), ovData.push(["Total features (across all stats)", sumT, ""]), ovData.push([]), ovData.push(["Feature membership breakdown"]), ovData.push(["Tier (stat combination)", "# features", "Features (; separated)"]);
+        ovData.push(["Shared by ALL " + nStats + " stats", shared, totalFeats ? +(shared / totalFeats * 100).wbN() : 0]), nStats > 2 && ovData.push(["Shared by 2-" + (nStats - 1) + " stats", partial, totalFeats ? +(partial / totalFeats * 100).wbN() : 0]), ovData.push(["Unique to 1 stat", unique, totalFeats ? +(unique / totalFeats * 100).wbN() : 0]), ovData.push(["Total unique features", totalFeats, 100]), ovData.push(["Total features (across all stats)", sumT, ""]), ovData.push([]), ovData.push(["Feature membership breakdown"]), ovData.push(["Tier (stat combination)", "# features", "Features (; separated)"]);
         const tierMap = new Map();
         for (const [feat, sset] of featStats.entries()) {
           const key = [...sset].sort().join("\0");
@@ -19190,26 +19190,26 @@ function exportKey8cToCsv() {
       })]);
       all.push(["Avg GC freq", ...sel.flatMap(m => {
         const wl = tw[m.key];
-        return [wl.length ? +(wl.reduce((s, w) => s + (gcFM[gcCI ? w.toLowerCase() : w] || 0), 0) / wl.length).toFixed(0) : 0, ""];
+        return [wl.length ? +(wl.reduce((s, w) => s + (gcFM[gcCI ? w.toLowerCase() : w] || 0), 0) / wl.length).wbN() : 0, ""];
       })]), all.push(["% Func words", ...sel.flatMap(m => {
         const wlRaw = tw[m.key];
-        return [wlRaw.length ? +(wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).toFixed(1) : 0, ""];
+        return [wlRaw.length ? +(wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).wbN() : 0, ""];
       })]), all.push(["Avg word len", ...sel.flatMap(m => {
         const wl = tw[m.key];
-        return [wl.length ? +(wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).toFixed(2) : 0, ""];
+        return [wl.length ? +(wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).wbN() : 0, ""];
       })]), all.push([]);
     } else {
       all.push(["Rank", ...sel.map(m => m.label)]);
       for (let i = 0; i < _maxRc; i++) all.push([i + 1, ...sel.map(m => tw[m.key][i] || "")]);
       all.push(["Avg GC freq", ...sel.map(m => {
         const wl = tw[m.key];
-        return wl.length ? +(wl.reduce((s, w) => s + (gcFM[gcCI ? w.toLowerCase() : w] || 0), 0) / wl.length).toFixed(0) : 0;
+        return wl.length ? +(wl.reduce((s, w) => s + (gcFM[gcCI ? w.toLowerCase() : w] || 0), 0) / wl.length).wbN() : 0;
       })]), all.push(["% Func words", ...sel.map(m => {
         const wlRaw = tw[m.key];
-        return wlRaw.length ? +(wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).toFixed(1) : 0;
+        return wlRaw.length ? +(wlRaw.filter(w => _wbcaIsFuncItem(w, key8cLastFeatureType)).length / wlRaw.length * 100).wbN() : 0;
       })]), all.push(["Avg word len", ...sel.map(m => {
         const wl = tw[m.key];
-        return wl.length ? +(wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).toFixed(2) : 0;
+        return wl.length ? +(wl.reduce((s, w) => s + _wbcaCpLen(w), 0) / wl.length).wbN() : 0;
       })]), all.push([]);
     }
     window._wbcaPF && _wbcaPF.t3(all, _t3at, sel.length, _sv8cC ? 2 : 1, folder), window._wbca8cPosT3 && _wbca8cPosT3(all, _t3at, sel.length, _sv8cC ? 2 : 1, rows, folder);
@@ -19246,7 +19246,7 @@ function exportKey8cToCsv() {
           partial = 0,
           unique = 0;
         for (const sset of featStats.values()) sset.size === nStats ? shared++ : 1 === sset.size ? unique++ : partial++;
-        all.push(["Shared by ALL " + nStats + " stats", shared, totalFeats ? +(shared / totalFeats * 100).toFixed(1) : 0]), nStats > 2 && all.push(["Shared by 2-" + (nStats - 1) + " stats", partial, totalFeats ? +(partial / totalFeats * 100).toFixed(1) : 0]), all.push(["Unique to 1 stat", unique, totalFeats ? +(unique / totalFeats * 100).toFixed(1) : 0]), all.push(["Total unique features", totalFeats, 100]), all.push(["Total features (across all stats)", sumT, ""]), all.push([]), all.push(["Feature membership breakdown"]), all.push(["Tier (stat combination)", "# features", "Features (; separated)"]);
+        all.push(["Shared by ALL " + nStats + " stats", shared, totalFeats ? +(shared / totalFeats * 100).wbN() : 0]), nStats > 2 && all.push(["Shared by 2-" + (nStats - 1) + " stats", partial, totalFeats ? +(partial / totalFeats * 100).wbN() : 0]), all.push(["Unique to 1 stat", unique, totalFeats ? +(unique / totalFeats * 100).wbN() : 0]), all.push(["Total unique features", totalFeats, 100]), all.push(["Total features (across all stats)", sumT, ""]), all.push([]), all.push(["Feature membership breakdown"]), all.push(["Tier (stat combination)", "# features", "Features (; separated)"]);
         const tierMap = new Map();
         for (const [feat, sset] of featStats.entries()) {
           const key = [...sset].sort().join("\0");
@@ -20779,7 +20779,7 @@ function rowsToCsv(rows) {
 function exportKwicToCsv() {
   if (!allKwicRows || 0 === allKwicRows.length) return void alert("No KWIC results to export.");
   const rows = [["#", "Left", "Node", "Right", "Folder", "File", "Side", "Token_pos", "Sent_start", "Sent_end"]];
-  allKwicRows.forEach((r, i) => rows.push([i+1,_wbcaKwicLT(r,"left"),_wbcaKwicLT(r,"node"),_wbcaKwicLT(r,"right"),r.folder,r.fileName,r.side, null != r.position ? r.position : r.matchStart ?? "", null != r.sentStart ? r.sentStart : "", null != r.sentEnd ? r.sentEnd : ""])), downloadCSV(rowsToCsv(rows), "kwic_results.csv");
+  allKwicRows.forEach((r, i) => rows.push([i+1,_wbcaKwicLT(r,"left"),_wbcaKwicLT(r,"node"),_wbcaKwicLT(r,"right"),r.folder,r.fileName,r.side, null != r.position ? r.position : r.matchStart ?? "", (_wbcaRowLine(r)||r).sentStart??"",(_wbcaRowLine(r)||r).sentEnd??""])), downloadCSV(rowsToCsv(rows), "kwic_results.csv");
 }
 function exportHfToCsv() {
   if (!allHfRows || !allHfRows.targetList?.length && !allHfRows.refList?.length) return void alert("No HF data.");
@@ -20789,7 +20789,7 @@ function exportHfToCsv() {
   for (let i = 0; i < Math.max(t.length, r.length); i++) {
     const ti = t[i] || {},
       ri = r[i] || {};
-    rows.push([ti.feature ? i + 1 : "", ti.feature || "", ti.freq ?? "", null != ti.norm ? +formatNumber(wbcaPm(ti.norm), 2) : "", ti.files ?? "", ri.feature ? i + 1 : "", ri.feature || "", ri.freq ?? "", null != ri.norm ? +formatNumber(wbcaPm(ri.norm), 2) : "", ri.files ?? ""]);
+    rows.push([ti.feature ? i + 1 : "", ti.feature || "", ti.freq ?? "", null != ti.norm ? wbcaRawNum(wbcaPm(ti.norm)) : "", ti.files ?? "", ri.feature ? i + 1 : "", ri.feature || "", ri.freq ?? "", null != ri.norm ? wbcaRawNum(wbcaPm(ri.norm)) : "", ri.files ?? ""]);
   }
   downloadCSV(rowsToCsv(rows), "high_frequency_features.csv");
 }
@@ -20884,11 +20884,11 @@ function exportKey8bToCsv() {
       for (const folder of targetFoldersList) {
         const r = lookup[folder][feat],
           v = r ? getKey8bMetricVal(r, metric) : null;
-        row.push(null != v ? +formatNumber(v, 2) : "");
+        row.push(null != v ? wbcaRawNum(v) : "");
       }
       if (Object.keys(refLookup).length) {
         const rr = refLookup[feat];
-        row.push(rr ? rr.fR : "", rr ? +formatNumber(wbcaPm(rr.normR), 2) : "");
+        row.push(rr ? rr.fR : "", rr ? wbcaRawNum(wbcaPm(rr.normR)) : "");
       }
       allSections.push(row);
     });
@@ -20928,8 +20928,8 @@ function exportKey8bToCsv() {
       rFillers = folderFillers.referenceFillers || {},
       hdr = ["#", "Feature", "freq_T", "norm_T (" + wbcaNormTagS("8b") + ")", "freq_R", "norm_R (" + wbcaNormTagS("8b","R") + ")", "Freq-LL(2)", "Freq-LL(4)", "range_T", "range_R", "Text-LL(2)", "Text-LL(4)", "MTK", "χ² (Yates)", "χ² (no corr.)", "BIF", "BIF4", "OddsRatio", "RiskRatio", "FreqDiff(%)", "LogRatio", "ELL", "CSM", "McNemar", "Dice", "Cosine", "MI"];
     hasDisp && hdr.push("Range_norm_T", "Juilland_T", "DP_T", "DP_norm_T", "Range_norm_R", "Juilland_R", "DP_R", "DP_norm_R"), isPframe && hdr.push("Fillers_T (for *)", "Fillers_R (for *)"), allSections.push([]), allSections.push(["=== " + folder + " ==="]), allSections.push(hdr), rows.forEach((r, idx) => {
-      const row = [idx + 1, r.feature, r.fT, null != r.normT ? +formatNumber(wbcaPm(r.normT), 2) : "", r.fR, null != r.normR ? +formatNumber(wbcaPm(r.normR), 2) : "", null != r.freqLL ? +formatNumber(r.freqLL, 2) : "", null != r.freqLL4 ? +formatNumber(r.freqLL4, 2) : "", null != r.fileT ? r.fileT : "", null != r.fileR ? r.fileR : "", null != r.textLL ? +formatNumber(r.textLL, 2) : "", null != r.textLL4 ? +formatNumber(r.textLL4, 2) : "", null != r.mtk ? +formatNumber(r.mtk, 3) : "", null != r.chi2 ? +formatNumber(r.chi2, 3) : "", null != r.chi2nc ? +formatNumber(r.chi2nc, 3) : "", null != r.bif ? +formatNumber(r.bif, 3) : "", null != r.bif4 ? +formatNumber(r.bif4, 3) : "", null != r.oddsRatio ? +formatNumber(r.oddsRatio, 3) : "", null != r.riskRatio ? +formatNumber(r.riskRatio, 3) : "", null != r.freqDiff ? +formatNumber(r.freqDiff, 3) : "", null != r.logRatio ? +formatNumber(r.logRatio, 3) : "", null != r.ell ? +formatNumber(r.ell, 3) : "", null != r.csm ? +formatNumber(r.csm, 3) : "", null != r.mcnemar ? +formatNumber(r.mcnemar, 3) : "", null != r.diceK ? +formatNumber(r.diceK, 4) : "", null != r.cosineK ? +formatNumber(r.cosineK, 4) : "", null != r.miK ? +formatNumber(r.miK, 4) : ""];
-      if (hasDisp && row.push(null != r.rangeT ? +formatNumber(r.rangeT, 3) : "", null != r.juillandT ? +formatNumber(r.juillandT, 3) : "", null != r.dpT ? +formatNumber(r.dpT, 3) : "", null != r.dpNormT ? +formatNumber(r.dpNormT, 3) : "", null != r.rangeR ? +formatNumber(r.rangeR, 3) : "", null != r.juillandR ? +formatNumber(r.juillandR, 3) : "", null != r.dpR ? +formatNumber(r.dpR, 3) : "", null != r.dpNormR ? +formatNumber(r.dpNormR, 3) : ""), isPframe) {
+      const row = [idx + 1, r.feature, r.fT, null != r.normT ? wbcaRawNum(wbcaPm(r.normT)) : "", r.fR, null != r.normR ? wbcaRawNum(wbcaPm(r.normR)) : "", null != r.freqLL ? wbcaRawNum(r.freqLL) : "", null != r.freqLL4 ? wbcaRawNum(r.freqLL4) : "", null != r.fileT ? r.fileT : "", null != r.fileR ? r.fileR : "", null != r.textLL ? wbcaRawNum(r.textLL) : "", null != r.textLL4 ? wbcaRawNum(r.textLL4) : "", null != r.mtk ? wbcaRawNum(r.mtk) : "", null != r.chi2 ? wbcaRawNum(r.chi2) : "", null != r.chi2nc ? wbcaRawNum(r.chi2nc) : "", null != r.bif ? wbcaRawNum(r.bif) : "", null != r.bif4 ? wbcaRawNum(r.bif4) : "", null != r.oddsRatio ? wbcaRawNum(r.oddsRatio) : "", null != r.riskRatio ? wbcaRawNum(r.riskRatio) : "", null != r.freqDiff ? wbcaRawNum(r.freqDiff) : "", null != r.logRatio ? wbcaRawNum(r.logRatio) : "", null != r.ell ? wbcaRawNum(r.ell) : "", null != r.csm ? wbcaRawNum(r.csm) : "", null != r.mcnemar ? wbcaRawNum(r.mcnemar) : "", null != r.diceK ? wbcaRawNum(r.diceK) : "", null != r.cosineK ? wbcaRawNum(r.cosineK) : "", null != r.miK ? wbcaRawNum(r.miK) : ""];
+      if (hasDisp && row.push(null != r.rangeT ? wbcaRawNum(r.rangeT) : "", null != r.juillandT ? wbcaRawNum(r.juillandT) : "", null != r.dpT ? wbcaRawNum(r.dpT) : "", null != r.dpNormT ? wbcaRawNum(r.dpNormT) : "", null != r.rangeR ? wbcaRawNum(r.rangeR) : "", null != r.juillandR ? wbcaRawNum(r.juillandR) : "", null != r.dpR ? wbcaRawNum(r.dpR) : "", null != r.dpNormR ? wbcaRawNum(r.dpNormR) : ""), isPframe) {
         const ft = tFillers[r.feature] || {},
           fr = rFillers[r.feature] || {};
         row.push(Object.entries(ft).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([w, c]) => _pframeRestoreNgram(r.feature, w) + "(" + c + ")").join("; ") || "-", Object.entries(fr).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([w, c]) => _pframeRestoreNgram(r.feature, w) + "(" + c + ")").join("; ") || "-");
@@ -20953,7 +20953,7 @@ function exportKey8bToCsv() {
         partial = 0,
         unique = 0;
       for (const sset of featFolders.values()) sset.size === nFolders ? shared++ : 1 === sset.size ? unique++ : partial++;
-      allSections.push(["Shared by ALL " + nFolders + " corpora", shared, totalFeats ? +(shared / totalFeats * 100).toFixed(1) : 0]), nFolders > 2 && allSections.push(["Shared by 2-" + (nFolders - 1) + " corpora", partial, totalFeats ? +(partial / totalFeats * 100).toFixed(1) : 0]), allSections.push(["Unique to 1 corpus", unique, totalFeats ? +(unique / totalFeats * 100).toFixed(1) : 0]), allSections.push(["Total unique features", totalFeats, 100]), allSections.push(["Total features (across all corpora)", folders8b.reduce((s, f) => s + topSets[f].size, 0), ""]), allSections.push([]), allSections.push(["Feature membership breakdown"]), allSections.push(["Tier (corpus combination)", "# features", "Features (; separated)"]);
+      allSections.push(["Shared by ALL " + nFolders + " corpora", shared, totalFeats ? +(shared / totalFeats * 100).wbN() : 0]), nFolders > 2 && allSections.push(["Shared by 2-" + (nFolders - 1) + " corpora", partial, totalFeats ? +(partial / totalFeats * 100).wbN() : 0]), allSections.push(["Unique to 1 corpus", unique, totalFeats ? +(unique / totalFeats * 100).wbN() : 0]), allSections.push(["Total unique features", totalFeats, 100]), allSections.push(["Total features (across all corpora)", folders8b.reduce((s, f) => s + topSets[f].size, 0), ""]), allSections.push([]), allSections.push(["Feature membership breakdown"]), allSections.push(["Tier (corpus combination)", "# features", "Features (; separated)"]);
       const tierMap = new Map();
       for (const [feat, sset] of featFolders.entries()) {
         const key = [...sset].sort().join("\0");
@@ -1770988,8 +1770988,8 @@ function runKey8bWordProfile() {
             row
           } = m,
           val = getKey8bMetricVal(row, metric),
-          valStr = null != val ? wbcaIsQKey(metric) ? wbcaFmtQ(val) : formatNumber(val, 3) : "—";
-        html += `<tr>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; font-weight:600;">${escapeHtml(folder)}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right; color:#6d28d9;">${rank}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${row.fT}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${null != row.normT ? formatNumber(wbcaPm(row.normT), 2) : "—"}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right; font-weight:600;">${valStr}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${row.fR}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${null != row.normR ? formatNumber(wbcaPm(row.normR), 2) : "—"}</td>\n        </tr>`;
+          valStr = null != val ? wbcaCell(val,wbcaIsQKey(metric)?wbcaFmtQ(val):formatNumber(val,3),wbcaKindOf(KEY8B_METRIC_LABELS[metric]||metric)) : "—";
+        html += `<tr>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; font-weight:600;">${escapeHtml(folder)}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right; color:#6d28d9;">${rank}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${row.fT}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${null != row.normT ? formatCell(wbcaPm(row.normT), 2) : "—"}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right; font-weight:600;">${valStr}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${row.fR}</td>\n          <td style="padding:2px 8px; border:1px solid #e0e7ff; text-align:right;">${null != row.normR ? formatCell(wbcaPm(row.normR), 2) : "—"}</td>\n        </tr>`;
       } else html += `<tr style="opacity:0.35;"><td style="padding:2px 8px; border:1px solid #e0e7ff; font-weight:600;">${escapeHtml(folder)}</td>\n          <td colspan="6" style="padding:2px 8px; border:1px solid #e0e7ff; color:#9ca3af; font-style:italic;">—</td></tr>`;
     }
     html += "</tbody></table></div></div>";
@@ -1771059,7 +1771059,7 @@ function runKey8bWordProfile() {
             countShared = tiers.filter(t => t.folders.length > 1 && t.folders.length < folders.length).reduce((s, t) => s + t.features.length, 0),
             countUnique = tiers.filter(t => 1 === t.folders.length).reduce((s, t) => s + t.features.length, 0),
             barW = n => Math.round(n / Math.max(totalFeatures, 1) * 180),
-            pct = n => totalFeatures > 0 ? (n / totalFeatures * 100).toFixed(1) + "%" : "0%";
+            pct=n=>totalFeatures>0?(n/totalFeatures*100).wbC(1)+"%" : "0%";
           let html = "";
           html += '<div style="margin-bottom:0.75rem;padding:0.5rem 0.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;"><div style="font-size:0.8rem;font-weight:700;color:#374151;margin-bottom:0.4rem;">Distribution of feature membership — Top-' + actualN + " " + escapeHtml(ftLabel) + ' per corpus</div><table style="border-collapse:collapse;font-size:0.78rem;width:100%;">';
           const summaryRows = [{
@@ -1771256,7 +1771256,7 @@ function runKey8bWordProfile() {
       countPartial = tiers.filter(t => t.statKeys.length > 1 && t.statKeys.length < nStats).reduce((s, t) => s + t.features.length, 0),
       countUnique = tiers.filter(t => 1 === t.statKeys.length).reduce((s, t) => s + t.features.length, 0),
       barW = n => Math.round(n / Math.max(totalFeatures, 1) * 180),
-      pct = n => totalFeatures > 0 ? (n / totalFeatures * 100).toFixed(1) + "%" : "0%";
+      pct=n=>totalFeatures>0?(n/totalFeatures*100).wbC(1)+"%" : "0%";
     Object.keys(_k8cTierRegistry).forEach(k => delete _k8cTierRegistry[k]);
     let html = "";
     html += '<div style="margin-bottom:0.75rem;padding:0.5rem 0.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;"><div style="font-size:0.8rem;font-weight:700;color:#374151;margin-bottom:0.4rem;">Distribution — Top-' + actualN + " per stat | corpus: <strong>" + escapeHtml(folder) + '</strong></div><table style="border-collapse:collapse;font-size:0.78rem;width:100%;">';
@@ -1771438,7 +1771438,7 @@ function runKey8bWordProfile() {
             trs = table.querySelectorAll("tr"),
             cleanCellText = c => {
               const ft = c.querySelector && c.querySelector(".freq-feature-text");
-              if (ft) return (ft.innerText || ft.textContent || "").replace(/\r?\n|\t/g, " ").replace(/\s+/g, " ").trim();
+              if (ft) return (ft.innerText || ft.textContent || "").replace(/\r?\n|\t/g, " ").replace(/\s+/g, " ").trim();if(c.querySelector&&c.querySelector("data.wbn")){const k=c.cloneNode(true);k.querySelectorAll(".freq-hl-toggle, .freq-hl-row-toggle, .freq-col-resizer").forEach(n=>n.remove());return wbcaCellRaw(k).replace(/\r?\n|\t/g," ").replace(/\s+/g," ").trim();}
               let raw;
               if (c.querySelector && c.querySelector(".freq-hl-toggle, .freq-hl-row-toggle, .freq-col-resizer")) {
                 const clone = c.cloneNode(true);
@@ -1772925,8 +1772925,8 @@ function _wbcaKwicCi() { if (window._wbcaKwicCiRow != null) return !!window._wbc
         measure,
         showWhen,
         exportShow: showWhen,
-        render: r => wbcaIsQKey(key) && finite(r[key]) ? wbcaFmtQ(r[key]) : fmt(r[key], dec),
-        exportRender: r => finite(r[key]) ? Number(wbcaIsQKey(key) ? wbcaFmtQ(r[key]) : Number(r[key]).toFixed(dec)) : "",
+        render: r => finite(r[key]) ? wbcaCell(r[key], wbcaIsQKey(key) ? wbcaFmtQ(r[key]) : fmt(r[key], dec), wbcaKindOf(label)) : fmt(r[key], dec),
+        exportRender: r => finite(r[key]) ? wbcaRawNum(r[key]) : "",
         sortVal: r => finite(r[key]) ? Number(r[key]) : -Infinity
       });
       add("qBH", EXTRA_LABELS.qBH, 5, "qBH");
@@ -1773705,9 +1773705,9 @@ const start=()=>{
     _hfRowHtml = function (i, t, r, featureType) {
       t = t || {};
       r = r || {};
-      const fmtPct = v => null == v ? "-" : v.toFixed(2);
+      const fmtPct = v => null == v ? "-" : v.wbC(2);
       const fmtNum = v => v ?? "";
-      const fmtNorm = v => null == v ? "" : typeof formatNumber === "function" ? formatNumber(v, 2) : v.toFixed(2);
+      const fmtNorm = v => null == v ? "" : typeof formatNumber === "function" ? formatCell(v,2):v.wbC(2);
       const showPos = posApplicableType(featureType);
       const posCellsT = `<td class="mono text-xs hf-pos-col">${showPos && t.feature ? _hfPosCell(t.posS, t.feature, "target", featureType, "simple") : ""}</td><td class="mono text-xs hf-pos-col">${showPos && t.feature ? _hfPosCell(t.posD, t.feature, "target", featureType, "detail") : ""}</td>`;
       const posCellsR = `<td class="mono text-xs hf-pos-col">${showPos && r.feature ? _hfPosCell(r.posS, r.feature, "reference", featureType, "simple") : ""}</td><td class="mono text-xs hf-pos-col">${showPos && r.feature ? _hfPosCell(r.posD, r.feature, "reference", featureType, "detail") : ""}</td>`;
@@ -1773780,9 +1773780,9 @@ const start=()=>{
         r = refList[i] || {},
         row = [t.feature ? i + 1 : "", t.feature || ""];
       if (isPframe) row.push(t.feature ? _wbcaHf7FillerText(window._wbcaHf7TargetFillers[t.feature], t.feature) : "");
-      row.push(t.freq ?? "", null != t.norm ? +formatNumber(wbcaPm(t.norm), 2) : "", t.files ?? "", r.feature ? i + 1 : "", r.feature || "");
+      row.push(t.freq ?? "", null != t.norm ? wbcaRawNum(wbcaPm(t.norm)) : "", t.files ?? "", r.feature ? i + 1 : "", r.feature || "");
       if (isPframe) row.push(r.feature ? _wbcaHf7FillerText(window._wbcaHf7ReferenceFillers[r.feature], r.feature) : "");
-      row.push(r.freq ?? "", null != r.norm ? +formatNumber(wbcaPm(r.norm), 2) : "", r.files ?? "");
+      row.push(r.freq ?? "", null != r.norm ? wbcaRawNum(wbcaPm(r.norm)) : "", r.files ?? "");
       rows.push(row);
     }
     return rows;
@@ -1774409,7 +1774409,7 @@ const start=()=>{
       data.push(["", ...measures.map(measure => measure.label)]);
       for (let i = 0; i < measures.length; i++) {
         const row = [measures[i].label];
-        for (let j = 0; j < measures.length; j++) row.push(scores[measures[i].key].some(Number.isFinite) && scores[measures[j].key].some(Number.isFinite) ? i === j ? 1 : +kendallTauB(scores[measures[i].key], scores[measures[j].key]).toFixed(4) : "—");
+        for (let j = 0; j < measures.length; j++) row.push(scores[measures[i].key].some(Number.isFinite) && scores[measures[j].key].some(Number.isFinite) ? i === j ? 1 : +kendallTauB(scores[measures[i].key], scores[measures[j].key]).wbN() : "—");
         data.push(row);
       }
       const tiesMode = (document.getElementById("key8cTiesMode") || {}).value || "include";
@@ -1774449,30 +1774449,30 @@ const start=()=>{
         })]);
         data.push(["Avg GC freq", ...measures.flatMap(measure => {
           const words = topWords[measure.key];
-          return [words.length ? +(words.reduce((sum, word) => sum + (gcFM[gcCI ? word.toLowerCase() : word] || 0), 0) / words.length).toFixed(0) : 0, ""];
+          return [words.length ? +(words.reduce((sum, word) => sum + (gcFM[gcCI ? word.toLowerCase() : word] || 0), 0) / words.length).wbN() : 0, ""];
         })]);
         data.push(["% Func words", ...measures.flatMap(measure => {
           const words = topWords[measure.key];
-          return [words.length ? +(words.filter(word => _wbcaIsFuncItem(word, key8cLastFeatureType)).length / words.length * 100).toFixed(1) : 0, ""];
+          return [words.length ? +(words.filter(word => _wbcaIsFuncItem(word, key8cLastFeatureType)).length / words.length * 100).wbN() : 0, ""];
         })]);
         data.push(["Avg word len", ...measures.flatMap(measure => {
           const words = topWords[measure.key];
-          return [words.length ? +(words.reduce((sum, word) => sum + word.length, 0) / words.length).toFixed(2) : 0, ""];
+          return [words.length ? +(words.reduce((sum, word) => sum + word.length, 0) / words.length).wbN() : 0, ""];
         })]);
       } else {
         data.push(["Rank", ...measures.map(measure => measure.label)]);
         for (let rank = 0; rank < maxRanks; rank++) data.push([rank + 1, ...measures.map(measure => topWords[measure.key][rank] || "")]);
         data.push(["Avg GC freq", ...measures.map(measure => {
           const words = topWords[measure.key];
-          return words.length ? +(words.reduce((sum, word) => sum + (gcFM[gcCI ? word.toLowerCase() : word] || 0), 0) / words.length).toFixed(0) : 0;
+          return words.length ? +(words.reduce((sum, word) => sum + (gcFM[gcCI ? word.toLowerCase() : word] || 0), 0) / words.length).wbN() : 0;
         })]);
         data.push(["% Func words", ...measures.map(measure => {
           const words = topWords[measure.key];
-          return words.length ? +(words.filter(word => _wbcaIsFuncItem(word, key8cLastFeatureType)).length / words.length * 100).toFixed(1) : 0;
+          return words.length ? +(words.filter(word => _wbcaIsFuncItem(word, key8cLastFeatureType)).length / words.length * 100).wbN() : 0;
         })]);
         data.push(["Avg word len", ...measures.map(measure => {
           const words = topWords[measure.key];
-          return words.length ? +(words.reduce((sum, word) => sum + word.length, 0) / words.length).toFixed(2) : 0;
+          return words.length ? +(words.reduce((sum, word) => sum + word.length, 0) / words.length).wbN() : 0;
         })]);
       }
       window._wbcaPF && _wbcaPF.t3(data, _t3at, measures.length, _t3sv ? 2 : 1, folder); window._wbca8cPosT3 && _wbca8cPosT3(data, _t3at, measures.length, _t3sv ? 2 : 1, rows, folder);
@@ -1774503,7 +1774503,7 @@ const start=()=>{
             if (!measures.some(measure => (counts[measure.key][band] || 0) > 0)) continue;
             data.push([bands[band].label, ...measures.map(measure => {
               const length = key8cSliceTies(rankMaps, measure.key, N3).length;
-              return length ? +(counts[measure.key][band] / length * 100).toFixed(1) : 0;
+              return length ? +(counts[measure.key][band] / length * 100).wbN() : 0;
             })]);
           }
           data.push([], [`=== Table 4b: GC freq-band distribution count (top-${N3}, band=${BW}) ===`]);
@@ -1775123,8 +1775123,8 @@ function wbcaExportColumnKind(header) {
   if (/^range(_[TR])?$/.test(String(header ?? '').trim())) return 'integer';
   if (/^(#|no\.?)(_?\(.+\))?$/.test(h)) return 'integer';
   if (/^(feature|word|lemma|term|keyword|category|keyword_of|folder|document|file|group|observation|variable|text|corpus|source|target|reference|file_name|folder_name|document_name|file_id|folder_id|document_id|observation_id|variable_id|pos|pos_tag|tag|pattern|preset|method|move|effect|test|measure|label|name|left|node|right|side|context|matched_selected_tags|row_tag|display_mode)$/.test(h)) return 'text';
-  if (/^(p|p_value|pvalue|p_adj|padj|adjusted_p|p_adjusted|q_value|p_holm|p_fdr)$/.test(h) || /^[pq][_(]/.test(h) || h === 'q' || /_p$/.test(h) || /(^|_)q(_|$)/.test(h)) return 'p';
-  if (/^(range_[tr]|range_norm_[tr]|juilland_[tr]|dp_[tr]|dp_norm_[tr]|carrol_[tr]|rosengren_[tr])$/.test(h)) return 'bounded';
+  if(h==='q')return 'number';if (/^(p|p_value|pvalue|p_adj|padj|adjusted_p|p_adjusted|q_value|p_holm|p_fdr)$/.test(h) || /^[pq][_(]/.test(h) || h === 'q' || /_p$/.test(h) || /(^|_)q(_|$)/.test(h)) return 'p';
+  if (/^(range_[tr]|range_norm_[tr]|juilland_[tr]|dp_[tr]|dp_norm_[tr]|carroll?_[tr]|rosengren_[tr])$/.test(h)) return 'bounded';
   if (/^(r|rho|ρ|tau|τ|correlation|eta2|η²|η2|r2|r²|cohens_r)$/.test(h)) return 'bounded';
   if (/^(mean|m|sd|se|median|q1|q3|expected|average_rank|mean_rank|welch_df|df1|df2|df)$/.test(h)) return 'number';
   if (/^(#|n|rank|ranking|index|id|topic_id|dominant_topic|component|factor|freq|frequency|paragraphs|minfiletokens|maxfiletokens|minsentlen|maxsentlen|minwordlen|maxwordlen|lemmatokens|lemmatypes|min_file_tokens|max_file_tokens|min_sent_len|max_sent_len|min_word_len|max_word_len|lemma_tokens|lemma_types|freq_t|freq_r|f_t|f_r|ft|fr|file_t|file_r|file|files|documents|document_count|doccount|doc_count|sentences|sentence_count|words|word_count|token|tokens|type|types|spans|tagged_tokens|sent_start|sent_end|token_pos|iterations|count|counts)$/.test(h) || /^(raw_|num_|n_)(count|files|docs|documents|words|tokens|sentences|types|topics|factors|components)$/.test(h)) return 'integer';
@@ -1775140,21 +1775140,62 @@ function wbcaExportIsCountHeader(header) {
    export marks as values (wbcaExportHint int / num: the features of 9a)) is grouped whatever its name. */
 function wbcaExportNoGroup(header){const _wh=window.wbcaExportHint,t=String(header??'').trim();if(_wh&&(_wh.int&&_wh.int.has(t)||_wh.num&&_wh.num.has(t)))return false;const h=t.toLowerCase().replace(/[\s-]+/g,'_');return /^(#|no\.?)(_?\(.+\))?$/.test(h)||/^(rank|ranking|index|id|topic|topic_id|dominant_topic|component|factor|cluster|dim|dimension|axis|pc|run|row|step|seed|position|line|page|year|sent_start|sent_end|token_pos)(_?\(.+\))?$/.test(h)||/_id$/.test(h)||/(^|_)(welch_)?df[12]?$/.test(h);}
 function wbcaGroupDigits(v,header){if(wbcaExportNoGroup(header))return v;const s=String(v);return /^-?\d{4,}(\.\d+)?$/.test(s)?s.replace(/^(-?)(\d+)/,(m,a,b)=>a+b.replace(/\B(?=(\d{3})+$)/g,',')):v;}
+
+/* R156: NUMBERS. A result keeps its full value: in a table cell as <data class="wbn" value="…">, in Excel, CSV and Copy Table as the value itself (15 significant digits, what a cell of Excel holds).
+   What is seen on the screen and in Excel follows 1) Formatting Tables: the style (APA / MLA / User edition) and Decimals (Auto = two decimals, a value below 0.1 with two significant digits; or 2, 3, 4).
+   p values: three decimals, < .001. User edition: the digits that each table has on its own. */
+function wbcaRawNum(v){if(v===null||v===undefined||v==='')return '';const n=Number(v);return Number.isFinite(n)?Number(n.toPrecision(15)):v;}
+function wbcaDecimals(){const e=document.getElementById('tableDecimals');return e&&/^[234]$/.test(e.value)?+e.value:'auto';}
+function wbcaDigitsOf(n,dec){if(dec!=='auto')return dec;const a=Math.abs(n);if(a===0||a>=.1)return 2;if(a<1e-4)return -1;const k=1-Number(a.toExponential(14).split('e')[1]);return Number(wbcaRoundText(n,k).replace(/[-.]/g,''))>=100?k-1:k;}      /* -1: as 1.2e-5 */
+function wbcaRoundMode(){const e=document.getElementById('tableRounding');return e&&/^(trunc|down|up)$/.test(e.value)?e.value:'half';}
+/* R157: the number n with k decimals (k = -1: as 1.2e-5), as text. Rounding of 1) Formatting Tables: half (half up, away from zero: 1.235 -> 1.24), trunc (toward zero), down (to the lower number), up (to the higher number).
+   It works on the 15 significant digits of n, what a cell of Excel holds: 1.005 is 1.01 with two decimals, as in Excel (toFixed would give 1.00), and 28.999999999999996 is 29.00 in every mode. */
+function wbcaRoundText(n,k,mode){
+  mode=mode||wbcaRoundMode();const neg=n<0,e=Math.abs(n).toExponential(14),i=e.indexOf('e'),D=Number(e[0]+e.slice(2,i));let x=Number(e.slice(i+1));
+  const cut=m=>{if(m<=0)return String(D)+(D?'0'.repeat(-m):'');const p=Number('1e'+m),r=D%p,q=(D-r)/p;return String(q+(r>0&&(mode==='half'?r*2>=p:mode==='down'?neg:mode==='up'?!neg:false)?1:0));};
+  if(k<0){let q=D?cut(13):'00';if(q.length>2){q=q.slice(0,2);x++;}return (neg?'-':'')+q[0]+'.'+q[1]+'e'+(x<0?'-':'+')+Math.abs(x);}
+  const q=cut(14-x-k).padStart(k+1,'0');return (neg&&(mode==='half'||/[1-9]/.test(q))?'-':'')+(k?q.slice(0,-k)+'.'+q.slice(-k):q);
+}
+function wbcaFixNum(n,dec){return wbcaRoundText(n,wbcaDigitsOf(n,dec));}
+/* the value of a cell of Excel: the full value with Round half up (its number format shows it rounded); with the other three, what is seen (a number format of Excel can only round half up) */
+function wbcaSeenValue(v,k){return wbcaRoundMode()==='half'||wbcaGetTableFormatStyle()==='user'||!Number.isFinite(v)?v:Number(wbcaRoundText(v,k));}
+function wbcaCellText(v,user,kind){if(kind==='p'&&(v<0||v>1))kind=Number.isInteger(v)?'i':'';      /* the text of the value v (a number) in a cell; user: the text of the User edition; kind: '' number, 'p', 'b' (a statistic that cannot exceed 1: .45), 'i' */
+  const st=wbcaGetTableFormatStyle();if(st==='user')return user;if((kind==='i'||kind==='d')&&Number.isInteger(v))return kind==='d'?String(v):String(wbcaGroupDigits(v,''));if(kind==='d')kind='';if(!kind&&Number.isInteger(v)&&/^-?\d+$/.test(user))return String(v);      /* a count: the table itself shows no decimals */
+  if(kind==='p')return v<.001?(st==='mla'?'< 0.001':'< .001'):st==='apa'?wbcaRoundText(v,3).replace(/^0\./,'.'):wbcaRoundText(v,3);
+  let t=wbcaFixNum(v,wbcaDecimals());if(kind==='b'){if(st==='apa')t=t.replace(/^(-?)0\./,'$1.');}else t=String(wbcaGroupDigits(t,''));
+  return t;
+}
+function wbcaCell(v,user,kind){const n=Number(v);return v===null||v===undefined||v===''||!Number.isFinite(n)?String(user):'<data class="wbn" value="'+wbcaRawNum(n)+'" data-u="'+wbcaXml(user)+'"'+(kind?' data-k="'+kind+'"':'')+'>'+wbcaXml(wbcaCellText(n,String(user),kind||''))+'</data>';}
+Object.defineProperty(Number.prototype,'wbC',{configurable:true,writable:true,value:function(d,kind){const n=+this;return wbcaCell(n,n.toFixed(d),kind);}});      /* x.wbC(2) in the HTML of a table cell, where x.toFixed(2) stood */
+Object.defineProperty(Number.prototype,'wbE',{configurable:true,writable:true,value:function(d,kind){const n=+this;return wbcaCell(n,n.toExponential(d),kind);}});
+Object.defineProperty(Number.prototype,'wbN',{configurable:true,writable:true,value:function(){return String(wbcaRawNum(+this));}});      /* the full value, where a file is written */
+function wbcaKindOf(header){return {p:'p',bounded:'b',integer:'i'}[wbcaExportColumnKind(header)]||'';}      /* the kind of a column, by its name, as in the files */
+function formatCell(num,digits,kind){return isFinite(num)?Number(num).wbC(digits,kind):"";}
+/* the text of a table cell with its full values: for Copy Table, the files read from a table, and sorting */
+function wbcaCellRaw(cell){
+  if(!cell)return '';if(!cell.querySelector||!cell.querySelector('data.wbn'))return cell.textContent||'';
+  const a=cell.childNodes;if(a.length===1&&a[0].nodeName==='DATA')return a[0].value;
+  const c=cell.cloneNode(true);c.querySelectorAll('data.wbn').forEach(d=>{d.textContent=d.value;});return c.textContent||'';
+}
+function wbcaRedrawNumbers(root){(root||document).querySelectorAll('data.wbn').forEach(d=>{const t=wbcaCellText(Number(d.value),d.getAttribute('data-u'),d.getAttribute('data-k')||'');if(d.textContent!==t)d.textContent=t;});}
+function wbcaDecimalsGrey(){      /* Decimals and Rounding are not used in the User edition */
+  for(const id of ['tableDecimals','tableRounding']){const d=document.getElementById(id),l=d&&d.closest('label');if(!l)continue;const off=wbcaGetTableFormatStyle()==='user';if(l._t0==null)l._t0=l.title;
+  d.disabled=off;l.style.opacity=off?'0.5':'';l.title=(off?'Not used: in the User edition, each table shows the number of decimals that it has on its own. ':'')+l._t0;d.title=l.title;}
+}
+document.addEventListener('change',e=>{const x=e.target;if(x&&(x.name==='tableFormatStyle'||x.id==='tableDecimals'||x.id==='tableRounding'))setTimeout(()=>{wbcaDecimalsGrey();wbcaRedrawNumbers();},0);});
+document.addEventListener('DOMContentLoaded',wbcaDecimalsGrey);
 function wbcaOutputNumber(value, header, style = 'user', grp) {
   if (value == null || value === '') return value ?? '';
   if (typeof value === 'string' && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value.trim())) return value;
-  const kind = wbcaExportColumnKind(header);
-  if (kind === 'text') return value;
-  const n = Number(value);
+  let kind=wbcaExportColumnKind(header);if(kind==='text')return value;const n=Number(value);if(kind==='p'&&(n<0||n>1))kind=Number.isInteger(n)?'integer':'number';
   if (!Number.isFinite(n)) return Number.isNaN(n) ? 'NA' : n < 0 ? '−∞' : '∞';
   if (kind === 'integer' && Number.isInteger(n)) return grp && style !== 'user' ? wbcaGroupDigits(n, header) : n;
-  if (style === 'user') return n;
-  if (kind === 'p') {
+  if(style==='user')return wbcaRawNum(n);
+  if(kind==='p') {
     if (n < .001) return style === 'mla' ? '< 0.001' : '< .001';
-    return n.toFixed(3).replace(style === 'apa' ? /^0\./ : /^$/, ' .'.trim());
+    return wbcaRoundText(n,3).replace(style === 'apa' ? /^0\./ : /^$/, ' .'.trim());
   }
-  let s = n.toFixed(2);
-  if (style === 'apa' && kind === 'bounded') s = s.replace(/^(-?)0\./, '$1.');
+  let s=wbcaFixNum(n,wbcaDecimals());if(style==='apa'&&kind==='bounded') s = s.replace(/^(-?)0\./, '$1.');
   return grp && kind !== 'bounded' ? wbcaGroupDigits(s, header) : s;
 }
 function wbcaFormatRowsForTableExport(rows) {
@@ -1775169,7 +1775210,38 @@ function _wbcaV207ApaRows(data) {
 function wbcaExportFormatNumber(n, header, style) {
   return wbcaOutputNumber(n, header, style);
 }
-function wbcaOutputRows(rows,style,grp){
+function wbcaCellKind(k,cell,h,first,ci){if(cell?.t!=='n'||k==='integer'||k==='text')return k;if(wbcaSquareRow(h,first,ci))return 'number';return k==='p'&&(cell.v<0||cell.v>1)?Number.isInteger(cell.v)?'integer':'number':k;}
+function wbcaSquareRow(h,first,j){const a=String(first??'').trim();return j>0&&a!==''&&Array.isArray(h)&&h.length>2&&h.indexOf(first,1)>0&&!/^[+-]?[\d.]+$/.test(a);}
+/* R157: what a cell of a sheet holds, where the name of its column does not say it: 'integer' (a count: 359, not 359.00) or 'number' (neither a p value nor a statistic up to 1).
+   8c) Tables 1 and 4b hold counts, 2, 3 and 4a other numbers, under the names of the statistics. Sheets of the kind "label, value" (Summary, Result): every whole number is a count.
+   Any other table: a column with a name of a count, or a table whose unnamed columns (patterns, tags, topics) hold whole numbers only. The names of statistics are never counts. */
+function wbcaKindMap(raw,name){
+  const num=v=>typeof v==='number'||typeof v==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v.trim()),filled=v=>String(v??'').trim()!=='',H=window.wbcaExportHint||{},out=raw.map(()=>null),blocks=[];
+  let title='',head=null,b=null;
+  raw.forEach((row,i)=>{
+    if(!Array.isArray(row))return;const ne=row.filter(filled);if(!ne.length){head=b=null;return;}
+    if(ne.length===1&&typeof row[0]==='string'&&filled(row[0])&&!num(row[0])){title=String(row[0]);head=b=null;return;}
+    const nx=raw[i+1];if(!ne.some(num)&&(!head||Array.isArray(nx)&&row.some((v,j)=>j>0&&filled(v)&&!num(v)&&/\p{L}/u.test(String(v))&&num(nx[j]))&&!row.some(v=>/^(NA|—|∞|−∞)$/.test(String(v??'').trim())))){head=row;b=null;return;}
+    if(!b){b={title,head:head||[],rows:[]};blocks.push(b);}b.rows.push(i);
+  });
+  const set=(i,j,k)=>{(out[i]||(out[i]=[]))[j]=k;},kv=/^(summary|result|results|model|analysis_log|info)$/i.test(String(name||'').trim());
+  const count=/^(corpus_size.*|#_.*|counts?(_.*)?|.*_counts?|files?_\(n\)|n_.*|bin|clusters?|features?|units|community|co_occurrences|suggested|depth|embedding|size_\(.*\)|topic_[-−]?\d+|outliers.*|total(_.*)?|f|n|c(_\(.*\))?|t|graph|(k:_)?freq_(t|r|target|reference)|words.*|(.*_)?df\d?)$/;
+  for(const {title,head,rows} of blocks){
+    const t8=/^=== Table (1|2|3|4a|4b):/.exec(title),w=rows.reduce((m,i)=>Math.max(m,raw[i].length),0),cols=[];
+    if(!t8&&kv&&w<=3){rows.forEach(i=>{for(let j=1;j<w;j++)if(num(raw[i][j])){if(Number.isInteger(Number(raw[i][j])))set(i,j,'integer');else if(wbcaExportColumnKind(head[j])!=='number')set(i,j,'number');}});continue;}      /* the first row of such a sheet is not a head */
+    for(let j=0;j<w;j++){
+      const V=rows.map(i=>raw[i][j]).filter(num).map(Number);if(!V.length)continue;
+      if(t8){if(j>0)rows.forEach(i=>{if(num(raw[i][j]))set(i,j,t8[1]==='1'||t8[1]==='4b'?'integer':'number');});continue;}
+      const h=String(head[j]??'').trim();if(wbcaExportColumnKind(h)!=='number'||H.num&&H.num.has(h))continue;
+      cols.push({j,h,n:h.toLowerCase().replace(/[\s-]+/g,'_'),whole:V.every(Number.isInteger),some:V.some(x=>x!==0)});
+    }
+    if(t8||!cols.length)continue;
+    const stat=/%|norm|log|ratio|mean|median|score|dice|cosine|\bsd\b|\bse\b|χ|β|η/i,all=cols.every(c=>c.whole&&!stat.test(c.h))&&cols.some(c=>c.some);
+    cols.forEach(c=>{if(c.whole&&(all||count.test(c.n)))rows.forEach(i=>{if(num(raw[i][c.j]))set(i,c.j,'integer');});});
+  }
+  return out;
+}
+function wbcaOutputRows(rows,style,grp,name){const _km=style==='user'?[]:wbcaKindMap(rows,name);
   let header=[],expectHeader=true,block=-1;
   const headerWord=/^(Rank|Feature|Freq_T|Freq_R|Estimate|Statistic|p|M|SD|Count|Words|Document|Folder|Group|Mean)$/;
   const numeric=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
@@ -1775191,7 +1775263,7 @@ function wbcaOutputRows(rows,style,grp){
     if(!Array.isArray(row))return [row];
     const b=marks[i];if(b<0)return row.slice();
     const h=headers[b]||[],w=wordCols[b];
-    return row.map((v,j)=>w&&w.has(j)?v:wbcaOutputNumber(v,h[j],style,grp));
+    return row.map((v,j)=>w&&w.has(j)?v:(k=>k==='integer'&&Number.isInteger(Number(v))&&v!==''?(grp&&style!=='user'?wbcaGroupDigits(Number(v),h[j]):Number(v)):wbcaOutputNumber(v,k||wbcaSquareRow(h,row[0],j)?'':h[j],style,grp))(_km[i]&&_km[i][j]));
   });
 }
 function wbcaExportIsWordCell(v){
@@ -1775287,7 +1775359,7 @@ function wbcaPrepareExportWorkbook(book, style) {
       hpt: i === rows.length - 1 ? Math.max(24, noteLines * lineHeight + 6) : style === 'mla' ? 28 : i === 1 ? 25 : 19
     }));
     ws.__wbcaHeaders = raw[0] || [];
-    ws.__wbcaRowHdr = _wbcaRowHeaders(raw);
+    ws.__wbcaRowHdr=_wbcaRowHeaders(raw);ws.__wbcaKm=wbcaKindMap(raw,name);
     ws.__wbcaLast = rows.length;
     XLSX.utils.book_append_sheet(out, ws, name.slice(0, 31));
   });
@@ -1775306,8 +1775378,10 @@ function wbcaStyledXlsx(book, style) {
     }),
     decoder = new TextDecoder(),
     encoder = new TextEncoder();
-  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="6"><numFmt numFmtId="164" formatCode="0.00"/><numFmt numFmtId="165" formatCode=".00;-.00;0"/><numFmt numFmtId="166" formatCode="${style === 'apa' ? '[&lt;0.001]&quot;&lt; .001&quot;;.000' : '[&lt;0.001]&quot;&lt; 0.001&quot;;0.000'}"/><numFmt numFmtId="167" formatCode="0"/><numFmt numFmtId="168" formatCode="#,##0"/><numFmt numFmtId="169" formatCode="#,##0.00"/></numFmts><fonts count="3"><font><sz val="12"/><name val="Times New Roman"/></font><font><b/><sz val="12"/><name val="Times New Roman"/></font><font><i/><sz val="12"/><name val="Times New Roman"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="3"><border/><border><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom></border><border><bottom style="thin"><color auto="1"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="19"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="${style === 'apa' ? 1 : 0}" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="${style === 'apa' ? 2 : 0}" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyBorder="1" applyFont="1"/><xf numFmtId="168" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="169" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="168" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="169" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  XLSX.CFB.utils.cfb_add(zip, '/xl/styles.xml', encoder.encode(styles));
+  const _dec=wbcaDecimals(),_xf=[],_xk=new Map(),_fm=[],_fk=new Map();      /* R156: cell styles 19 …: a number of digits other than two */
+  const _wbXf=(kind,k,bottom)=>{const key=kind+'|'+k+'|'+bottom;if(_xk.has(key))return _xk.get(key);const z='0'.repeat(Math.max(0,k)),code=k<0?'0.0E+00':kind==='b'?'.'+z+';-.'+z+';0':kind==='g'?'#,##0.'+z:'0.'+z;if(!_fk.has(code)){_fk.set(code,170+_fm.length);_fm.push(code);}_xf.push('<xf numFmtId="'+_fk.get(code)+'" fontId="0" fillId="0" borderId="'+(bottom?2:0)+'" xfId="0" '+(bottom?'applyBorder="1" ':'')+'applyNumberFormat="1"/>');_xk.set(key,18+_xf.length);return 18+_xf.length;};
+  const _wbStyles=()=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="${6+_fm.length}"><numFmt numFmtId="164" formatCode="0.00"/><numFmt numFmtId="165" formatCode=".00;-.00;0"/><numFmt numFmtId="166" formatCode="${style === 'apa' ? '[&lt;0.001]&quot;&lt; .001&quot;;.000' : '[&lt;0.001]&quot;&lt; 0.001&quot;;0.000'}"/><numFmt numFmtId="167" formatCode="0"/><numFmt numFmtId="168" formatCode="#,##0"/><numFmt numFmtId="169" formatCode="#,##0.00"/>${_fm.map((c,i)=>'<numFmt numFmtId="'+(170+i)+'" formatCode="'+c+'"/>').join("")}</numFmts><fonts count="3"><font><sz val="12"/><name val="Times New Roman"/></font><font><b/><sz val="12"/><name val="Times New Roman"/></font><font><i/><sz val="12"/><name val="Times New Roman"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="3"><border/><border><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom></border><border><bottom style="thin"><color auto="1"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${19+_xf.length}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="${style === 'apa' ? 1 : 0}" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="${style === 'apa' ? 2 : 0}" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyBorder="1" applyFont="1"/><xf numFmtId="168" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="169" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="168" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/><xf numFmtId="169" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyNumberFormat="1"/>${_xf.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  
   wb.SheetNames.forEach((name, i) => {
     const target = 'xl/worksheets/sheet' + (i + 1) + '.xml',
       entry = XLSX.CFB.find(zip, '/' + target);
@@ -1775319,13 +1775393,13 @@ function wbcaStyledXlsx(book, style) {
         ci = XLSX.utils.decode_col(col),
         cell = ws[col + rowString],
         hdr = (ws.__wbcaRowHdr && ws.__wbcaRowHdr[row - 4] || ws.__wbcaHeaders)[ci],
-        kind = wbcaExportColumnKind(hdr);
-      let styleId = 0;
+        kind = wbcaCellKind((ws.__wbcaKm&&ws.__wbcaKm[row-4]&&ws.__wbcaKm[row-4][ci])||wbcaExportColumnKind(hdr),cell,(ws.__wbcaRowHdr&&ws.__wbcaRowHdr[row-4])||ws.__wbcaHeaders,ws['A'+rowString]?.v,ci);
+      let styleId=0;
       if (row === 1) styleId = 1;else if (row === 2) styleId = 2;else if (row === 4) styleId = style === 'apa' && /^(M|SD|SE|p|t|F|r|d|V)$/.test(String(ws.__wbcaHeaders[ci])) ? 14 : 3;else if (row === ws.__wbcaLast) styleId = 8;else if (cell?.t === 'n') {
         styleId = kind === 'integer' && Number.isInteger(cell.v) ? 7 : kind === 'p' ? 6 : kind === 'bounded' && style === 'apa' ? 5 : 4;
         if ((styleId === 7 || styleId === 4) && (kind === 'integer' || kind === 'number') && !wbcaExportNoGroup(hdr)) styleId = styleId === 7 ? 15 : 16;
       }
-      if (row === ws.__wbcaLast - 2) styleId = {
+      const _k=styleId===4||styleId===5||styleId===16?wbcaDigitsOf(cell.v,_dec):2,_sk=styleId;if (row === ws.__wbcaLast - 2) styleId = {
         0: 9,
         4: 10,
         5: 11,
@@ -1775333,16 +1775407,14 @@ function wbcaStyledXlsx(book, style) {
         7: 13,
         15: 17,
         16: 18
-      }[styleId] ?? styleId;
-      return '<c' + attrs.replace(/\s+s="\d+"/g, '') + ' s="' + styleId + '">';
-    });
+      }[styleId] ?? styleId;if(_k!==2)styleId=_wbXf(_sk===5?'b':_sk===16?'g':'n',_k,row===ws.__wbcaLast-2);const _rv=_sk===6?(cell.v<.001?cell.v:wbcaSeenValue(cell.v,3)):_sk===4||_sk===5||_sk===16?wbcaSeenValue(cell.v,_k):null;
+      return '<c' + attrs.replace(/\s+s="\d+"/g, '') + ' s="' + styleId + '">'+(_rv!==null&&_rv!==cell.v?'<!R'+_rv+'!>':'');
+    });xml=xml.replace(/<!R([^!]*)!><v>[^<]*<\/v>/g,'<v>$1</v>').replace(/<!R[^!]*!>/g,'');
     if (style === 'apa') {
       const re = new RegExp('<c[^>]*r="A' + ws.__wbcaLast + '"[^>]*>[\\s\\S]*?<\/c>');
       xml = xml.replace(re, '<c r="A' + ws.__wbcaLast + '" t="inlineStr" s="8"><is><r><rPr><i/></rPr><t>Note.</t></r><r><t xml:space="preserve"> ' + wbcaXml(wbcaTableNote(style).replace(/^Note\. /, '')) + '</t></r></is></c>');
-    }
-    XLSX.CFB.utils.cfb_add(zip, '/' + target, encoder.encode(xml));
-  });
-  return XLSX.CFB.write(zip, {
+    }XLSX.CFB.utils.cfb_add(zip,'/'+target,encoder.encode(xml));
+  });XLSX.CFB.utils.cfb_add(zip,'/xl/styles.xml',encoder.encode(_wbStyles()));return XLSX.CFB.write(zip, {
     type: 'array',
     fileType: 'zip',
     compression: true
@@ -1775360,7 +1775432,7 @@ function wbcaFormattedTableHtml(book, style) {
         raw: true,
         defval: ''
       }),
-      rows = wbcaOutputRows(raw, style, true);
+      rows=wbcaOutputRows(raw,style,true,name);
     body += '<section><p class="number">Table ' + (index + 1) + '</p><p class="title">' + wbcaXml(wbcaTableTitle(name, index, _names.length)) + '</p><table><thead><tr>' + (rows[0] || []).map(x => '<th>' + (style === 'apa' && /^(M|SD|SE|p|t|F|r|d|V)$/.test(String(x)) ? '<i>' + wbcaXml(x) + '</i>' : wbcaXml(x)) + '</th>').join('') + '</tr></thead><tbody>' + rows.slice(1).map(r => '<tr>' + r.map(x => '<td>' + wbcaXml(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table><p class="note">' + (style === 'apa' ? '<i>Note.</i> ' : 'Source: ') + wbcaXml(wbcaTableNote(style).replace(/^(Note\. |Source: )/, '')) + '</p></section>';
   });
   } finally {
@@ -1775385,9 +1775457,7 @@ window.downloadExcelMultiSheet = function (sheets, filename) {
   }
   XLSX.writeFile(book, filename || 'WBCA_results.xlsx');
 };
-window.rowsToCsv = function (rows) {
-  return wbcaRowsCSV(wbcaOutputRows(rows, wbcaGetTableFormatStyle()));
-};
+window.rowsToCsv=function(rows){return wbcaRowsCSV(wbcaOutputRows(rows,'user'));};      /* R156: full values */
 window.downloadCSV = function (csv, filename) {
   let rows = typeof _wbcaV207CsvRows === 'function' ? _wbcaV207CsvRows(csv) : null;
   if (!rows && typeof XLSX !== 'undefined') rows = XLSX.utils.sheet_to_json(XLSX.read(csv, {
@@ -1775396,7 +1775466,7 @@ window.downloadCSV = function (csv, filename) {
   }).Sheets.Sheet1, {
     header: 1
   });
-  const text = rows ? wbcaRowsCSV(wbcaOutputRows(rows, wbcaGetTableFormatStyle())) : csv;
+  const text=rows?wbcaRowsCSV(wbcaOutputRows(rows,'user')):csv;
   wbcaSaveBlob(new Blob(['\uFEFF' + text], {
     type: 'text/csv;charset=utf-8'
   }), filename);
@@ -1780645,13 +1780715,13 @@ function _wbcaFreqDenUnit(ft, n, val) { try { const k = _wbcaFreqKind(ft, val); 
       sent: "Used by: where a sentence ends in plain text and tagged text (a tagged file with spacing marks" + (J ? " and a TSV with the places of its tokens are" : " is") + " read as plain text is, unless Sentences of a tagged corpus" + (J ? " / TSV" : "") + " says The sentences of the tagger): 3a) Sentences and Mean sentence length, the ranges of n-grams, p-frames and POS-grams (with Respect sentence boundaries on), and the other results by sentence.",
       dtype: "Used by: how every file is read (plain text, tagged corpus" + (J ? " or TSV" : "") + "), for all the sections.",
       pframe: "Used by: the p-frames of " + S79 + " (with the Stars (*) of each section) and the Pattern preview.",
-      prep: "Used by: the plain text read by Load & Parse Corpus: every section sees the joined lines (4) shows longer contexts). Sentences still end at the Sentence-ending marks; with Line breaks are boundaries on, the joined lines are no longer line ends.",
+      prep: "Used by: 3a) Sentences and Mean sentence length, the n-grams, p-frames and POS-grams of 7) and 8), the contexts and the patterns of 4), 5b) and 6). Merge short lines changes the text that every section reads.",
       lbiap: "Used by: counted_T / counted_R of 7) and 8a) and the counted_T ranking / export stat of 8b) and 8c) (the orders 2\u20135: the counting of n-grams and POS-grams of " + (J ? "7)\u20139a)" : "7)\u20138c)") + "). Not used by the frequencies, the corpus size and the keyness statistics (raw counts).",
       num: "Used by: Word (surface), Word (lemma), n-grams, p-frames, POS-grams and Word+POS, and Tokens / Types / TTR and the lexical-diversity metrics; the lines of 4) show # in place of a number. Not used by POS (simple) / POS (detailed) (the tokens of the tagger).",
       spell: "Used by: Word (surface), surface n-grams, collocation and KWIC matching (from the next Compute). Not used by lemmas (the tagger normalises them); the lines of 4) keep the original text.",
-      fmt: "Used by: Export (Excel / CSV) of the tables of every section. Not used by the tables on the screen and Copy Table (the raw values).",
+      fmt: "Used by: the tables on the screen and the look of Excel, in every section. CSV and Copy Table hold the full values whatever is chosen here, and so do the cells of Excel, unless Rounding is Truncate, Round down or Round up. The figures keep their own digits.",
       stop: "Used by: Exclude stopwords of the sections: the surface lists for Word (surface), the lemma lists for Word (lemma) (tagged corpora). Not used by the n-grams of " + (J ? "7)\u20139a) (Word class judges each word of an n-gram); 12b) and 12c) leave the listed words out of n-grams too." : "7) and 8a)\u20138c) (Word class judges each word of an n-gram)."),
-      ngb: "Used by: n-grams, p-frames and POS-grams (n-gram+POS too) of " + SN + "; Advanced mode of 4) uses Also stop at these marks only. Line breaks are boundaries is also used by 3a) Sentences and Mean sentence length. The window of 6)" + (J ? " and the context of 12) keep their own settings." : " keeps its own setting.")
+      ngb: "Used by: n-grams, p-frames and POS-grams (n-gram+POS too) of " + SN + "; the patterns of Advanced mode of 4), 5b) and 6). Line breaks are boundaries is also used by 3a) Sentences and Mean sentence length, by the Left / Right context of the lines of 4) (and its filters and sort). The window of 6)" + (J ? " and the context of 12) keep their own settings." : " keeps its own setting.")
     };
   }
   function line(after, key, T) {
@@ -1780692,7 +1780762,7 @@ function _wbcaFreqDenUnit(ft, n, val) { try { const k = _wbcaFreqKind(ft, val); 
     const T = texts(), q = s => Array.from(document.querySelectorAll(s));
     line2(q('input[name="dataType"]'), "dtype", T);
     line2([$("pframeAllowFirst"), $("pframeAllowLast")], "pframe", T);
-    line2([$("mergeShortLines")], "prep", T);
+    line2([$("wbcaNoEndFiles")], "prep", T);
     line2([$("ngramLbiapClean"), $("ngramCleanMode"), $("ngramCleanMinFreq"), $("ngramCleanStrict")], "lbiap", T);
     { const r = q('input[name="numberHandling"]'), lb = r.length && r[r.length - 1].closest("label");      /* after the last choice and the help that follows it */
       if (lb && !document.querySelector('.wbca-used-by[data-wbca-used="num"]')) { let x = lb; while (x.nextElementSibling && /help-text/.test(x.nextElementSibling.className || "") && !x.nextElementSibling.querySelector("input, select")) x = x.nextElementSibling;
@@ -1782137,6 +1782207,42 @@ function _wbcaCpLen(w) { w = String(w == null ? "" : w); let n = 0; for (let i =
     setInterval(tick, 700);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<script id="wbca-line-mode">
+/* R156: 1) Line breaks in the text: one choice (join / merge / line) for the two settings that were two boxes (mergeShortLines, ngramLineBoundary: kept, out of sight, as what the page reads and what a Settings profile holds) */
+(function(){
+  "use strict";
+  const $=id=>document.getElementById(id),M=$("mergeShortLines"),B=$("ngramLineBoundary"),R=()=>Array.from(document.querySelectorAll('input[name="wbcaLineMode"]'));
+  if(!M||!B||!R().length)return;
+  let busy=false,queued=false;const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"checked");
+  function put(e,on){if(D.get.call(e)===on)return;D.set.call(e,on);e.dispatchEvent(new Event("change",{bubbles:true}));}
+  function choose(v){busy=true;try{put(M,v==="merge");put(B,v==="line");}finally{busy=false;}note();}
+  function sync(){queued=false;if(busy)return;const m=D.get.call(M),b=D.get.call(B),v=m?"merge":b?"line":"join";if(m&&b){busy=true;try{put(B,false);}finally{busy=false;}}R().forEach(r=>{D.set.call(r,r.value===v);});note();}      /* both on (an older Settings profile): the lines are merged, as before */
+  const later=()=>{if(!busy&&!queued){queued=true;queueMicrotask(sync);}};
+  for(const e of [M,B]){Object.defineProperty(e,"checked",{configurable:true,get(){return D.get.call(this);},set(v){D.set.call(this,v);later();}});e.addEventListener("change",later);}
+  R().forEach(r=>r.addEventListener("change",()=>{if(r.checked)choose(r.value);}));
+  function loaded(){try{return typeof corpus!=="undefined"&&corpus&&corpus.files&&Object.keys(corpus.files).length?corpus:null;}catch(e){return null;}}
+  function note(){const n=$("wbcaLineModeNote"),c=loaded(),base=c&&(c.__wbcaBase||c),on=D.get.call(M);if(!n)return;
+    const t=!base||base._wbMergeRead===undefined||base._wbMergeRead===on||base.mode==="csv"?"":on?"The corpus on the page was read without Merge short lines: press Load & Parse Corpus to read it again.":"The corpus on the page was read with Merge short lines: press Load & Parse Corpus to read it again.";
+    n.textContent=t;n.style.display=t?"":"none";}
+  window._wbcaLineModeSync=sync;window._wbcaLineModeNote=note;
+  /* files whose sentences cannot be counted: fewer than one sentence-ending mark in 100 words (as automatic subtitles). Not when the lines were chosen as the units, and not in a TSV with the sentences of the tagger */
+  const memo=new WeakMap();
+  function words(f){const t=f.tokens||[];let n=0;for(let i=0;i<t.length;i++)if(!isPunctuationOrSpaceToken(t[i]))n++;return n;}
+  window._wbcaNoEnd=function(f){if(!f||!f.tokens)return false;const sig=(typeof _wbcaLineBound==="function"&&_wbcaLineBound()?1:0)+"|"+(window._wbcaSentMarksV||"")+"|"+(window._wbcaWordDefVer||0)+"|"+f.tokens.length;let c=memo.get(f);
+    if(!c||c.sig!==sig){const S=(typeof _wbcaStatSents==="function"&&_wbcaStatSents(f))||(typeof _wbcaEnsureSents==="function"?_wbcaEnsureSents(f).sentences:f.sentences)||[],w=words(f);let e=0;const t=f.tokens,tagger=!!(t[0]&&t[0].token_id!=null&&!t[0]._wbP);if(w>=100&&!tagger)for(let i=0;i<t.length&&e*100<w;i++)if(isSentenceEndingToken(t[i]))e++;
+      c={sig,v:w>=100&&sig[0]==="0"&&(tagger?w/Math.max(1,S.length)>100:e*100<w)};memo.set(f,c);}return c.v;};
+  window._wbcaNoEndCount=function(){const c=loaded();if(!c)return [0,0,[]];const F=Object.values(c.files),L=F.filter(window._wbcaNoEnd);return [L.length,F.length,L.map(f=>f.name)];};
+  window._wbcaNoEndText=function(){const [n,N,L]=window._wbcaNoEndCount();return n?"\u26A0 "+n+" of "+N+" files "+(n===1?"has":"have")+" (almost) no sentence-ending marks, as automatic subtitles: the number of "+(n===1?"its":"their")+" sentences cannot be known. The text between two empty lines (without empty lines, the whole file) counts as one sentence. Do not use Sentences, Mean sentence length or results by sentence for "+(n===1?"it":"them")+". To use the lines as units, choose Line breaks are boundaries in 1) Line breaks in the text. ("+L.slice(0,5).join(", ")+(n>5?", …":"")+")":"";};
+  function show(){const [n,N]=window._wbcaNoEndCount(),t=window._wbcaNoEndText(),b=$("wbcaNoEndBox"),i=$("wbcaNoEndFiles"),a=$("folderSelectionArea");
+    if(b&&i){b.style.display=n?"":"none";i.value=n?n+" of "+N+" (the number of their sentences cannot be known)":"";}
+    if(a){let d=$("wbcaNoEnd3a");if(!d&&n){d=document.createElement("div");d.id="wbcaNoEnd3a";d.style.cssText="color:#b45309; font-size:0.8rem; margin-top:0.3rem;";a.insertAdjacentElement("afterend",d);}if(d){d.textContent=t;d.style.display=n?"":"none";}}
+    note();}
+  let timer=0;const soon=()=>{clearTimeout(timer);timer=setTimeout(()=>{try{show();}catch(e){}},60);};
+  const area=$("folderSelectionArea");area&&new MutationObserver(soon).observe(area,{childList:true});
+  document.addEventListener("change",e=>{const x=e.target;if(x&&(x===B||x.name==="wbcaLineMode"||/^(sent|abbr|respectSentence)/.test(x.id||"")))soon();});
+  window._wbcaNoEndShow=show;sync();
 })();
 </script>
 </body>
